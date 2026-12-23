@@ -153,6 +153,7 @@ export default function Landing() {
           <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
           <a class="btn" href="/docs/profiles">Behaviour profiles</a>
           <a class="btn" href="/docs/api">API reference</a>
+          <a class="btn" href="https://cloud.rtci.dev" rel="noopener">rtci Cloud &amp; Free STUN →</a>
         </div>
         <Code lang="sh">{`cargo add rtci@${RTCI.version}`}</Code>
         {WHATS_NEW && (
@@ -163,6 +164,19 @@ export default function Landing() {
               <a href="/docs/changelog#whats-new">What&apos;s new in {WHATS_NEW.version}</a>.
             </p>
           </div>
+        <div class="callout">
+          <p>
+            <strong>
+              rtci Cloud (<a href="https://cloud.rtci.dev" rel="noopener">cloud.rtci.dev</a>):
+            </strong>{" "}
+            Managed pure-Rust TURN/<code>turns:5349</code> edge relays ($0.05/GB with hard spending caps),
+            zero-access SFrame E2EE WHIP/WHEP SFU rooms, sovereign US &amp; EU region pinning, and
+            Bring-Your-Own-Cloud (BYOC) edge mode — plus free public STUN at{" "}
+            <code>stun:turn-us.rtci.dev:3478</code> and <code>stun:turn-eu.rtci.dev:3478</code>.{" "}
+            <a href="https://cloud.rtci.dev" rel="noopener">Launch rtci Cloud →</a> ·{" "}
+            <a href="https://cloud.rtci.dev/test" rel="noopener">Run live NAT/ICE tester</a>
+          </p>
+        </div>
         )}
         <Code
           lang="rust"

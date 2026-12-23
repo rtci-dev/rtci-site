@@ -11,7 +11,8 @@ export const metadata = {
     "Install, download and documentation for rtci, a sans-I/O WebRTC implementation in Rust, and its sibling crates rtci-host and rtci-ffi: guides, behaviour profiles, public API and conformance.",
   head: [
     `<link rel="stylesheet" href="/styles.css">`,
-    `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`,
+    `<link rel="icon" type="image/png" href="/logo.png">`,
+    `<link rel="apple-touch-icon" href="/logo-512.png">`,
     `<meta name="theme-color" content="#0b0d10">`,
   ].join(""),
 };
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps) {
     <div class="site">
       <header class="topbar">
         <a class="brand" href="/">
-          <span class="logo" aria-hidden="true">◆</span> rtci
+          <img class="logo" src="/logo.png" alt="" width={24} height={24} style="width:24px;height:24px;border-radius:6px;vertical-align:middle;object-fit:cover" /> rtci
         </a>
         <a class="ver" href={cratesIo("rtci", RTCI.version)} title="rtci on crates.io">
           v{RTCI.version}
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps) {
           <a href="/docs/getting-started">Docs</a>
           <a href="/docs/profiles">Profiles</a>
           <a href="/docs/api">API</a>
+          <a href="https://cloud.rtci.dev" rel="noopener">Cloud</a>
           <a href={RTCI.repo} rel="noopener">GitHub</a>
         </nav>
         <SiteSearch />
@@ -41,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps) {
         as released · MIT OR Apache-2.0 · Brainwires · built with{" "}
         <a href="https://denext.dev" rel="noopener">denext</a>, static-exported ·{" "}
         <a href={cratesIo("rtci")} rel="noopener">crates.io</a> ·{" "}
+        <a href="https://cloud.rtci.dev" rel="noopener">rtci Cloud</a> ·{" "}
+        <a href="https://reachmy.dev" rel="noopener">ReachMyDevice</a> ·{" "}
         <a href={RTCI.repo} rel="noopener">GitHub</a>
       </footer>
     </div>
