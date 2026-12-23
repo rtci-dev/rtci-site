@@ -365,6 +365,50 @@ export default function Landing() {
         </div>
       </section>
 
+      <section class="pillar">
+        <div class="pillar-head">
+          <h2>Commercial Support &amp; Custom Integrations</h2>
+          <p>
+            <code>rtci</code> is open-source under MIT / Apache-2.0. Teams shipping real-time media,
+            robotics teleop, telehealth, or CNSA 2.0 / FIPS 140-3 systems can work directly with the
+            author (<a href="https://joshguyette.com" rel="noopener">Joshua Guyette</a> ·{" "}
+            <a href="https://brainwires.net" rel="noopener">Brainwires</a>):
+          </p>
+        </div>
+        <div class="features compact">
+          <div class="feature">
+            <h3>Integration &amp; Architecture Sprints</h3>
+            <p>
+              Fixed-scope engineering to replace <code>libwebrtc</code>, integrate{" "}
+              <code>rtci-c</code> / <code>rtci-sfu</code> / <code>rtci-turn-ebpf</code>, or enable
+              strict CNSA 2.0 + FIPS 140-3 crypto.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Commercial Support Retainers</h3>
+            <p>
+              Direct author SLA, priority bug fixes, interop testing, and upgrade guidance for
+              production deployments.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Managed / BYOC Edge &amp; OEM KVM</h3>
+            <p>
+              Use <a href="https://cloud.rtci.dev" rel="noopener">rtci Cloud</a> (managed US/EU
+              TURN/SFU or BYOC inside your VPC) or embed{" "}
+              <a href="https://reachmy.dev" rel="noopener">ReachMyDevice</a> white-label browser KVM.
+            </p>
+          </div>
+        </div>
+        <p class="pillar-link">
+          <a href="mailto:josh@brainwires.net?subject=RTCI%20Commercial%20Support%20%2F%20Consulting">
+            Email josh@brainwires.net →
+          </a>{" "}
+          · <a href="https://brainwires.net" rel="noopener">brainwires.net</a> ·{" "}
+          <a href="https://joshguyette.com" rel="noopener">joshguyette.com</a>
+        </p>
+      </section>
+
       <section class="closing">
         <h2>Lineage</h2>
         <p>
