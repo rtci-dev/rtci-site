@@ -1,0 +1,183 @@
+// Dedicated landing page for deploying rtci-turn as a drop-in coturn replacement.
+import { Callout, Code } from "../../components/ui.tsx";
+import { blobAt, cratesIo, RTCI } from "../../lib/site.ts";
+
+export const metadata = {
+  title: "rtci-turn: drop-in Rust coturn replacement",
+  description:
+    "Deploy rtci-turn as a drop-in coturn replacement: multi-arch GHCR container, 2.5 MB static Linux tarballs, native turns:5349/443 TLS 1.3 with zero-downtime cert hot-reload, +37% UDP throughput, 10x less RAM, and optional Linux eBPF XDP/TC kernel offload.",
+};
+
+const DOCKER_RUN = `docker run -d --name rtci-turn --restart unless-stopped --network host \\
+  -v /etc/letsencrypt/live/turn.example.com:/certs:ro \\
+  ghcr.io/rtci-dev/rtci-turn:latest \\
+  --realm turn.example.com \\
+  --use-auth-secret \\
+  --static-auth-secret "\${TURN_SECRET}" \\
+  --external-ip "\${PUBLIC_IP}" \\
+  --listening-port 3478 \\
+  --tls-listening-port 5349 \\
+  --cert /certs/fullchain.pem \\
+  --pkey /certs/privkey.pem \\
+  --min-port 49152 --max-port 65535`;
+
+const DOCKER_COMPOSE = `services:
+  rtci-turn:
+    image: ghcr.io/rtci-dev/rtci-turn:${RTCI.version}
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/turnserver.conf:ro
+      - /etc/letsencrypt/live/turn.example.com:/certs:ro
+    command: ["-c", "/etc/turnserver.conf"]`;
+
+const TARBALL_INSTALL = `# Linux x86_64 (also available for linux-aarch64)
+curl -fsSLO https://github.com/rtci-dev/rtci/releases/download/${RTCI.tag}/rtci-turn-${RTCI.tag}-linux-x86_64.tar.gz
+tar -xzf rtci-turn-${RTCI.tag}-linux-x86_64.tar.gz
+./rtci-turn --help`;
+
+const STUN_CONFIG = `const pc = new RTCPeerConnection({
+  iceServers: [
+    // Free public community STUN (operated by reachmy.dev on rtci-turn)
+    { urls: ["stun:turn-us.reachmy.dev:3478", "stun:turn-eu.reachmy.dev:3478"] },
+  ],
+});`;
+
+export default function TurnReplacementPage() {
+  return (
+    <>
+      <section class="hero">
+        <span class="badge">
+          rtci-turn {RTCI.version} · MIT OR Apache-2.0 · Zero OpenSSL · amd64 &amp; arm64
+        </span>
+        <h1>
+          Drop-in Rust replacement for <span class="accent">coturn</span>.
+        </h1>
+        <p class="tagline">
+          <code>rtci-turn</code> implements RFC 8656 TURN, RFC 8489 STUN, and RFC 7350{" "}
+          <code>turns:</code> over TLS 1.3 in memory-safe Rust (<code>#![forbid(unsafe_code)]</code>
+          {" "}
+          in the core crate). It accepts <code>coturn</code> flags and <code>-c turnserver.conf</code>
+          {" "}
+          directly, ships as a <code>~2.5 MB</code> static Linux binary or multi-arch GHCR container,
+          and reloads TLS certificates with zero dropped allocations.
+        </p>
+        <div class="cta">
+          <a
+            class="btn primary"
+            href={`https://github.com/rtci-dev/rtci/releases/tag/${RTCI.tag}`}
+            rel="noopener"
+          >
+            Download {RTCI.tag} binaries
+          </a>
+          <a class="btn" href="/docs/turn-server">CLI &amp; config reference</a>
+          <a class="btn" href="/docs/turn-ebpf">eBPF XDP/TC offload</a>
+          <a class="btn" href="https://cloud.rtci.dev" rel="noopener">Managed rtci Cloud →</a>
+        </div>
+        <Code lang="sh">{DOCKER_RUN}</Code>
+      </section>
+
+      <section class="pillar">
+        <div class="pillar-head">
+          <h2>Measured vs coturn</h2>
+          <p>
+            Same-machine head-to-head measurements from{" "}
+            <a href="/docs/benchmarks">Benchmarks ({RTCI.tag})</a> and{" "}
+            <a href="/docs/turn-ebpf">Linux eBPF TURN offload</a> (100% delivery, identical
+            RFC 8656 UDP/TLS workloads):
+          </p>
+        </div>
+        <div class="features compact stats">
+          <div class="feature">
+            <h3>+37% UDP relay</h3>
+            <p>
+              <code>1,622 Mbit/s</code> saturated TURN-UDP throughput in pure userspace Rust vs{" "}
+              <code>coturn</code> on identical hardware, plus <code>+12%</code> on TURN-over-TLS.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>10.1× less RAM</h3>
+            <p>
+              <code>2.17 KiB / allocation</code> and <code>79.4 ms</code> to bring up 1,000
+              concurrent allocations — no OpenSSL session bloat per connection.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>4.82 Gbit/s eBPF</h3>
+            <p>
+              Opt-in <code>rtci-turn-ebpf</code> offloads bidirectional IPv4/UDP{" "}
+              <code>ChannelData</code> directly in Linux XDP/TC ingress hooks with zero GPL code.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Zero-downtime TLS</h3>
+            <p>
+              Pure-Rust <code>tokio-rustls</code> listeners on <code>5349</code> and{" "}
+              <code>443</code> with wait-free <code>ArcSwap</code> PEM mtime &amp;{" "}
+              <code>SIGHUP</code> hot-reload for <code>certbot renew</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillar">
+        <div class="pillar-head">
+          <h2>Deploy in 30 seconds</h2>
+          <p>
+            The official container image (<code>ghcr.io/rtci-dev/rtci-turn:{RTCI.version}</code>,{" "}
+            <code>linux/amd64</code> &amp; <code>linux/arm64</code>) runs non-root as{" "}
+            <code>uid=10001</code> and reads existing <code>coturn</code> config files and
+            Let&apos;s Encrypt PEM chains directly.
+          </p>
+        </div>
+        <Code lang="yaml" source="docker-compose.yml">{DOCKER_COMPOSE}</Code>
+        <Code lang="sh" source={`GitHub Release ${RTCI.tag}`}>{TARBALL_INSTALL}</Code>
+        <Callout>
+          <strong>Hardened by default:</strong> unlike stock <code>coturn</code>,{" "}
+          <code>rtci-turn</code> denies RFC 1918 private networks, loopback, link-local, cloud
+          metadata (<code>169.254.169.254</code>), and the server&apos;s own addresses out of the
+          box, enforces per-user and total allocation quotas, and supports{" "}
+          <code>--use-auth-secret</code> HMAC-SHA1 REST credentials with zero config changes.
+        </Callout>
+      </section>
+
+      <section class="pillar">
+        <div class="pillar-head">
+          <h2>Free public community STUN servers</h2>
+          <p>
+            Need a reliable STUN server for development or peer-to-peer NAT traversal? Two public
+            community STUN endpoints powered by <code>rtci-turn</code> are open and free to use
+            (operated by <a href="https://reachmy.dev" rel="noopener">reachmy.dev</a>; TURN relaying
+            on those hosts remains HMAC-authenticated):
+          </p>
+        </div>
+        <div class="features compact">
+          <div class="feature">
+            <h3>US (Kansas City)</h3>
+            <p>
+              <code>stun:turn-us.reachmy.dev:3478</code>
+            </p>
+          </div>
+          <div class="feature">
+            <h3>EU (Helsinki)</h3>
+            <p>
+              <code>stun:turn-eu.reachmy.dev:3478</code>
+            </p>
+          </div>
+        </div>
+        <Code lang="js">{STUN_CONFIG}</Code>
+        <p class="pillar-link">
+          <a href="/docs/turn-server">Full rtci-turn CLI &amp; architecture docs →</a>
+          {" · "}
+          <a href={cratesIo("rtci-turn", RTCI.version)} rel="noopener">rtci-turn on crates.io →</a>
+          {" · "}
+          <a href="https://github.com/rtci-dev/rtci/pkgs/container/rtci-turn" rel="noopener">GHCR container →</a>
+          {" · "}
+          <a href="https://github.com/rtci-dev/rtci/blob/master/deploy/Dockerfile.turn" rel="noopener">Dockerfile.turn →</a>
+          {" · "}
+          <a href="https://cloud.rtci.dev" rel="noopener">Need managed TURN? rtci Cloud ($0.05/GB) →</a>
+        </p>
+      </section>
+    </>
+  );
+}

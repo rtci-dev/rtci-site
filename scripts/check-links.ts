@@ -29,7 +29,14 @@ for await (const f of walk(OUT)) {
   }
 }
 
-const assets = new Set(["/styles.css", "/favicon.svg", "/search-index.json", "/sitemap.xml"]);
+const assets = new Set([
+  "/styles.css",
+  "/favicon.svg",
+  "/logo.png",
+  "/logo-512.png",
+  "/search-index.json",
+  "/sitemap.xml",
+]);
 const broken: string[] = [];
 for (const { from, href } of links) {
   const [raw, anchor] = href.split("#");

@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps) {
         </a>
         <nav class="topnav">
           <a href="/docs/install">Install</a>
+          <a href="/turn">TURN</a>
           <a href="/docs/getting-started">Docs</a>
           <a href="/docs/profiles">Profiles</a>
           <a href="/docs/api">API</a>

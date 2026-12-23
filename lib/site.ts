@@ -353,26 +353,56 @@ const WHATS_NEW_1_0_0: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.1.0"
+const WHATS_NEW_1_1_0: WhatsNew = {
+  version: "1.1.0",
+  slug: "rtci-1.1.0",
+  headline:
+    "additive minor release across all **29** published crates (100% SemVer-compatible with `1.0.0`): Linux eBPF XDP/TC TURN kernel offload (`rtci-turn-ebpf`), zero-`sorry` Lean 4 formal proofs + Rust differential oracle, pure-Rust WebM/fMP4 A/V recorder (`rtci-record`), sans-I/O RTSP/RTMP/SRT ingest (`rtci-ingest`), Voice/Multimodal AI Agent Gateway (`rtci-audio::gateway`), and multi-region SFU federation (`rtci-sfu::federation`).",
+  points: [
+    "**Linux eBPF XDP & TC TURN offload (`rtci-turn-ebpf`).** New opt-in MIT/Apache-2.0 crate offloading bidirectional IPv4/UDP `ChannelData` relaying into the Linux kernel via native/generic XDP and TC ingress hooks (`bpf_fib_lookup` + `XDP_TX`/`bpf_redirect`, RFC 1624 incremental checksums, monotonic expiry, per-CPU stats), keeping `rtci-turn` 100% `#![forbid(unsafe_code)]` and non-Linux targets zero-dependency. See [Linux eBPF TURN offload](/docs/turn-ebpf).",
+    "**Lean 4 formal verification & Rust differential oracle (`formal/lean/`).** Introduced pure Lean 4 (`v4.20.0`) protocol proofs (0 `sorry`, 0 custom axioms, zero Mathlib) cross-checked via randomized `rtci-oracle` differential runs in CI. See [Lean 4 formal verification](/docs/formal-verification).",
+    "**Server-side synchronized A/V recorder (`rtci-record`).** Pure-Rust `#![forbid(unsafe_code)]` WebM/Matroska (`WebmMuxer`) and Fragmented MP4/CMAF (`Fmp4Muxer`) recorder with 32-bit RTP timestamp wraparound synchronization and keyframe-aligned segment rotation. See [Synchronized A/V recording](/docs/recording).",
+    "**Zero-transcode RTSP / RTMP / SRT ingest (`rtci-ingest`).** Pure-Rust `#![forbid(unsafe_code)]` sans-I/O RTSP 1.0 client, RTMP 1.0 ingest server, and SRT + MPEG-TS demuxer outputting RFC 6184 WebRTC RTP packets directly. See [RTSP, RTMP & SRT ingest](/docs/ingest).",
+    "**Voice / Multimodal AI Agent Gateway (`rtci-audio::gateway`).** Sans-I/O `VoiceAgentPipeline` with 48 kHz ↔ 16/24 kHz PCM16 resampling, RFC 6464 VAD speech endpointing, atomic `BargeIn` TTS queue flush, and exact 20 ms outbound framing. See [Voice & AI agent gateway](/docs/voice-ai-gateway).",
+    "**Multi-region SFU federation (`rtci-sfu::federation`).** Sans-I/O `FederationTopology` and `FederationRouter` with EWMA RTT/loss/load health + hysteresis, loop-free Dijkstra routing, demand-driven cascade legs, and automatic failover. See [Multi-region SFU federation](/docs/sfu-federation).",
+  ],
+};
+
+const WHATS_NEW_1_2_0: WhatsNew = {
+  version: "1.2.0",
+  slug: "rtci-1.2.0",
+  headline:
+    "additive minor release across all **30** published crates (100% SemVer-compatible with `1.0.0`): sans-I/O IETF Media over QUIC Transport (`rtci-moq`), Lean 4 proofs expanded to 11 modules / 125 theorems, multi-core eBPF TURN offload benchmarks, low-latency `rtci-sfu` defaults with $O(N)$ `ReadyPeers` scheduling, and Safari `a=rtcp-fb rrtr` SDP interop.",
+  points: [
+    "**`rtci-moq` (30th published crate).** Pure-Rust sans-I/O IETF Media over QUIC Transport (MoQT) wire codec, group cache, pub/sub relay, and WebRTC RTP bridge.",
+    "**Low-latency `rtci-sfu` defaults & $O(N)$ scheduling.** Enabled Chrome GCC (`Trendline` + `LossBasedBweV2`), 400 ms `PacerQueueOverflow::Drop` pacer, Safari-compatible SDP, $O(N)$ round-robin `ReadyPeers` queue, and room-coalesced PLIs per `(track_id, rid)`.",
+    "**Formal verification & hardware telemetry.** Expanded Lean 4 proofs to 11 modules / 125 headline theorems (111k+ differential oracle ops) and added zero-root cross-platform GPU/video-engine telemetry (macOS IOKit, NVENC/NVDEC, Linux DRM).",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.3.0"
   ? {
-    version: "1.1.0",
-    slug: "rtci-1.1.0",
+    version: "1.3.0",
+    slug: "rtci-1.3.0",
     headline:
-      "additive minor release across all **29** published crates (100% SemVer-compatible with `1.0.0`): Linux eBPF XDP/TC TURN kernel offload (`rtci-turn-ebpf`), zero-`sorry` Lean 4 formal proofs + Rust differential oracle, pure-Rust WebM/fMP4 A/V recorder (`rtci-record`), sans-I/O RTSP/RTMP/SRT ingest (`rtci-ingest`), Voice/Multimodal AI Agent Gateway (`rtci-audio::gateway`), and multi-region SFU federation (`rtci-sfu::federation`).",
+      "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): native pure-Rust `turns:` TLS 1.3 TURN server with zero-downtime cert hot-reload (`rtci-turn::server::tls`) + prebuilt drop-in `coturn` containers (`ghcr.io/rtci-dev/rtci-turn:latest`), RFC 9266 DTLS `tls-exporter` channel bindings, sans-I/O `rtci-terminal`, RFC 6763 DNS-SD mDNS discovery, cross-modal A/V `abs-capture-time` sync + multi-room playout, and **141** machine-checked Lean 4 theorems.",
     points: [
-      "**Linux eBPF XDP & TC TURN offload (`rtci-turn-ebpf`).** New opt-in MIT/Apache-2.0 crate offloading bidirectional IPv4/UDP `ChannelData` relaying into the Linux kernel via native/generic XDP and TC ingress hooks (`bpf_fib_lookup` + `XDP_TX`/`bpf_redirect`, RFC 1624 incremental checksums, monotonic expiry, per-CPU stats), keeping `rtci-turn` 100% `#![forbid(unsafe_code)]` and non-Linux targets zero-dependency. See [Linux eBPF TURN offload](/docs/turn-ebpf).",
-      "**Lean 4 formal verification & Rust differential oracle (`formal/lean/`).** Introduced 5 pure Lean 4 (`v4.20.0`) modules in `1.1.0` and expanded on `master` to **11 modules / 125 headline theorems** (0 `sorry`, 0 custom axioms, zero Mathlib) across `rtci-srtp`, `rtci-sframe`, `rtci-dtls`, `rtci-ice`, `rtci-sctp`, `rtci-turn-ebpf`, `rtci-record`, `rtci` (JSEP & end-to-end session trace monitor), `rtci-sfu`, and `rtci-moq`, cross-checked via 111,000+ randomized `rtci-oracle` ops and real `RTCPeerConnection` session traces in CI. See [Lean 4 formal verification](/docs/formal-verification).",
-      "**Server-side synchronized A/V recorder (`rtci-record`).** Pure-Rust `#![forbid(unsafe_code)]` WebM/Matroska (`WebmMuxer`: VP8/VP9/AV1/H.264/H.265 + Opus with RFC 7845 `OpusHead`) and Fragmented MP4/CMAF (`Fmp4Muxer`: `ftyp`+`moov` init + per-GOP `moof`+`mdat`) recorder with 32-bit RTP timestamp wraparound synchronization and keyframe-aligned segment rotation. See [Synchronized A/V recording](/docs/recording).",
-      "**Zero-transcode RTSP / RTMP / SRT ingest (`rtci-ingest`).** Pure-Rust `#![forbid(unsafe_code)]` sans-I/O RTSP 1.0 client (`$` TCP interleaved RTP/RTCP), RTMP 1.0 ingest server (handshake, chunk demuxer, AMF0, FLV H.264/Enhanced-RTMP HEVC/AV1/VP9/Opus/AAC), and SRT + 188-byte MPEG-TS PAT/PMT/PES demuxer outputting RFC 6184 WebRTC RTP packets directly. See [RTSP, RTMP & SRT ingest](/docs/ingest).",
-      "**Voice / Multimodal AI Agent Gateway (`rtci-audio::gateway`, `examples/voice-ai-gateway`).** Sans-I/O `VoiceAgentPipeline` with 48 kHz ↔ 16/24 kHz PCM16 resampling, RFC 6464 VAD speech endpointing, atomic `BargeIn` TTS queue flush, exact 20 ms outbound framing, and a zero-dependency JSON DataChannel control protocol (`Transcript`, `BargeIn`, `ToolCall`, `ToolResult`, `AgentState`). See [Voice & AI agent gateway](/docs/voice-ai-gateway).",
-      "**Multi-region SFU federation (`rtci-sfu::federation`, `examples/sfu-federation`).** Sans-I/O `FederationTopology` and `FederationRouter` with EWMA RTT/loss/load health + hysteresis, loop-free Dijkstra routing with split-horizon & `HopPath` cycle prevention, demand-driven `0 → 1` / `1 → 0` cascade leg management, active-speaker pinning with video-leg caps, and automatic relay failover with `RequestKeyframe` emission. See [Multi-region SFU federation](/docs/sfu-federation).",
+      "**Native TURN-over-TLS (`rtci-turn`, feature `tls`) & drop-in `coturn` images.** Pure-Rust `tokio-rustls` `turns:` listeners (`5349` / `443`, ALPN `stun.turn`) with wait-free `ArcSwap` PEM mtime + `SIGHUP` zero-downtime certificate hot-reload, plus multi-arch `ghcr.io/rtci-dev/rtci-turn:latest` containers and 2.5 MB static Linux tarballs. See [Drop-in coturn replacement](/turn) and [TURN server](/docs/turn-server).",
+      "**RFC 9266 DTLS `tls-exporter` channel bindings (`rtci`).** `RTCPeerConnection::channel_binding() -> Option<[u8; 32]>` exports `EXPORTER-Channel-Binding` prior to RFC 8446 App. E.1.4 exporter-secret zeroization, rotating on DTLS restart and clearing on close with zero inline footprint overhead on idle peer connections.",
+      "**`rtci-terminal` (31st published crate).** Pure-Rust sans-I/O (`#![forbid(unsafe_code)]`, deterministic `Instant`, zero crypto dependencies) multi-terminal distributed fabric crate with Semantic UI + `UiPatch` diffs, `SurfaceManager` (`Move`/`Mirror` handoff), `MultiRoomMicArbiter`, DTLS-bound `TrustGate`, and optional `rtci-moq` multi-building fanout.",
+      "**RFC 6763 DNS-SD LAN discovery (`rtci-mdns::dns_sd`).** Sans-I/O `DnsSdAgent` with PTR/SRV/TXT/A/AAAA record codec and browsing/advertisement state machine for zero-config LAN discovery.",
+      "**Cross-modal A/V `abs-capture-time` sync & multi-room playout (`rtci-audio`, `rtci-video`, `rtci-sfu`).** 64-bit NTP `abs-capture-time` correlation across audio/video pipelines plus sans-I/O `MultiRoomPlayoutAligner` and `MultiRoomAudioRouter` floor ducking.",
+      "**141 Lean 4 theorems (0 `sorry`, 0 custom axioms).** Added `RtciFormal.Terminal` (16 constructive theorems covering `TrustGate` anti-replay/non-bypassability and `SurfaceManager` handoff consistency), raising the suite to 12 modules / 141 audited theorems with 131k+ Rust differential oracle ops. See [Lean 4 formal verification](/docs/formal-verification).",
+      "**Free public community STUN servers.** Powered by `rtci-turn`: `stun:turn-us.reachmy.dev:3478` (Kansas City, USA) and `stun:turn-eu.reachmy.dev:3478` (Helsinki, Finland).",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.1.0"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.3.0"
   ? [
+    WHATS_NEW_1_2_0,
+    WHATS_NEW_1_1_0,
     WHATS_NEW_1_0_0,
     WHATS_NEW_0_9_0,
     WHATS_NEW_0_8_3,

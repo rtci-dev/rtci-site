@@ -33,7 +33,7 @@ import { applyOverrides, checkOverride, loadOverrides, type Override } from "../
 type RepoKey = keyof typeof RELEASES;
 
 /** The number of crates the rtci workspace publishes (README "Crates"); checked. */
-const RTCI_PUBLISHED = 29;
+const RTCI_PUBLISHED = 31;
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const args = Object.fromEntries(

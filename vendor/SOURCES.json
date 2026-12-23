@@ -2,9 +2,9 @@
   "note": "Verbatim copies of files at the release tags below, written by scripts/sync.ts. Do not edit. Pages apply the site's revisions in overrides/ on top (lib/overrides.ts).",
   "repos": {
     "rtci": {
-      "repo": "https://github.com/Brainwires/rtci",
-      "tag": "v1.1.0",
-      "commit": "d5bc94b15a86b53462b1b7579dd328a74586aac0",
+      "repo": "https://github.com/rtci-dev/rtci",
+      "tag": "v1.3.0",
+      "commit": "9d4043d01cce98c3f9a8088dd7226541abba0f3d",
       "files": [
         "README.md",
         "CHANGELOG.md",
@@ -38,6 +38,7 @@
         "rtci-interceptor-derive/README.md",
         "rtci-media/README.md",
         "rtci-mdns/README.md",
+        "rtci-moq/README.md",
         "rtci-record/README.md",
         "rtci-rtcp/README.md",
         "rtci-rtp/README.md",
@@ -49,6 +50,7 @@
         "rtci-simnet/README.md",
         "rtci-srtp/README.md",
         "rtci-stun/README.md",
+        "rtci-terminal/README.md",
         "rtci-turn/README.md",
         "rtci-turn-ebpf/README.md",
         "rtci-video/README.md",
@@ -57,16 +59,16 @@
       ]
     },
     "rtci-host": {
-      "repo": "https://github.com/Brainwires/rtci-host",
-      "tag": "v0.8.0",
-      "commit": "58d1d813bd513d04f5a76345897c03d44e61c85c",
+      "repo": "https://github.com/rtci-dev/rtci-host",
+      "tag": "v0.10.0",
+      "commit": "3fa54ac2c1cf57ea428e13d594d2797103f63cb0",
       "files": [
         "crates/rtci-host/README.md",
         "CHANGELOG.md"
       ]
     },
     "rtci-ffi": {
-      "repo": "https://github.com/Brainwires/rtci-ffi",
+      "repo": "https://github.com/rtci-dev/rtci-ffi",
       "tag": "v0.5.0",
       "commit": "9431f04d0322fba1019c86b77f2d559ba6fbae81",
       "files": [

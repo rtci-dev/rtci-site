@@ -1,20 +1,20 @@
 ---
 title: Lean 4 formal verification & differential oracle
 slug: formal-verification
-lead: Eleven pure Lean 4 modules proving 125 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, wire codecs, eBPF checksum arithmetic, federation routing, and end-to-end WebRTC session trace monitor—cross-checked against 10 Rust crates via 111,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, and 170 fuzz targets.
+lead: Twelve pure Lean 4 modules proving 141 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, wire codecs, eBPF checksum arithmetic, federation routing, terminal trust/handoff, and end-to-end WebRTC session trace monitor—cross-checked against 11 Rust crates via 131,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, and 170 fuzz targets.
 ---
 
-Alongside the [RFC conformance audit](/docs/conformance), 8,600+ tests, **17 Kani harnesses**, and **170 fuzz targets** across 16 fuzz crates, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/Brainwires/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `master` (`b4a4257fe`) expands it to all 11 modules and 125 headline theorems). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
+Alongside the [RFC conformance audit](/docs/conformance), 8,900+ tests, **17 Kani harnesses**, and **170 fuzz targets** across 16 fuzz crates, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/rtci-dev/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `v1.3.0` expands it to all 12 modules and 141 headline theorems). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
 
 ## Verification guarantees
 
-- **125 headline theorems** across **11 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, and `RtciFormal.TraceMonitor`).
-- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 125 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
-- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 125-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
+- **141 headline theorems** across **12 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, `RtciFormal.TraceMonitor`, and `RtciFormal.Terminal`).
+- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 141 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
+- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 141-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
 - **Bit-vector exhaustiveness**: bit-packing, RFC 1982 serial-number arithmetic, and RFC 1624 incremental IPv4/UDP checksum theorems (`PackedSentSlot`, `sna32*`, `sna16lt`, `incrementalIpCsum`, `incrementalUdpCsum`) are discharged with `bv_decide` over the full `2^16`, `2^32 × 2^32`, and `2^64` input spaces rather than sampled tests.
-- **111,000+ randomized & boundary differential oracle operations** across **10 Rust crates** plus an **end-to-end `RTCPeerConnection` session trace conformance monitor** (`tests/lean_trace_conformance_rtc2rtc.rs` via `rtci-oracle trace-check`) and the **`lean_oracle_diff` libFuzzer target**.
+- **131,000+ randomized & boundary differential oracle operations** across **11 Rust crates** plus an **end-to-end `RTCPeerConnection` session trace conformance monitor** (`tests/lean_trace_conformance_rtc2rtc.rs` via `rtci-oracle trace-check`) and the **`lean_oracle_diff` libFuzzer target**.
 
-## The eleven Lean 4 modules (125 headline theorems)
+## The twelve Lean 4 modules (141 headline theorems)
 
 ### 1. `RtciFormal.Srtp` — [`rtci-srtp`](/docs/api/rtci-srtp) (11 theorems)
 
@@ -191,11 +191,20 @@ Composes JSEP (RFC 9429), ICE (RFC 8445), Consent Freshness (RFC 7675), DTLS 1.3
 | `validateTrace_no_dtls_replay`                                                        | No DTLS `(epoch, seq)` record is ever replayed in an accepted session trace                  |
 | `validateTrace_no_sframe_replay`                                                      | No SFrame counter is ever replayed outside the sliding window in an accepted session trace   |
 
-## Bridging proofs to Rust: `rtci-oracle` (111,000+ differential ops)
+### 12. `RtciFormal.Terminal` — [`rtci-terminal`](/docs/api/rtci-terminal) (16 theorems)
 
-Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles all 11 verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
+Mirrors `TrustGate` and `SurfaceManager` in `rtci-terminal` (`v1.3.0`), proving RFC 9266 DTLS channel-bound step-up authorization and multi-surface handoff invariants:
 
-Across **10 Rust crates**, CI runs both boundary tests and deterministic high-volume randomized multi-step differential stress tests (**111,000+ operations total**) comparing the production Rust crates directly against `rtci-oracle`:
+| Invariant family | Proved guarantees |
+| --- | --- |
+| `TrustGate` non-bypassability & anti-replay | Hardware step-up actions never execute on ambient presence alone; challenges are single-use, expire strictly after TTL, and invalidate immediately on DTLS channel-binding rotation |
+| `SurfaceManager` handoff consistency | `Move` transfers ownership cleanly with a single active host, `Mirror` tracks replica sets without duplicates, and disconnecting a surface preserves ownership invariants |
+
+## Bridging proofs to Rust: `rtci-oracle` (131,000+ differential ops)
+
+Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles all 12 verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
+
+Across **11 Rust crates**, CI runs both boundary tests and deterministic high-volume randomized multi-step differential stress tests (**131,000+ operations total**) comparing the production Rust crates directly against `rtci-oracle`:
 
 | Rust crate & test file                          | Oracle commands                                                         | Verified coverage                                                                                                                                                     |
 | ----------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -209,6 +218,7 @@ Across **10 Rust crates**, CI runs both boundary tests and deterministic high-vo
 | `rtci-sfu/src/lean_oracle_test.rs`              | `sfu-hop-trace`, `sfu-select-hop`                                       | `HopPath::new`/`extend`/`contains` split-horizon cycle prevention & next-hop selection (+ **10,000** randomized ops)                                                  |
 | `rtci-moq/src/lean_oracle_test.rs`              | `moq-varint-encode`, `moq-varint-decode`, `moq-cache-trace`             | RFC 9000 `encode_varint`/`decode_varint` & `GroupCache` bounded eviction (+ **10,500** randomized ops)                                                                |
 | `src/peer_connection/state/lean_oracle_test.rs` | `jsep-next`, `jsep-check`                                               | Exhaustive **288-cell** JSEP signaling state matrix + **10,000** randomized signaling state-machine steps                                                             |
+| `rtci-terminal/src/lean_oracle_test.rs`         | `terminal-trust-*`, `terminal-surface-*`                                | `TrustGate` step-up anti-replay & channel-binding rotation + `SurfaceManager` handoff consistency (+ **20,000** randomized ops)                                       |
 
 ### End-to-end `RTCPeerConnection` session trace conformance
 

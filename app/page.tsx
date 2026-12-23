@@ -90,6 +90,8 @@ const COMPANION_CRATES = new Set([
   "rtci-turn-ebpf",
   "rtci-record",
   "rtci-ingest",
+  "rtci-moq",
+  "rtci-terminal",
 ]);
 
 const FAMILY = [
@@ -100,7 +102,7 @@ const FAMILY = [
     body: byName.rtci.description,
     extra: `and ${
       crates.rtci.filter((c) => !COMPANION_CRATES.has(c.name)).length
-    } protocol crates (rtci-ice, rtci-dtls, rtci-sctp, rtci-sframe, ...), each usable alone, plus 11 companion crates (rtci-stream-driver, rtci-sfu, rtci-whip, rtci-turn-ebpf, rtci-record, rtci-ingest, rtci-video, rtci-audio, rtci-capture, rtci-simnet, rtci-c) — ${crates.rtci.length} published crates (30 workspace crates with rtci-moq on master).`,
+    } protocol crates (rtci-ice, rtci-dtls, rtci-sctp, rtci-sframe, ...), each usable alone, plus 13 companion crates (rtci-stream-driver, rtci-sfu, rtci-whip, rtci-turn-ebpf, rtci-record, rtci-ingest, rtci-moq, rtci-terminal, rtci-video, rtci-audio, rtci-capture, rtci-simnet, rtci-c) — ${crates.rtci.length} published crates on crates.io.`,
     repo: RTCI.repo,
   },
   {
@@ -149,6 +151,7 @@ export default function Landing() {
         </p>
         <div class="cta">
           <a class="btn primary" href="/docs/install">Install</a>
+          <a class="btn" href="/turn">Drop-in coturn</a>
           <a class="btn" href="/docs/getting-started">Get started</a>
           <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
           <a class="btn" href="/docs/profiles">Behaviour profiles</a>
@@ -164,20 +167,22 @@ export default function Landing() {
               <a href="/docs/changelog#whats-new">What&apos;s new in {WHATS_NEW.version}</a>.
             </p>
           </div>
+        )}
         <div class="callout">
           <p>
             <strong>
+              Drop-in <code>coturn</code> replacement (<a href="/turn">rtci.dev/turn</a>) &amp;{" "}
               rtci Cloud (<a href="https://cloud.rtci.dev" rel="noopener">cloud.rtci.dev</a>):
             </strong>{" "}
-            Managed pure-Rust TURN/<code>turns:5349</code> edge relays ($0.05/GB with hard spending caps),
-            zero-access SFrame E2EE WHIP/WHEP SFU rooms, sovereign US &amp; EU region pinning, and
-            Bring-Your-Own-Cloud (BYOC) edge mode — plus free public STUN at{" "}
-            <code>stun:turn-us.rtci.dev:3478</code> and <code>stun:turn-eu.rtci.dev:3478</code>.{" "}
-            <a href="https://cloud.rtci.dev" rel="noopener">Launch rtci Cloud →</a> ·{" "}
-            <a href="https://cloud.rtci.dev/test" rel="noopener">Run live NAT/ICE tester</a>
+            Self-host <code>ghcr.io/rtci-dev/rtci-turn:latest</code> (+37% UDP throughput, 10× less
+            RAM, native <code>turns:5349</code> TLS 1.3 hot-reload, zero OpenSSL) or use managed
+            US/EU relays ($0.05/GB with hard spending caps) — plus free public STUN at{" "}
+            <code>stun:turn-us.reachmy.dev:3478</code> and{" "}
+            <code>stun:turn-eu.reachmy.dev:3478</code>.{" "}
+            <a href="/turn">Deploy rtci-turn →</a> ·{" "}
+            <a href="https://cloud.rtci.dev" rel="noopener">Launch rtci Cloud →</a>
           </p>
         </div>
-        )}
         <Code
           lang="rust"
           source="README.md, Event Loop Example (excerpt)"
@@ -241,11 +246,10 @@ export default function Landing() {
         <div class="pillar-head">
           <h2>Status, as released</h2>
           <p>
-            Stable {RTCI.version} across 29 published crates (30 workspace crates total with{" "}
-            <code>rtci-moq</code> on{" "}
-            <code>master</code>) under Semantic Versioning 2.0.0 — 8,600+ tests, 170 fuzz targets,
-            17 Kani harnesses, and 125 machine-checked Lean 4 theorems (external security audit
-            tracked post-1.0). From the audit&apos;s generated counts at {RTCI.tag} (
+            Stable {RTCI.version} across {crates.rtci.length} published crates under Semantic
+            Versioning 2.0.0 — 8,900+ tests, 170 fuzz targets, 17 Kani harnesses, and 141
+            machine-checked Lean 4 theorems (external security audit tracked post-1.0). From the
+            audit&apos;s generated counts at {RTCI.tag} (
             <a href={blobAt("rtci", "docs/conformance/audit/COUNTS.md")} rel="noopener">
               COUNTS.md
             </a>
@@ -296,7 +300,7 @@ export default function Landing() {
         <p class="pillar-link">
           <a href="/docs/conformance">How the audit works, and what is open →</a>
           {" · "}
-          <a href="/docs/formal-verification">125 Lean 4 theorems &amp; differential oracle →</a>
+          <a href="/docs/formal-verification">141 Lean 4 theorems &amp; differential oracle →</a>
           {" · "}
           <a href="/docs/benchmarks">Benchmarks &amp; Chrome 159 preview →</a>
         </p>
@@ -327,15 +331,15 @@ export default function Landing() {
             </h3>
             <p>
               Peer-to-peer remote desktop (
-              <a href="https://github.com/Brainwires/rtci-access" rel="noopener">
-                Brainwires/rtci-access
+              <a href="https://github.com/rtci-dev/rtci-access" rel="noopener">
+                rtci-dev/rtci-access
               </a>
               ): H.264/AV1 video tracks and DataChannel control/input over <code>rtci</code>.
             </p>
           </div>
           <div class="feature">
             <h3>
-              <a href="https://github.com/Brainwires/rtci-live" rel="noopener">rtci-live</a>
+              <a href="https://github.com/rtci-dev/rtci-live" rel="noopener">rtci-live</a>
             </h3>
             <p>
               Low-latency live broadcast platform combining WHIP/WHEP, RTMP/SRT ingest (
@@ -345,11 +349,11 @@ export default function Landing() {
           </div>
           <div class="feature">
             <h3>
-              <a href="https://github.com/Brainwires/chromium-rtci" rel="noopener">
+              <a href="https://github.com/rtci-dev/chromium-rtci" rel="noopener">
                 chromium-rtci
               </a>{" "}
               &amp;{" "}
-              <a href="https://github.com/Brainwires/rtci-chrome-ext" rel="noopener">
+              <a href="https://github.com/rtci-dev/rtci-chrome-ext" rel="noopener">
                 rtci-chrome-ext
               </a>
             </h3>
