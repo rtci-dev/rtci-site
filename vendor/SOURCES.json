@@ -69,8 +69,8 @@
     },
     "rtci-ffi": {
       "repo": "https://github.com/rtci-dev/rtci-ffi",
-      "tag": "v0.5.0",
-      "commit": "9431f04d0322fba1019c86b77f2d559ba6fbae81",
+      "tag": "v0.6.0",
+      "commit": "6f1bb65c581073466e102d687f582ec4fa40e9c4",
       "files": [
         "README.md",
         "CHANGELOG.md"

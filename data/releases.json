@@ -18,23 +18,23 @@
     "license": "MIT OR Apache-2.0"
   },
   "rtci-ffi": {
-    "version": "0.5.0",
-    "tag": "v0.5.0",
-    "commit": "9431f04d0322fba1019c86b77f2d559ba6fbae81",
+    "version": "0.6.0",
+    "tag": "v0.6.0",
+    "commit": "6f1bb65c581073466e102d687f582ec4fa40e9c4",
     "repo": "https://github.com/rtci-dev/rtci-ffi",
     "rustVersion": null,
     "edition": "2024",
     "license": "MIT OR Apache-2.0",
     "assets": {
-      "sha256sums": "https://github.com/rtci-dev/rtci-ffi/releases/download/v0.5.0/SHA256SUMS",
+      "sha256sums": "https://github.com/rtci-dev/rtci-ffi/releases/download/v0.6.0/SHA256SUMS",
       "files": [
         {
           "file": "rtci_ffi.aarch64-apple-darwin.dylib",
-          "sha256": "de08ee98d437f98e23e72fa59124a1d4498520a4712b0effb2b8c487b31cf105"
+          "sha256": "d8cf017c901d122e89788ec93568541d3d0144394ad8aa9a6b205882fc3dd11c"
         },
         {
           "file": "rtci_ffi.aarch64-unknown-linux-gnu.so",
-          "sha256": "a64fa819a110388ace5fdaae533d58dde22d4b17655c1f2b4d8aad2da8f37647"
+          "sha256": "d1a76a48b29abb3d18bf01aa5b1982be3cfa0d8820775456069757dcd6ca0237"
         },
         {
           "file": "rtci_ffi.ts",
@@ -42,15 +42,15 @@
         },
         {
           "file": "rtci_ffi.x86_64-apple-darwin.dylib",
-          "sha256": "8fb2b7a681b336f14f4a59bfcd617a2129c3b8ef2433de11662895b4df055d09"
+          "sha256": "584fec1f2558f6f80e4e8a1199a7724f6d2d42c5c4a13802beb61237dce08eab"
         },
         {
           "file": "rtci_ffi.x86_64-pc-windows-msvc.dll",
-          "sha256": "b27898348dd00c40c8d13f46879d03eccfd42788f85904923569c06f5eed778c"
+          "sha256": "3ee2bf7dfa9631aeb81573c8fc1afd3067c87bd6786890fa8fd24d12d4dd1e85"
         },
         {
           "file": "rtci_ffi.x86_64-unknown-linux-gnu.so",
-          "sha256": "fecc1d630b9800b1c7b9529dc09192d6ff15bb67c4a4e9b36b14374e2949236d"
+          "sha256": "764938ff8cac156fe04c098d1fd650bd02dda2713b73d9afed2b2153afeddcca"
         },
         {
           "file": "rust_type.ts",

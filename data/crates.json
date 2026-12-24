@@ -1362,7 +1362,7 @@
     "name": "rtci-ffi",
     "repo": "rtci-ffi",
     "dir": "",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "rtci-host as a dynamic library for JavaScript runtimes that load WebRTC through FFI (dodo-bindgen)",
     "edition": "2024",
     "license": "MIT OR Apache-2.0",
@@ -1382,13 +1382,13 @@
     },
     "rtci-ffi": {
       "rtci": {
-        "version": "0.8",
+        "version": "1.3.0",
         "default-features": false,
         "features": [
           "crypto-aws-lc-rs"
         ]
       },
-      "rtci-host": "0.6"
+      "rtci-host": "0.10"
     }
   }
 }
