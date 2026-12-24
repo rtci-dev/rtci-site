@@ -27,7 +27,8 @@ const PLAYGROUND_STYLE = `
 .pg-panel.active { display: block; }
 `;
 
-const SNIPPET_RUST = `use rtci::peer_connection::{RTCPeerConnection, configuration::RTCConfiguration};
+const SNIPPET_RUST =
+  `use rtci::peer_connection::{RTCPeerConnection, configuration::RTCConfiguration};
 
 // Pure-Rust sans-I/O WebRTC with DTLS 1.3 + ML-KEM-768 post-quantum KEX
 let mut pc = RTCPeerConnection::new(RTCConfiguration::default())?;
@@ -79,9 +80,10 @@ export default function PlaygroundPage() {
           Interactive <span class="accent">WebRTC</span> Playground.
         </h1>
         <p class="tagline">
-          Probe our live <code>rtci-turn {RTCI.version}</code> edge servers in Kansas City (US) and
-          Helsinki (EU), run a real DTLS + SCTP DataChannel RTT &amp; throughput test right in this
-          tab, and inspect your browser&apos;s hardware video codec capabilities.
+          Probe our live <code>rtci-turn {RTCI.version}</code>{" "}
+          edge servers in Kansas City (US) and Helsinki (EU), run a real DTLS + SCTP DataChannel RTT
+          &amp; throughput test right in this tab, and inspect your browser&apos;s hardware video
+          codec capabilities.
         </p>
         <div class="pg-controls">
           <button id="pg-run-all" class="btn primary" type="button">
@@ -164,7 +166,9 @@ export default function PlaygroundPage() {
 
         <h3 style="margin:.75rem 0 .4rem;font-size:.95rem">Live Diagnostic Trace</h3>
         <div id="pg-log" class="pg-log">
-          Waiting for test run… (Uses stun:turn-us.reachmy.dev:3478 &amp; stun:turn-eu.reachmy.dev:3478 — zero data leaves your browser except standard RFC 8489 STUN Binding requests.)
+          Waiting for test run… (Uses stun:turn-us.reachmy.dev:3478 &amp;
+          stun:turn-eu.reachmy.dev:3478 — zero data leaves your browser except standard RFC 8489
+          STUN Binding requests.)
         </div>
       </section>
 
@@ -173,8 +177,8 @@ export default function PlaygroundPage() {
           <h2>Use rtci from any language</h2>
           <p>
             One pure-Rust WebRTC engine (<code>rtci {RTCI.version}</code>) exposed natively in Rust
-            or through signed prebuilt <code>rtci-ffi {FFI.version}</code> bindings for Python,
-            Swift, Bun/Node.js, Deno, and C99:
+            or through signed prebuilt <code>rtci-ffi {FFI.version}</code>{" "}
+            bindings for Python, Swift, Bun/Node.js, Deno, and C99:
           </p>
         </div>
         <div class="pg-tabs" role="tablist">

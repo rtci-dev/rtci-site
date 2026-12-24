@@ -157,7 +157,9 @@ export default function Landing() {
           <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
           <a class="btn" href="/docs/profiles">Behaviour profiles</a>
           <a class="btn" href="/docs/api">API reference</a>
-          <a class="btn" href="https://cloud.rtci.dev" rel="noopener">rtci Cloud &amp; Free STUN →</a>
+          <a class="btn" href="https://cloud.rtci.dev" rel="noopener">
+            rtci Cloud &amp; Free STUN →
+          </a>
         </div>
         <Code lang="sh">{`cargo add rtci@${RTCI.version}`}</Code>
         {WHATS_NEW && (
@@ -175,12 +177,13 @@ export default function Landing() {
               Drop-in <code>coturn</code> replacement (<a href="/turn">rtci.dev/turn</a>) &amp;{" "}
               rtci Cloud (<a href="https://cloud.rtci.dev" rel="noopener">cloud.rtci.dev</a>):
             </strong>{" "}
-            Self-host <code>ghcr.io/rtci-dev/rtci-turn:latest</code> (+37% UDP throughput, 10× less
-            RAM, native <code>turns:5349</code> TLS 1.3 hot-reload, zero OpenSSL) or use managed
-            US/EU relays ($0.05/GB with hard spending caps) — plus free public STUN at{" "}
-            <code>stun:turn-us.reachmy.dev:3478</code> and{" "}
-            <code>stun:turn-eu.reachmy.dev:3478</code>.{" "}
-            <a href="/turn">Deploy rtci-turn →</a> ·{" "}
+            Self-host <code>ghcr.io/rtci-dev/rtci-turn:latest</code>{" "}
+            (+37% UDP throughput, 10× less RAM, native <code>turns:5349</code>{" "}
+            TLS 1.3 hot-reload, zero OpenSSL) or use managed US/EU relays ($0.05/GB with hard
+            spending caps) — plus free public STUN at <code>stun:turn-us.reachmy.dev:3478</code> and
+            {" "}
+            <code>stun:turn-eu.reachmy.dev:3478</code>. <a href="/turn">Deploy rtci-turn →</a> ·
+            {" "}
             <a href="https://cloud.rtci.dev" rel="noopener">Launch rtci Cloud →</a>
           </p>
         </div>
@@ -247,10 +250,10 @@ export default function Landing() {
         <div class="pillar-head">
           <h2>Status, as released</h2>
           <p>
-            Stable {RTCI.version} across {crates.rtci.length} published crates under Semantic
-            Versioning 2.0.0 — 8,900+ tests, 170 fuzz targets, 17 Kani harnesses, and 141
-            machine-checked Lean 4 theorems (external security audit tracked post-1.0). From the
-            audit&apos;s generated counts at {RTCI.tag} (
+            Stable {RTCI.version} across {crates.rtci.length}{" "}
+            published crates under Semantic Versioning 2.0.0 — 8,900+ tests, 170 fuzz targets, 17
+            Kani harnesses, and 141 machine-checked Lean 4 theorems (external security audit tracked
+            post-1.0). From the audit&apos;s generated counts at {RTCI.tag} (
             <a href={blobAt("rtci", "docs/conformance/audit/COUNTS.md")} rel="noopener">
               COUNTS.md
             </a>
@@ -374,10 +377,15 @@ export default function Landing() {
         <div class="pillar-head">
           <h2>Commercial Support &amp; Custom Integrations</h2>
           <p>
-            <code>rtci</code> is open-source under MIT / Apache-2.0. Teams shipping real-time media,
-            robotics teleop, telehealth, or CNSA 2.0 / FIPS 140-3 systems can work directly with the
-            author (<a href="https://joshguyette.com" rel="noopener">Joshua Guyette</a> ·{" "}
-            <a href="https://brainwires.net" rel="noopener">Brainwires</a>):
+            <code>rtci</code>{" "}
+            is open-source under MIT / Apache-2.0. Teams shipping real-time media, robotics teleop,
+            telehealth, or CNSA 2.0 / FIPS 140-3 systems can work directly with the author (<a
+              href="https://joshguyette.com"
+              rel="noopener"
+            >
+              Joshua Guyette
+            </a>{" "}
+            · <a href="https://brainwires.net" rel="noopener">Brainwires</a>):
           </p>
         </div>
         <div class="features compact">
@@ -385,8 +393,8 @@ export default function Landing() {
             <h3>Integration &amp; Architecture Sprints</h3>
             <p>
               Fixed-scope engineering to replace <code>libwebrtc</code>, integrate{" "}
-              <code>rtci-c</code> / <code>rtci-sfu</code> / <code>rtci-turn-ebpf</code>, or enable
-              strict CNSA 2.0 + FIPS 140-3 crypto.
+              <code>rtci-c</code> / <code>rtci-sfu</code> /{" "}
+              <code>rtci-turn-ebpf</code>, or enable strict CNSA 2.0 + FIPS 140-3 crypto.
             </p>
           </div>
           <div class="feature">
@@ -399,9 +407,10 @@ export default function Landing() {
           <div class="feature">
             <h3>Managed / BYOC Edge &amp; OEM KVM</h3>
             <p>
-              Use <a href="https://cloud.rtci.dev" rel="noopener">rtci Cloud</a> (managed US/EU
-              TURN/SFU or BYOC inside your VPC) or embed{" "}
-              <a href="https://reachmy.dev" rel="noopener">ReachMyDevice</a> white-label browser KVM.
+              Use <a href="https://cloud.rtci.dev" rel="noopener">rtci Cloud</a>{" "}
+              (managed US/EU TURN/SFU or BYOC inside your VPC) or embed{" "}
+              <a href="https://reachmy.dev" rel="noopener">ReachMyDevice</a>{" "}
+              white-label browser KVM.
             </p>
           </div>
         </div>

@@ -195,10 +195,10 @@ Composes JSEP (RFC 9429), ICE (RFC 8445), Consent Freshness (RFC 7675), DTLS 1.3
 
 Mirrors `TrustGate` and `SurfaceManager` in `rtci-terminal` (`v1.3.0`), proving RFC 9266 DTLS channel-bound step-up authorization and multi-surface handoff invariants:
 
-| Invariant family | Proved guarantees |
-| --- | --- |
+| Invariant family                            | Proved guarantees                                                                                                                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TrustGate` non-bypassability & anti-replay | Hardware step-up actions never execute on ambient presence alone; challenges are single-use, expire strictly after TTL, and invalidate immediately on DTLS channel-binding rotation |
-| `SurfaceManager` handoff consistency | `Move` transfers ownership cleanly with a single active host, `Mirror` tracks replica sets without duplicates, and disconnecting a surface preserves ownership invariants |
+| `SurfaceManager` handoff consistency        | `Move` transfers ownership cleanly with a single active host, `Mirror` tracks replica sets without duplicates, and disconnecting a surface preserves ownership invariants           |
 
 ## Bridging proofs to Rust: `rtci-oracle` (131,000+ differential ops)
 

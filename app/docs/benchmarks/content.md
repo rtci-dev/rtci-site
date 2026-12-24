@@ -22,16 +22,16 @@ Every number in this file comes from an automated GitHub Actions workflow run wi
 
 Measured `2026-12-23` on Apple M5 Pro (18 cores, macOS 27.2.1, `rustc 1.100.1`, Clang 17 `-O3`, OpenSSL 3.5.10). Both senders — `TailRTC` (`LewisOrton/tailremote v2.4.0`, `libtailrtc.a` compiled in Release mode) and `rtci 1.3.0` (`crypto-ring`, DTLS 1.3 + hybrid post-quantum `X25519MLKEM768`) — drove the exact same `rtci` WebRTC receiver over real loopback UDP sockets (`4 MiB` `SO_SNDBUF`/`SO_RCVBUF`, `80 Mbps` GCC ceiling).
 
-| Workload | `TailRTC` (C11, DTLS 1.2) | **`rtci 1.3.0`** (Rust, DTLS 1.3 + PQ) | Result |
-| --- | ---: | ---: | --- |
-| Pure SRTP protect (100k × 1,200 B RTP) | `525.5 ns/pkt` (`18.45 Gbit/s`, `1.90 Mpps`, AES-CM+HMAC) | **`212.5 ns/pkt`** (**`45.63 Gbit/s`**, **`4.71 Mpps`**, AEAD AES-128-GCM) | **`rtci` 2.47× faster** |
-| Session setup — DTLS ready (10 runs, p50 / p95) | `1.61 ms` / `12.23 ms` | **`1.47 ms`** / **`1.72 ms`** | **`rtci` 7.1× tighter p95** |
-| Session setup — DC open (10 runs, p50 / p95) | `1.84 ms` / `12.95 ms` | `1.87 ms` / **`2.02 ms`** | **`rtci` 6.4× tighter p95** |
-| 79.8 KiB ordered DataChannel (`TailRTC` README bench, p50 / p95) | `1.30 ms` / `1.51 ms` | **`0.42 ms`** / **`0.51 ms`** | **`rtci` 3.1× faster** |
-| 100 B remote-desktop input event (300 msgs, p50 / p99) | `24 µs` / `68 µs` | `25 µs` / `89 µs` | Tie (`~25 µs`) |
-| 16 KiB sustained DataChannel throughput (300 msgs) | `733.2 Mbit/s` | **`1,455.1 Mbit/s`** | **`rtci` 1.98× faster** |
-| 1440p120 H.264 stream (360 × 35 KB @ 120 fps, 33.6 Mbps, p50 / p99) | `0.34 ms` / `0.51 ms` | `0.35 ms` / `0.68 ms` (`gcc`), `0.37 ms` / `0.56 ms` (`lan`) | Tie (`~0.35 ms`) |
-| 4K60 H.264 stream (180 × 70 KB @ 60 fps, 33.6 Mbps, p50 / p99) | `0.72 ms` / `0.96 ms` | **`0.64 ms`** / **`0.76 ms`** (`lan`) | **`rtci` 1.26× tighter p99** |
+| Workload                                                            |                                 `TailRTC` (C11, DTLS 1.2) |                                     **`rtci 1.3.0`** (Rust, DTLS 1.3 + PQ) | Result                       |
+| ------------------------------------------------------------------- | --------------------------------------------------------: | -------------------------------------------------------------------------: | ---------------------------- |
+| Pure SRTP protect (100k × 1,200 B RTP)                              | `525.5 ns/pkt` (`18.45 Gbit/s`, `1.90 Mpps`, AES-CM+HMAC) | **`212.5 ns/pkt`** (**`45.63 Gbit/s`**, **`4.71 Mpps`**, AEAD AES-128-GCM) | **`rtci` 2.47× faster**      |
+| Session setup — DTLS ready (10 runs, p50 / p95)                     |                                    `1.61 ms` / `12.23 ms` |                                              **`1.47 ms`** / **`1.72 ms`** | **`rtci` 7.1× tighter p95**  |
+| Session setup — DC open (10 runs, p50 / p95)                        |                                    `1.84 ms` / `12.95 ms` |                                                  `1.87 ms` / **`2.02 ms`** | **`rtci` 6.4× tighter p95**  |
+| 79.8 KiB ordered DataChannel (`TailRTC` README bench, p50 / p95)    |                                     `1.30 ms` / `1.51 ms` |                                              **`0.42 ms`** / **`0.51 ms`** | **`rtci` 3.1× faster**       |
+| 100 B remote-desktop input event (300 msgs, p50 / p99)              |                                         `24 µs` / `68 µs` |                                                          `25 µs` / `89 µs` | Tie (`~25 µs`)               |
+| 16 KiB sustained DataChannel throughput (300 msgs)                  |                                            `733.2 Mbit/s` |                                                       **`1,455.1 Mbit/s`** | **`rtci` 1.98× faster**      |
+| 1440p120 H.264 stream (360 × 35 KB @ 120 fps, 33.6 Mbps, p50 / p99) |                                     `0.34 ms` / `0.51 ms` |               `0.35 ms` / `0.68 ms` (`gcc`), `0.37 ms` / `0.56 ms` (`lan`) | Tie (`~0.35 ms`)             |
+| 4K60 H.264 stream (180 × 70 KB @ 60 fps, 33.6 Mbps, p50 / p99)      |                                     `0.72 ms` / `0.96 ms` |                                      **`0.64 ms`** / **`0.76 ms`** (`lan`) | **`rtci` 1.26× tighter p99** |
 
 > **Scope note:** `TailRTC` is a single-purpose, host-only, LAN/Tailscale-only C11 WebRTC sender (~150 KB static lib) with DTLS 1.2, no TURN relay, no receive pipeline, and no multi-party SFU. `rtci 1.3.0` matches or beats `TailRTC` across every remote-desktop transport metric while shipping full RFC 8656 TURN/TURNS, DTLS 1.3 + ML-KEM post-quantum key exchange, RFC 9266 channel binding, RTT-adaptive `playout-delay` (`0/0 ms` on LAN), hardware HEVC/H.264/AV1, SFU routing, and 141 Lean 4 formal theorems.
 

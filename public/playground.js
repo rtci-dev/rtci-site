@@ -27,14 +27,30 @@
       setVal("pg-codec-hevc", "unsupported API", "pg-warn");
       return;
     }
-    const v = (RTCRtpSender.getCapabilities("video")?.codecs || []).map((c) => c.mimeType.toLowerCase());
-    const a = (RTCRtpSender.getCapabilities("audio")?.codecs || []).map((c) => c.mimeType.toLowerCase());
+    const v = (RTCRtpSender.getCapabilities("video")?.codecs || []).map((c) =>
+      c.mimeType.toLowerCase()
+    );
+    const a = (RTCRtpSender.getCapabilities("audio")?.codecs || []).map((c) =>
+      c.mimeType.toLowerCase()
+    );
     const has = (arr, needle) => arr.some((m) => m.includes(needle));
-    setVal("pg-codec-hevc", has(v, "h265") || has(v, "hevc") ? "Supported (HW)" : "Not advertised", has(v, "h265") || has(v, "hevc") ? "pg-ok" : "pg-warn");
-    setVal("pg-codec-av1", has(v, "av1") ? "Supported" : "Not advertised", has(v, "av1") ? "pg-ok" : "pg-warn");
-    const legacy = ["h264", "vp9", "vp8"].filter((c) => has(v, c)).map((c) => c.toUpperCase()).join(" · ");
+    setVal(
+      "pg-codec-hevc",
+      has(v, "h265") || has(v, "hevc") ? "Supported (HW)" : "Not advertised",
+      has(v, "h265") || has(v, "hevc") ? "pg-ok" : "pg-warn",
+    );
+    setVal(
+      "pg-codec-av1",
+      has(v, "av1") ? "Supported" : "Not advertised",
+      has(v, "av1") ? "pg-ok" : "pg-warn",
+    );
+    const legacy = ["h264", "vp9", "vp8"].filter((c) => has(v, c)).map((c) => c.toUpperCase()).join(
+      " · ",
+    );
     setVal("pg-codec-legacy", legacy || "None", legacy ? "pg-ok" : "pg-warn");
-    const audio = ["opus", "red", "g722"].filter((c) => has(a, c)).map((c) => c.toUpperCase()).join(" · ");
+    const audio = ["opus", "red", "g722"].filter((c) => has(a, c)).map((c) => c.toUpperCase()).join(
+      " · ",
+    );
     setVal("pg-codec-audio", audio || "None", audio ? "pg-ok" : "pg-warn");
   }
 
@@ -71,7 +87,11 @@
       });
     });
     pc.close();
-    log(`STUN ${label} (${url}): ${srflx ? `srflx ${srflx} in ${srflxMs.toFixed(1)} ms` : "no srflx (UDP blocked or timeout)"}`);
+    log(
+      `STUN ${label} (${url}): ${
+        srflx ? `srflx ${srflx} in ${srflxMs.toFixed(1)} ms` : "no srflx (UDP blocked or timeout)"
+      }`,
+    );
     return { srflx, ms: srflxMs, types: [...types] };
   }
 
@@ -83,8 +103,16 @@
       probeStun("stun:turn-us.reachmy.dev:3478", "US Kansas City"),
       probeStun("stun:turn-eu.reachmy.dev:3478", "EU Helsinki"),
     ]);
-    setVal("pg-stun-us", us.ms != null ? `${us.ms.toFixed(1)} ms` : "blocked / timeout", us.ms != null ? "pg-ok" : "pg-warn");
-    setVal("pg-stun-eu", eu.ms != null ? `${eu.ms.toFixed(1)} ms` : "blocked / timeout", eu.ms != null ? "pg-ok" : "pg-warn");
+    setVal(
+      "pg-stun-us",
+      us.ms != null ? `${us.ms.toFixed(1)} ms` : "blocked / timeout",
+      us.ms != null ? "pg-ok" : "pg-warn",
+    );
+    setVal(
+      "pg-stun-eu",
+      eu.ms != null ? `${eu.ms.toFixed(1)} ms` : "blocked / timeout",
+      eu.ms != null ? "pg-ok" : "pg-warn",
+    );
     setVal("pg-srflx", us.srflx || eu.srflx || "none", us.srflx || eu.srflx ? "pg-ok" : "pg-warn");
     const allTypes = [...new Set([...us.types, ...eu.types])];
     setVal("pg-cand-types", allTypes.join(", ") || "none");
@@ -102,7 +130,9 @@
     const dc = a.createDataChannel("bench", { ordered: true });
     dc.binaryType = "arraybuffer";
     let remoteDc = null;
-    const openP = new Promise((res) => { dc.onopen = res; });
+    const openP = new Promise((res) => {
+      dc.onopen = res;
+    });
     const remoteP = new Promise((res) => {
       b.ondatachannel = (ev) => {
         remoteDc = ev.channel;
@@ -167,7 +197,11 @@
     const elapsedSec = (performance.now() - b0) / 1000;
     const mbps = (totalBytes * 8) / elapsedSec / 1e6;
     setVal("pg-tput", `${mbps.toFixed(0)} Mbit/s`, "pg-ok");
-    log(`SCTP 8 MiB burst: ${mbps.toFixed(1)} Mbit/s (${(totalBytes / 1048576 / elapsedSec).toFixed(1)} MiB/s)`);
+    log(
+      `SCTP 8 MiB burst: ${mbps.toFixed(1)} Mbit/s (${
+        (totalBytes / 1048576 / elapsedSec).toFixed(1)
+      } MiB/s)`,
+    );
 
     // 3. Negotiated DTLS cipher / transport from getStats()
     let dtlsInfo = "DTLS/SCTP";
@@ -191,8 +225,12 @@
   document.querySelectorAll("[data-pg-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-pg-tab");
-      document.querySelectorAll("[data-pg-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll("[data-pg-panel]").forEach((p) => p.classList.toggle("active", p.getAttribute("data-pg-panel") === target));
+      document.querySelectorAll("[data-pg-tab]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      document.querySelectorAll("[data-pg-panel]").forEach((p) =>
+        p.classList.toggle("active", p.getAttribute("data-pg-panel") === target)
+      );
     });
   });
 

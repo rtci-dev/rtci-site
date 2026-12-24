@@ -22,7 +22,15 @@ export default function RootLayout({ children }: LayoutProps) {
     <div class="site">
       <header class="topbar">
         <a class="brand" href="/">
-          <img class="logo" src="/logo.png" alt="" width={24} height={24} style="width:24px;height:24px;border-radius:6px;vertical-align:middle;object-fit:cover" /> rtci
+          <img
+            class="logo"
+            src="/logo.png"
+            alt=""
+            width={24}
+            height={24}
+            style="width:24px;height:24px;border-radius:6px;vertical-align:middle;object-fit:cover"
+          />{" "}
+          rtci
         </a>
         <a class="ver" href={cratesIo("rtci", RTCI.version)} title="rtci on crates.io">
           v{RTCI.version}

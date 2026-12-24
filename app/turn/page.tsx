@@ -57,10 +57,10 @@ export default function TurnReplacementPage() {
           <code>rtci-turn</code> implements RFC 8656 TURN, RFC 8489 STUN, and RFC 7350{" "}
           <code>turns:</code> over TLS 1.3 in memory-safe Rust (<code>#![forbid(unsafe_code)]</code>
           {" "}
-          in the core crate). It accepts <code>coturn</code> flags and <code>-c turnserver.conf</code>
-          {" "}
-          directly, ships as a <code>~2.5 MB</code> static Linux binary or multi-arch GHCR container,
-          and reloads TLS certificates with zero dropped allocations.
+          in the core crate). It accepts <code>coturn</code> flags and{" "}
+          <code>-c turnserver.conf</code> directly, ships as a <code>~2.5 MB</code>{" "}
+          static Linux binary or multi-arch GHCR container, and reloads TLS certificates with zero
+          dropped allocations.
         </p>
         <div class="cta">
           <a
@@ -83,8 +83,8 @@ export default function TurnReplacementPage() {
           <p>
             Same-machine head-to-head measurements from{" "}
             <a href="/docs/benchmarks">Benchmarks ({RTCI.tag})</a> and{" "}
-            <a href="/docs/turn-ebpf">Linux eBPF TURN offload</a> (100% delivery, identical
-            RFC 8656 UDP/TLS workloads):
+            <a href="/docs/turn-ebpf">Linux eBPF TURN offload</a>{" "}
+            (100% delivery, identical RFC 8656 UDP/TLS workloads):
           </p>
         </div>
         <div class="features compact stats">
@@ -98,8 +98,8 @@ export default function TurnReplacementPage() {
           <div class="feature">
             <h3>10.1× less RAM</h3>
             <p>
-              <code>2.17 KiB / allocation</code> and <code>79.4 ms</code> to bring up 1,000
-              concurrent allocations — no OpenSSL session bloat per connection.
+              <code>2.17 KiB / allocation</code> and <code>79.4 ms</code>{" "}
+              to bring up 1,000 concurrent allocations — no OpenSSL session bloat per connection.
             </p>
           </div>
           <div class="feature">
@@ -124,20 +124,23 @@ export default function TurnReplacementPage() {
         <div class="pillar-head">
           <h2>Deploy in 30 seconds</h2>
           <p>
-            The official container image (<code>ghcr.io/rtci-dev/rtci-turn:{RTCI.version}</code>,{" "}
+            The official container image (<code>ghcr.io/rtci-dev/rtci-turn:{RTCI.version}</code>,
+            {" "}
             <code>linux/amd64</code> &amp; <code>linux/arm64</code>) runs non-root as{" "}
-            <code>uid=10001</code> and reads existing <code>coturn</code> config files and
-            Let&apos;s Encrypt PEM chains directly.
+            <code>uid=10001</code> and reads existing <code>coturn</code>{" "}
+            config files and Let&apos;s Encrypt PEM chains directly.
           </p>
         </div>
         <Code lang="yaml" source="docker-compose.yml">{DOCKER_COMPOSE}</Code>
         <Code lang="sh" source={`GitHub Release ${RTCI.tag}`}>{TARBALL_INSTALL}</Code>
         <Callout>
           <strong>Hardened by default:</strong> unlike stock <code>coturn</code>,{" "}
-          <code>rtci-turn</code> denies RFC 1918 private networks, loopback, link-local, cloud
-          metadata (<code>169.254.169.254</code>), and the server&apos;s own addresses out of the
-          box, enforces per-user and total allocation quotas, and supports{" "}
-          <code>--use-auth-secret</code> HMAC-SHA1 REST credentials with zero config changes.
+          <code>rtci-turn</code>{" "}
+          denies RFC 1918 private networks, loopback, link-local, cloud metadata (<code>
+            169.254.169.254
+          </code>), and the server&apos;s own addresses out of the box, enforces per-user and total
+          allocation quotas, and supports <code>--use-auth-secret</code>{" "}
+          HMAC-SHA1 REST credentials with zero config changes.
         </Callout>
       </section>
 
@@ -146,9 +149,10 @@ export default function TurnReplacementPage() {
           <h2>Free public community STUN servers</h2>
           <p>
             Need a reliable STUN server for development or peer-to-peer NAT traversal? Two public
-            community STUN endpoints powered by <code>rtci-turn</code> are open and free to use
-            (operated by <a href="https://reachmy.dev" rel="noopener">reachmy.dev</a>; TURN relaying
-            on those hosts remains HMAC-authenticated):
+            community STUN endpoints powered by <code>rtci-turn</code>{" "}
+            are open and free to use (operated by{" "}
+            <a href="https://reachmy.dev" rel="noopener">reachmy.dev</a>; TURN relaying on those
+            hosts remains HMAC-authenticated):
           </p>
         </div>
         <div class="features compact">
@@ -171,11 +175,20 @@ export default function TurnReplacementPage() {
           {" · "}
           <a href={cratesIo("rtci-turn", RTCI.version)} rel="noopener">rtci-turn on crates.io →</a>
           {" · "}
-          <a href="https://github.com/rtci-dev/rtci/pkgs/container/rtci-turn" rel="noopener">GHCR container →</a>
+          <a href="https://github.com/rtci-dev/rtci/pkgs/container/rtci-turn" rel="noopener">
+            GHCR container →
+          </a>
           {" · "}
-          <a href="https://github.com/rtci-dev/rtci/blob/master/deploy/Dockerfile.turn" rel="noopener">Dockerfile.turn →</a>
+          <a
+            href="https://github.com/rtci-dev/rtci/blob/master/deploy/Dockerfile.turn"
+            rel="noopener"
+          >
+            Dockerfile.turn →
+          </a>
           {" · "}
-          <a href="https://cloud.rtci.dev" rel="noopener">Need managed TURN? rtci Cloud ($0.05/GB) →</a>
+          <a href="https://cloud.rtci.dev" rel="noopener">
+            Need managed TURN? rtci Cloud ($0.05/GB) →
+          </a>
         </p>
       </section>
     </>
