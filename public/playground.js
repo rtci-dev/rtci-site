@@ -213,7 +213,9 @@
           if (parts.length) dtlsInfo = parts.join(" · ");
         }
       });
-    } catch {}
+    } catch {
+      // Optional transport stats not exposed by all browsers.
+    }
     setVal("pg-dtls", dtlsInfo, "pg-ok");
     log(`Transport stats: ${dtlsInfo}`);
 

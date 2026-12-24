@@ -1,6 +1,6 @@
 // Dedicated landing page for deploying rtci-turn as a drop-in coturn replacement.
 import { Callout, Code } from "../../components/ui.tsx";
-import { blobAt, cratesIo, RTCI } from "../../lib/site.ts";
+import { cratesIo, RTCI } from "../../lib/site.ts";
 
 export const metadata = {
   title: "rtci-turn: drop-in Rust coturn replacement",
