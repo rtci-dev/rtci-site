@@ -17,10 +17,30 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  runners:
+    name: pick runners
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'pull_request_target' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      plan: ${{ steps.pick.outputs.plan }}
+    steps:
+      - id: pick
+        uses: Brainwires/.github/actions/pick-runners@7475d2c4523faa74d428c3607a8fe195c1f782ac # pick-runners
+        with:
+          jobs: build=linux-x64 sources=linux-x64
+          vars: ${{ toJSON(vars) }}
+
   build:
     name: build
-    # runners-first: a public repository; GitHub's hosted runners are free for it and give clean standard images (user's decision, 2026-11-29)
-    runs-on: ubuntu-24.04
+    needs: [runners]
+    if: ${{ !cancelled() && needs.runners.result != 'failure' }}
+    runs-on: ${{ fromJSON(needs.runners.outputs.plan || '{}').build || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
@@ -38,8 +58,9 @@ jobs:
 
   sources:
     name: generated data matches the release tags
-    # runners-first: a public repository; GitHub's hosted runners are free for it and give clean standard images (user's decision, 2026-11-29)
-    runs-on: ubuntu-24.04
+    needs: [runners]
+    if: ${{ !cancelled() && needs.runners.result != 'failure' }}
+    runs-on: ${{ fromJSON(needs.runners.outputs.plan || '{}').sources || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
@@ -51,6 +72,6 @@ jobs:
           set -euo pipefail
           tag() { deno eval "import { RELEASES } from './scripts/releases.ts'; console.log(RELEASES['$1'].tag)"; }
           for repo in rtci rtci-host rtci-ffi; do
-            git clone --quiet --depth 1 --branch "$(tag "$repo")" "https://github.com/Brainwires/$repo" ".sources/$repo"
+            git clone --quiet --depth 1 --branch "$(tag "$repo")" "https://github.com/rtci-dev/$repo" ".sources/$repo"
           done
       - run: deno task sync:check
