@@ -338,7 +338,9 @@ export default function Landing() {
               <a href="https://github.com/rtci-dev/rtci-access" rel="noopener">
                 rtci-dev/rtci-access
               </a>
-              ): H.264/AV1 video tracks and DataChannel control/input over <code>rtci</code>.
+              ): H.264/HEVC/AV1 video tracks, Linux Hyprland/Sway headless virtual displays, 1-click
+              viewer audio toggle, and 60 Hz Web Gamepad API + DataChannel input over{" "}
+              <code>rtci</code>.
             </p>
           </div>
           <div class="feature">

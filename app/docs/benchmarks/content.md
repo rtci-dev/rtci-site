@@ -1,7 +1,7 @@
 ---
 title: Benchmarks (v1.0.0)
 slug: benchmarks
-lead: Reproducible benchmark results for rtci — #1 across all 7 WebRTC stacks on loopback, DirectApi, 5,000-pair scale, tc-netem WAN, TURN vs coturn, Linux eBPF XDP/TC TURN offload, live 3-way SFU vs mediasoup & LiveKit, Post-Quantum/CNSA 2.0/FIPS 140-3, RFC 9605 SFrame, Audio DSP, VideoToolbox hardware codecs, Chromium getStats(), Chrome 159 Browser Drop-In Preview (~38× lower per-PC RSS growth, +21.1% DC throughput), DoS resilience, and 10-minute churn soak.
+lead: Reproducible benchmark results for rtci — #1 across all 7 WebRTC stacks on loopback, DirectApi, 5,000-pair scale, tc-netem WAN, TailRTC (C11) remote-desktop head-to-head, multi-shard SFU Room 10p scaling (36.6 ms → 4.44 ms p99 at 90k pps, 8.2× lower tail latency), TURN vs coturn, Linux eBPF XDP/TC TURN offload, live 3-way SFU vs mediasoup & LiveKit, Post-Quantum/CNSA 2.0/FIPS 140-3, RFC 9605 SFrame, Audio DSP, VideoToolbox hardware codecs, Chromium getStats(), Chrome 159 Browser Drop-In Preview (~38× lower per-PC RSS growth, +21.1% DC throughput), DoS resilience, and 10-minute churn soak.
 ---
 
 Reproducible, same-job comparative and ecosystem benchmark results for **`rtci`** across:
@@ -101,7 +101,7 @@ Source: [Run `49331270156`](https://github.com/Brainwires/rtci/actions/runs/4933
 | Room 10p p50 / p95 / p99 (µs)      |       **304.8** / 711.5 / 936.3 |       340.5 / 724.5 / 952.8 |       405.2 / 725.5 / 866.6 |       378.1 / 476.6 / 562.1 |                        n/a² |   345.0 / **451.6 / 514.3** |                        n/a² |
 | Room 10p RSS/participant (MiB)     |                            6.56 |                        6.46 |                    **3.83** |                        6.00 |                        n/a² |                       24.04 |                        n/a² |
 
-_(Default `rtci` now achieves **`2.49 ms` p99** on `1→100` forwarding — **24× lower** than `0.9.0`'s `60.0 ms` and **#1 of all 7 stacks** — and cuts `Room 10p` RSS by **-55%** from `14.4 MiB` to `6.46 MiB`.)_
+_(Default `rtci` now achieves **`2.49 ms` p99** on `1→100` forwarding — **24× lower** than `0.9.0`'s `60.0 ms` and **#1 of all 7 stacks** — and cuts `Room 10p` RSS by **-55%** from `14.4 MiB` to `6.46 MiB`. At high room packet rates `>= 30,000 pps`, PR [`#214`](https://github.com/rtci-dev/rtci/pull/214) adds automatic multi-shard `MultiShardForwarder` distribution, cutting 10-participant / 90-stream `90,000 pps` tail latency from **`36.6 ms` → `4.44 ms` p99** — **8.2× lower p99**; see the multi-shard Room SFU scaling section below.)_
 
 ### Setup latency, ICE-restart failover, idle footprint & connection scaling (lower is better)
 
@@ -320,7 +320,7 @@ Source: [Run `49257362786`](https://github.com/Brainwires/rtci/actions/runs/4925
 | **Camera 1080p60**   | 1.5 Mbps | **VideoToolbox H.264 (High + QP≤30)** _(HW)_ | **135.7** (2.26×) |                **6.49 / 8.95** |          3.09 |     **45.11** |      **0.9753** |     **32%** |
 | Camera 1080p60       | 1.5 Mbps | `libvpx` VP8 / VP9 _(SW)_                    |      134.7 / 89.0 |    6.98 / 9.68 · 10.84 / 17.87 |   2.43 / 2.40 | 39.21 / 39.23 | 0.9467 / 0.9519 | 100% / 100% |
 
-> At **4K30 screen-share (8 Mbps)**, `rtci-video`'s Apple VideoToolbox High Profile + `max_frame_qp(30)` delivers **+12.49 dB higher Y-PSNR** (`52.88` vs `40.39 dB`, `0.9995` vs `0.9937` SSIM), **2.5× higher FPS** (`42.0` vs `16.8 FPS`), and **2.9× lower CPU** (`35%` vs `100%`) than `libvpx` VP9 software.
+> At **4K30 screen-share (8 Mbps)**, `rtci-video`'s Apple VideoToolbox High Profile + `max_frame_qp(30)` delivers **+12.49 dB higher Y-PSNR** (`52.88` vs `40.39 dB`, `0.9995` vs `0.9937` SSIM), **2.5× higher FPS** (`42.0` vs `16.8 FPS`), and **2.9× lower CPU** (`35%` vs `100%`) than `libvpx` VP9 software. Since PR [`#214`](https://github.com/rtci-dev/rtci/pull/214), `rtci-video` also supports Apple VideoToolbox HEVC 10-bit HDR profiles (`VideoToolboxHevcProfile::Main10` and 4:2:2 10-bit `Main42210` via `with_hevc_profile()`) and unified `HwCodec::Av1` runtime probing with clean software fallback (see [Media](/docs/media#hardware-video-codecs)).
 
 ---
 
@@ -391,6 +391,14 @@ Sources: [Run `49331310417`](https://github.com/Brainwires/rtci/actions/runs/493
 |      1 |          1,263.8 |     130.3 |       100.0% | **100.00%** |                                232.0% |      1,687 / 4,364 / 5,879 |
 |  **2** |      **1,937.6** | **199.8** |    **76.7%** |  **99.99%** | **396.7%** _(full 4-vCPU saturation)_ |  **1,226 / 2,012 / 2,581** |
 |      4 |          1,807.9 |     186.5 |        35.8% | **100.00%** |                                369.2% |    **965** / 3,933 / 4,876 |
+
+### Multi-Shard SFU Room 10p Scaling (`MultiShardForwarder` at 90,000 pps)
+
+Source: [PR `#214`](https://github.com/rtci-dev/rtci/pull/214) (`benchmarks/compare/rtci/src/main.rs`) — when aggregate room packet rate reaches `>= 30,000 pps`, the `rtci` SFU harness automatically distributes publisher and subscriber links across multiple `ShardPool` shards via `MultiShardForwarder` (keeping light rooms on 1 shard with zero cross-shard overhead):
+
+| Workload                                  | Single-shard SFU (`Forwarder`) | Multi-shard SFU (`MultiShardForwarder`) | Improvement                                              |
+| ----------------------------------------- | -----------------------------: | --------------------------------------: | -------------------------------------------------------- |
+| **Room 10p (90 streams, 90,000 pps) p99** |                      `36.6 ms` |                           **`4.44 ms`** | **8.2× lower p99** (**4.5× lower p50**, **-40% jitter**) |
 
 ### Batched UDP (`recvmmsg`/`sendmmsg` + `RecvSlab`) vs. Single-Packet SRTP Forwarding
 

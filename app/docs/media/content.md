@@ -111,3 +111,25 @@ engine, three opt-in companion crates cover native media pipelines:
 - [`rtci-ingest`](/docs/api/rtci-ingest) provides pure-Rust `#![forbid(unsafe_code)]` sans-I/O
   [RTSP, RTMP & SRT ingest](/docs/ingest) outputting WebRTC RTP packets directly with zero
   transcoding.
+
+## Hardware video codecs
+
+`rtci-video`'s hardware codec layer (`rtci_video::codec::hw`) probes and loads OS and GPU driver
+libraries dynamically at run time (`dlopen` / `LoadLibrary` via `libloading`), requiring zero
+proprietary SDK headers or C compiler at build time:
+
+- **Unified hardware probing & factories:** `probe_hardware_backends()`, `open_hardware_encoder()`,
+  and `open_hardware_decoder()` select across `HwBackend::{VideoToolbox, VaApi, NvCodec, MediaFoundation}`
+  in platform priority order using the `#[non_exhaustive]` `HwCodec` enum:
+  - `HwCodec::H264` (Annex-B)
+  - `HwCodec::Hevc` (H.265 Annex-B)
+  - `HwCodec::Av1` (OBU stream; probes hardware AV1 where supported by the GPU driver and cleanly
+    returns `EncodeError::InvalidConfig` / `DecodeError::Corrupt` when unavailable so callers fall
+    back seamlessly to software `dav1d` / `rav1e`).
+- **Apple VideoToolbox HEVC 10-bit HDR profiles:** `VideoToolboxEncoderConfig::with_hevc_profile(...)`
+  supports `VideoToolboxHevcProfile::Main` (8-bit), `VideoToolboxHevcProfile::Main10` (10-bit HDR),
+  and `VideoToolboxHevcProfile::Main42210` (4:2:2 10-bit on Apple Silicon Pro/Max/Ultra media
+  engines), resolving `kVTProfileLevel_HEVC_Main10_AutoLevel` and
+  `kVTProfileLevel_HEVC_Main42210_AutoLevel` dynamically at run time with graceful fallback to
+  `HEVC_Main_AutoLevel` on older macOS releases. H.264 profiles (`ConstrainedBaseline`, `Main`,
+  `High`) and `with_max_frame_qp(1..=51)` quality ceilings are configured on the same builder.
