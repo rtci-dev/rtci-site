@@ -118,10 +118,10 @@ const FAMILY = [
   {
     name: "rtci-ffi",
     version: FFI.version,
-    role: "FFI for JavaScript runtimes",
+    role: "Multi-language FFI",
     body: crates.ffi.description,
     extra:
-      `Prebuilt for five targets on each GitHub release, with SHA-256 checksums (currently built against rtci-host ${
+      `Prebuilt for five targets on each GitHub release with SHA-256 checksums, plus zero-Rust-toolchain bindings for Python (asyncio), Swift Package (macOS/Linux), Bun/Node.js (@rtci/native), Deno, and C99 (built against rtci-host ${
         crates.pins["rtci-ffi"]["rtci-host"]
       } and rtci ${crates.pins["rtci-ffi"].rtci.version}).`,
     repo: FFI.repo,
@@ -151,6 +151,7 @@ export default function Landing() {
         </p>
         <div class="cta">
           <a class="btn primary" href="/docs/install">Install</a>
+          <a class="btn" href="/playground">Live Playground</a>
           <a class="btn" href="/turn">Drop-in coturn</a>
           <a class="btn" href="/docs/getting-started">Get started</a>
           <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
