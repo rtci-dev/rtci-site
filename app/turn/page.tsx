@@ -5,7 +5,7 @@ import { cratesIo, RTCI } from "../../lib/site.ts";
 export const metadata = {
   title: "rtci-turn: drop-in Rust coturn replacement",
   description:
-    "Deploy rtci-turn as a drop-in coturn replacement: multi-arch GHCR container, 2.5 MB static Linux tarballs, native turns:5349/443 TLS 1.3 with zero-downtime cert hot-reload, +37% UDP throughput, 10x less RAM, and optional Linux eBPF XDP/TC kernel offload.",
+    "Deploy rtci-turn as a drop-in coturn replacement: multi-arch GHCR container, 2.5 MB static Linux tarballs, native turns:5349/443 TLS 1.3 cert hot-reload, zero-interruption draining (300 ALTERNATE-SERVER), dual-secret rotation, Prometheus /metrics, RFC 8016 MOBILITY-TICKET, Port-443 SNI/ALPN mux, +37% UDP throughput, 10x less RAM, and IPv4/IPv6 eBPF XDP/TC offload.",
 };
 
 const DOCKER_RUN = `docker run -d --name rtci-turn --restart unless-stopped --network host \\
@@ -70,6 +70,8 @@ export default function TurnReplacementPage() {
           >
             Download {RTCI.tag} binaries
           </a>
+          <a class="btn" href="/playground#turn-probe">Test TURN live in Playground</a>
+          <a class="btn" href="/docs/migrations#from-coturn">Migrate from coturn</a>
           <a class="btn" href="/docs/turn-server">CLI &amp; config reference</a>
           <a class="btn" href="/docs/turn-ebpf">eBPF XDP/TC offload</a>
           <a class="btn" href="https://cloud.rtci.dev" rel="noopener">Managed rtci Cloud →</a>
@@ -103,18 +105,67 @@ export default function TurnReplacementPage() {
             </p>
           </div>
           <div class="feature">
-            <h3>4.82 Gbit/s eBPF</h3>
+            <h3>4.82 Gbit/s IPv4/IPv6 eBPF</h3>
             <p>
-              Opt-in <code>rtci-turn-ebpf</code> offloads bidirectional IPv4/UDP{" "}
-              <code>ChannelData</code> directly in Linux XDP/TC ingress hooks with zero GPL code.
+              Opt-in <code>rtci-turn-ebpf</code> offloads bidirectional IPv4 &amp; IPv6 UDP{" "}
+              <code>ChannelData</code> with per-allocation <code>max_bps</code>{" "}
+              policing directly in Linux XDP/TC ingress hooks with zero GPL code.
             </p>
           </div>
           <div class="feature">
-            <h3>Zero-downtime TLS</h3>
+            <h3>Zero-interruption ops</h3>
             <p>
-              Pure-Rust <code>tokio-rustls</code> listeners on <code>5349</code> and{" "}
-              <code>443</code> with wait-free <code>ArcSwap</code> PEM mtime &amp;{" "}
-              <code>SIGHUP</code> hot-reload for <code>certbot renew</code>.
+              Native <code>draining</code>{" "}
+              mode (<code>300 ALTERNATE-SERVER</code>), dual-secret HMAC rotation, Prometheus{" "}
+              <code>/metrics</code>, wait-free <code>ArcSwap</code>{" "}
+              TLS 1.3 cert hot-reload, RFC 8016 <code>MOBILITY-TICKET</code>{" "}
+              handover, and Port-443 SNI/ALPN mux.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillar">
+        <div class="pillar-head">
+          <h2>Zero-interruption rolling upgrades &amp; enterprise traversal</h2>
+          <p>
+            Built for always-on production fleets and verified by{" "}
+            <a href="/docs/formal-verification">
+              <code>RtciFormal.TurnSecurity</code>
+            </a>{" "}
+            (13 machine-checked Lean 4 theorems covering IPv4/IPv6/NAT64/6to4 SSRF blocking, drain
+            safety, and amplification bounds):
+          </p>
+        </div>
+        <div class="features compact">
+          <div class="feature">
+            <h3>
+              Native draining &amp; <code>300 ALTERNATE-SERVER</code>
+            </h3>
+            <p>
+              Flip <code>set_draining(true)</code> or hit <code>POST /admin/drain</code>{" "}
+              before rebooting a node: new <code>Allocate</code> requests receive RFC 8656{" "}
+              <code>300 ALTERNATE-SERVER</code>{" "}
+              redirects while existing calls finish cleanly with zero packet drops.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Dual-secret rotation &amp; Prometheus</h3>
+            <p>
+              Accept both current and previous HMAC REST secrets simultaneously during credential
+              rollovers, expose <code>/metrics</code>{" "}
+              in Prometheus exposition format, and enforce per-IPv4 / IPv6-<code>/64</code>{" "}
+              UDP &amp; TLS DoS ceilings out of the box.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Mobile handover &amp; Port-443 mux</h3>
+            <p>
+              RFC 8016 TURN <code>MOBILITY-TICKET</code>{" "}
+              migrates active relay allocations across Wi-Fi↔cellular IP changes without
+              re-allocating, while HTTP{" "}
+              <code>CONNECT</code>, SOCKS5, WebSocket-TURN, and a Port-443 SNI/ALPN multiplexer
+              traverse strict corporate firewalls.
             </p>
           </div>
         </div>

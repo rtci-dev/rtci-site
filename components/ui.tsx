@@ -13,6 +13,7 @@ export const NAV: { group: string; items: { slug: string; label: string }[] }[] 
       { slug: "install", label: "Install & download" },
       { slug: "getting-started", label: "Getting started" },
       { slug: "crates", label: "The crate family" },
+      { slug: "migrations", label: "Migrating from other stacks" },
       { slug: "migration-0-9-to-1-0", label: "Upgrading 0.9 → 1.0" },
       { slug: "migration-0-9", label: "Migrating 0.8 → 0.9" },
     ],

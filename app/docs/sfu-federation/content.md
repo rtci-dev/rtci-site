@@ -153,6 +153,14 @@ cargo run -p rtci-sfu-federation-example
 
 The simulation exercises all five lifecycle phases end-to-end: split-horizon track gossip with zero idle traffic, `0 → 1` subscription & subscriber deduplication, `ActiveSpeakerDetector` pinning under `max_active_video_legs_per_room = Some(2)`, direct-link timeout triggering automatic 2-hop failover via `eu-west` with `RequestKeyframe`, hysteresis-protected recovery back to the direct link, and clean `1 → 0` teardown.
 
+## Zero-downtime node drain, Dynacast, Last-N & full SVC (1.4+ line)
+
+On `master`, `rtci-sfu`'s `Room`, `RoomManager`, and `FederationRouter` add zero-interruption operations and bandwidth-saving routing—formally verified by [`RtciFormal.SfuIsolation`](/docs/formal-verification) (13 Lean 4 theorems):
+
+- **Live node drain**: transition a node or room into `draining` so new joins are rejected/redirected while active calls and cascade legs finish or migrate seamlessly.
+- **Dynacast**: automatically pause unused simulcast/SVC publisher layers when zero local or federated subscribers request them, resuming cleanly on the next keyframe.
+- **Last-N video cap & full SVC routing**: cap concurrent forwarded video streams per room by active-speaker recency alongside full VP9/AV1 spatial & temporal SVC layer selection.
+
 ## Related pages
 
 - [Building an SFU](/docs/sfu) — single-region SFU architecture, WHIP/WHEP, and simulcast/SVC layer switching.

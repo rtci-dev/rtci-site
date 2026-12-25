@@ -118,6 +118,14 @@ if let Some(tail) = muxer.finish()? {
 
 `WebmMuxer::new(writer, WebmConfig::new(video, audio))` streams EBML directly into any `std::io::Write` (`Vec<u8>`, `File`, or network sink). Call `write_video_frame(timestamp_ms, is_keyframe, data)` and `write_audio_frame(timestamp_ms, data)`, then `finish()` to flush the last `Cluster` and return the inner writer.
 
+## Broadcast LL-HLS, captions & crash-safe PCI-DSS recording (1.4+ line)
+
+On `master`, `rtci-record` expands beyond basic WebM/fMP4 muxing into broadcast egress and regulated legal recording:
+
+- **Low-Latency HLS (`LlHlsPackager`)**: sans-I/O CMAF `init.mp4`, `seg_<n>.m4s`, and LL-HLS partial segments (`part_<n>_<p>.m4s`), RFC 8216 + Apple LL-HLS master/media playlists with RFC 6381 `CODECS`, sliding window retention, and blocking reload (`can_serve_msn_part`).
+- **Live captions (`captions`)**: WebVTT writer/parser, H.264/HEVC GA94 CEA-608/708 SEI extractor/packetizer, and a live WebRTC DataChannel `CaptionMessage` JSON codec.
+- **Crash-safe streaming & PCI-DSS compliance (`compliance`, `multitrack`)**: durable flush-on-cluster streaming recording, tamper-evident SHA-256 hash-chained audit logs with redactable pause/resume windows for PCI-DSS / HIPAA contact centers, and synchronized multi-track legal recorders.
+
 ## Related pages
 
 - [Frame-level media API](/docs/frame-api) — assembling whole encoded frames from RTP before handing them to `rtci-record`.
