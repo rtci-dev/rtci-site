@@ -165,6 +165,15 @@ cargo run -p voice-ai-gateway -- --demo --ai-rate 24000
 
 The demo exercises two full conversational turns: Turn 1 runs VAD endpointing, emits a multimodal `ToolCall` / `ToolResult` (`get_weather`) on the DataChannel, and streams 24 kHz TTS back as 48 kHz Opus RTP; Turn 2 triggers mid-TTS barge-in, demonstrating atomic TTS queue flush and zero stale frames.
 
+## Telephony SIP, SRTP-SDES, G.722, N-minus-1 mixer & Voice AI adapters (1.4+ line)
+
+On `master`, `rtci-sdp` and `rtci-audio` add full enterprise telephony and production Voice AI primitives:
+
+- **SIP signaling & RFC 4568 SRTP-SDES (`rtci-sdp::sip`, `rtci-sdp::sdes`)**: sans-I/O SIP invite/register client (`SipRegisterClient`) and `a=crypto:` SRTP-SDES negotiation for PSTN/SBC trunks (inspectable live in the [Playground SDP Inspector](/playground#sdp-inspector)).
+- **Pure-Rust ITU-T G.722 (`rtci-audio::g722`)**: 64 kbps 16 kHz wideband SB-ADPCM encoder & decoder with RFC 3551 PT 9 / 8 kHz RTP clock helpers.
+- **Server-side N-minus-1 `AudioMixer` (`rtci-audio::mixer`)**: top-K loudest speaker selection, smooth `tanh`-knee soft-clipping limiter, and RFC 6465 CSRC audio-level header stamping.
+- **Sans-I/O Voice AI provider adapters (`rtci-audio::ai_adapters`)**: turnkey protocol adapters for OpenAI Realtime, Gemini Multimodal Live, Deepgram Nova/Flux STT, and ElevenLabs WebSocket TTS, paired with `TurnTakingDetector` (adaptive spectral-tilt + zero-crossing + noise-floor tracking) and bounded 64-bit NTP `abs-capture-time` `MultimodalTimeline`.
+
 ## Related pages
 
 - [Media](/docs/media) — how `rtci` carries RTP and delegates audio/video pipelines to companion crates.

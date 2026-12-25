@@ -113,6 +113,15 @@ _From [README.md, "Driving the Engine"](https://github.com/Brainwires/rtci/blob/
 It also has `nat_mapping` (opt-in, no dependency): a PCP (RFC 6887) MAP request with a NAT-PMP
 (RFC 6886) fallback to the gateway the application names, added as a server-reflexive candidate.
 
+## Zero-drop mobile handover & enterprise traversal (1.4+ line)
+
+On `master`, `rtci-ice` and `rtci-turn` add zero-drop mobile roaming and restrictive-firewall traversal:
+
+- **Controlling-side continuous ICE renomination**: dynamically switches the nominated candidate pair when a higher-priority interface (e.g., Wi-Fi ↔ 5G) comes online without a signaling round trip or ICE restart.
+- **RFC 8016 TURN `MOBILITY-TICKET`**: preserves an active TURN relay allocation across client IP/port changes without dropping media or reallocating relay ports.
+- **Enterprise proxy & Port-443 traversal**: sans-I/O HTTP `CONNECT` and SOCKS5 proxy clients, WebSocket-TURN (`ws_tunnel`) framing, and a Port-443 SNI/ALPN multiplexer so `turns:` traffic shares TCP/443 cleanly alongside HTTPS.
+- **Live NAT & TURN diagnostics**: test your exact NAT mapping type (Cone vs Symmetric vs Direct) and custom `turn:` / `turns:` credentials in the [Live Playground](/playground).
+
 ## ICE restarts
 
 See [Peer connection lifecycle](/docs/peer-connection#restart-ice). The restarted generation keeps

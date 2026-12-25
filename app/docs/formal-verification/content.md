@@ -1,20 +1,20 @@
 ---
 title: Lean 4 formal verification & differential oracle
 slug: formal-verification
-lead: Twelve pure Lean 4 modules proving 141 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, wire codecs, eBPF checksum arithmetic, federation routing, terminal trust/handoff, and end-to-end WebRTC session trace monitor—cross-checked against 11 Rust crates via 131,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, and 170 fuzz targets.
+lead: Seventeen pure Lean 4 modules proving 188 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, SFU isolation, TURN SSRF/drain security, SFrame sender uniqueness, DTLS flight termination, ICE pacing, wire codecs, eBPF checksum arithmetic, federation routing, terminal trust/handoff, and end-to-end WebRTC session trace monitor—cross-checked against Rust crates via 131,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, and 170 fuzz targets.
 ---
 
-Alongside the [RFC conformance audit](/docs/conformance), 8,900+ tests, **17 Kani harnesses**, and **170 fuzz targets** across 16 fuzz crates, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/rtci-dev/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `v1.3.0` expands it to all 12 modules and 141 headline theorems). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
+Alongside the [RFC conformance audit](/docs/conformance), 8,900+ tests, **17 Kani harnesses**, and **170 fuzz targets** across 16 fuzz crates, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/rtci-dev/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `v1.3.0` reached 12 modules / 141 theorems; `master` expands it to **17 modules and 188 headline theorems** with 5 new crown-jewel protocol & security modules). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, cross-room leaks, SSRF bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
 
 ## Verification guarantees
 
-- **141 headline theorems** across **12 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, `RtciFormal.TraceMonitor`, and `RtciFormal.Terminal`).
-- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 141 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
-- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 141-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
+- **188 headline theorems** across **17 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, `RtciFormal.TraceMonitor`, `RtciFormal.Terminal`, plus the five crown-jewel security & termination modules: **`RtciFormal.SfuIsolation`**, **`RtciFormal.TurnSecurity`**, **`RtciFormal.SframeSender`**, **`RtciFormal.DtlsFlight`**, and **`RtciFormal.IcePacing`**).
+- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 188 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
+- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 188-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
 - **Bit-vector exhaustiveness**: bit-packing, RFC 1982 serial-number arithmetic, and RFC 1624 incremental IPv4/UDP checksum theorems (`PackedSentSlot`, `sna32*`, `sna16lt`, `incrementalIpCsum`, `incrementalUdpCsum`) are discharged with `bv_decide` over the full `2^16`, `2^32 × 2^32`, and `2^64` input spaces rather than sampled tests.
 - **131,000+ randomized & boundary differential oracle operations** across **11 Rust crates** plus an **end-to-end `RTCPeerConnection` session trace conformance monitor** (`tests/lean_trace_conformance_rtc2rtc.rs` via `rtci-oracle trace-check`) and the **`lean_oracle_diff` libFuzzer target**.
 
-## The twelve Lean 4 modules (141 headline theorems)
+## The seventeen Lean 4 modules (188 headline theorems)
 
 ### 1. `RtciFormal.Srtp` — [`rtci-srtp`](/docs/api/rtci-srtp) (11 theorems)
 
@@ -200,9 +200,75 @@ Mirrors `TrustGate` and `SurfaceManager` in `rtci-terminal` (`v1.3.0`), proving 
 | `TrustGate` non-bypassability & anti-replay | Hardware step-up actions never execute on ambient presence alone; challenges are single-use, expire strictly after TTL, and invalidate immediately on DTLS channel-binding rotation |
 | `SurfaceManager` handoff consistency        | `Move` transfers ownership cleanly with a single active host, `Mirror` tracks replica sets without duplicates, and disconnecting a surface preserves ownership invariants           |
 
+### 13. `RtciFormal.SfuIsolation` — [`rtci-sfu`](/docs/api/rtci-sfu) (13 theorems)
+
+Mirrors `rtci-sfu`'s multi-tenant room router, Dynacast layer pausing, graceful node drain, and sequence-number rewriting:
+
+| Theorem                                                                                                                             | Invariant proved                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `SfuState.wf_empty` / `wf_joinPeer` / `wf_subscribe` / `wf_setLayerPaused` / `wf_switchLayer` / `wf_beginDrain` / `wf_forwardMedia` | Multi-room state well-formedness is preserved across every join, subscribe, layer pause/switch, drain, and forward step |
+| `no_cross_room_media_leak`                                                                                                          | Media packets from a publisher in room `R1` can never be forwarded to any subscriber in a distinct room `R2 ≠ R1`       |
+| `no_cross_room_pli_or_dc_leak`                                                                                                      | PLI keyframe requests and DataChannel messages never cross room boundaries                                              |
+| `paused_layer_never_forwarded` / `setLayerPaused_true_blocks_forwarding`                                                            | Dynacast paused layers emit zero forwarded packets until explicitly resumed                                             |
+| `drain_rejects_new_joins`                                                                                                           | Once a room/node enters `draining`, no new peer join is accepted while existing sessions finish cleanly                 |
+| `rewrite_seq_monotonic`                                                                                                             | Outbound RTP sequence-number rewriting across layer switches remains strictly monotonic                                 |
+
+### 14. `RtciFormal.TurnSecurity` — [`rtci-turn`](/docs/api/rtci-turn) (13 theorems)
+
+Mirrors `rtci-turn`'s SSRF peer-address policy (including embedded IPv6 encodings), permission checks, graceful draining, IPv6 `/64` rate-limiting, and unauthenticated amplification bounds:
+
+| Theorem                                                                              | Invariant proved                                                                                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `embeddedIpv4_ipv4Mapped` / `embeddedIpv4_nat64WellKnown` / `embeddedIpv4_sixToFour` | Exact extraction of embedded IPv4 addresses from IPv4-mapped (`::ffff:0:0/96`), NAT64 (`64:ff9b::/96`), and 6to4 (`2002::/16`) |
+| `ssrf_ipv4_blocked` / `ssrf_ipv4_named_ranges_blocked`                               | RFC 1918, loopback, link-local, and cloud metadata (`169.254.169.254`) IPv4 peer targets are unconditionally denied            |
+| `ssrf_ipv6_direct_blocked` / `ssrf_ipv6_named_ranges_blocked`                        | Loopback (`::1`), ULA (`fc00::/7`), and link-local (`fe80::/10`) IPv6 peer targets are unconditionally denied                  |
+| `ssrf_embedded_ipv6_blocked` / `ssrf_all_three_embeddings_blocked`                   | All three IPv6-embedded private IPv4 SSRF bypass vectors (`::ffff:`, `64:ff9b::`, `2002::`) are blocked uniformly              |
+| `relay_requires_valid_alloc_and_perm`                                                | No packet is ever relayed without both an active allocation and an unexpired peer permission                                   |
+| `draining_never_creates_allocation`                                                  | While `draining = true`, `Allocate` never creates a new allocation (returns `300 ALTERNATE-SERVER` / error)                    |
+| `prefixKeyOf_v6_ignores_host64`                                                      | IPv6 rate-limiting keys collapse the lower 64 interface bits so `/64` address rotation cannot evade per-source rate limits     |
+| `unauth_amplification_bounded`                                                       | Unauthenticated STUN/TURN error responses are strictly bounded against reflection amplification                                |
+
+### 15. `RtciFormal.SframeSender` — [`rtci-sframe`](/docs/api/rtci-sframe) (5 theorems)
+
+Mirrors `rtci-sframe`'s sender encryption counter, key-ratchet transition, and multi-sender nonce separation (RFC 9605):
+
+| Theorem                                | Invariant proved                                                                                         |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `SFrameSenderState.wf_init`            | Initial SFrame sender state satisfies key/counter invariants                                             |
+| `sender_ctr_strictly_monotonic`        | Every encrypted frame strictly increments the sender's monotonic counter                                 |
+| `no_nonce_reuse_same_key`              | No `(key_epoch, counter)` pair is ever reused under the same encryption key across arbitrary send traces |
+| `ratchet_preserves_key_ctr_uniqueness` | Key ratcheting strictly advances key material while preserving global `(key, ctr)` uniqueness            |
+| `multi_sender_nonce_disjointness`      | Distinct sender `kid` namespaces produce disjoint AEAD nonces even with identical local frame counters   |
+
+### 16. `RtciFormal.DtlsFlight` — [`rtci-dtls`](/docs/api/rtci-dtls) (8 theorems)
+
+Mirrors `rtci-dtls`'s handshake flight retransmission timer, ACK progression, and bounded fragment reassembly buffer (RFC 9147):
+
+| Theorem                                                          | Invariant proved                                                                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `timeout_strictly_decreases_measure`                             | Every retransmission timeout strictly decreases the remaining retry budget measure                             |
+| `flight_retransmission_terminates`                               | Handshake flight retransmission always terminates in finite steps (rules out infinite retry loops / livelock)  |
+| `ack_advances_flight_monotonically`                              | Authenticated ACKs advance the DTLS flight number monotonically without regression                             |
+| `failed_flight_absorbing`                                        | Once a DTLS flight reaches `Failed`, no timeout or stray packet can resurrect it                               |
+| `ReassemblyBuf.wf_empty` / `wf_insertFragment`                   | Handshake fragment reassembly buffer invariants hold initially and across every insertion                      |
+| `out_of_range_fragment_rejected` / `fragment_reassembly_bounded` | Out-of-bounds fragments are unconditionally rejected and total buffered fragment bytes remain strictly bounded |
+
+### 17. `RtciFormal.IcePacing` — [`rtci-ice`](/docs/api/rtci-ice) (8 theorems)
+
+Mirrors `rtci-ice`'s triggered-check queue, connectivity-check termination measure, restart generation isolation, and RFC 8445 `Ta` pacing interval:
+
+| Theorem                                                                                                   | Invariant proved                                                                                      |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `triggered_queue_bounded`                                                                                 | The ICE triggered-check queue stays strictly within its configured capacity bound under flood         |
+| `CandidatePair.measure_zero_iff_terminal` / `terminal_absorbing` / `driveOnce_strictly_decreases_measure` | Every check step strictly reduces a non-terminal pair's measure; terminal states are absorbing        |
+| `checklist_finite_termination`                                                                            | Every ICE checklist reaches completion (`Succeeded` or `Failed`) in finitely many check steps         |
+| `IcePacingState.wf_init`                                                                                  | Initial ICE pacing state satisfies generation and timer invariants                                    |
+| `restart_generation_isolated`                                                                             | Connectivity checks and responses from a superseded ICE restart generation cannot mutate active state |
+| `pacing_enforces_ta_interval`                                                                             | Outbound connectivity checks never violate the minimum RFC 8445 `Ta` pacing interval                  |
+
 ## Bridging proofs to Rust: `rtci-oracle` (131,000+ differential ops)
 
-Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles all 12 verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
+Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
 
 Across **11 Rust crates**, CI runs both boundary tests and deterministic high-volume randomized multi-step differential stress tests (**131,000+ operations total**) comparing the production Rust crates directly against `rtci-oracle`:
 
@@ -240,8 +306,8 @@ Lean 4 proofs complement—and cross-check—two additional automated assurance 
 Install [elan](https://github.com/leanprover/elan) (which automatically picks up `leanprover/lean4:v4.20.0` from `formal/lean/lean-toolchain`), then run:
 
 ```bash
-# 1. Check for custom axioms, build all 11 Lean modules + rtci-oracle,
-#    and audit the axioms of all 125 headline theorems (~15 s cold)
+# 1. Check for custom axioms, build all 17 Lean modules + rtci-oracle,
+#    and audit the axioms of all 188 headline theorems (~15 s cold)
 ./formal/lean/verify.sh
 
 # 2. Run the Rust differential oracle tests across all 10 crates

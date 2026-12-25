@@ -142,6 +142,14 @@ Under the hood (and usable directly for custom ingest pipelines), `H264Packetize
 - Parses AVCC `AVCDecoderConfigurationRecord` blobs via `parse_avcc_config` to extract SPS/PPS parameter sets and synthesize SDP `a=fmtp` (`sprop-parameter-sets`, `profile-level-id`) via `fmtp()`.
 - Caches the latest SPS (`NALU_TYPE_SPS = 7`) and PPS (`NALU_TYPE_PPS = 8`) and automatically injects them immediately before every IDR keyframe (`NALU_TYPE_IDR = 5`), ensuring late-joining WebRTC subscribers decode the very first keyframe cleanly.
 
+## Broadcast egress, encrypted SRT & RTSP Digest auth (1.4+ line)
+
+On `master`, `rtci-ingest` becomes bidirectional for full broadcast workflows:
+
+- **Encrypted SRT (`SrtSender` & `SrtIngest`)**: pure-Rust AES-128/192/256-CTR with PBKDF2-HMAC-SHA1 and RFC 3394 AES Key Wrap for encrypted contribution ingest and egress, paired with `MpegTsMuxer` (PAT/PMT/PES 188-byte packetizer with MPEG-2 CRC-32).
+- **RTMP 1.0 & Enhanced-RTMP egress (`RtmpPublisher`)**: push WebRTC/SFU streams out to Twitch, YouTube Live, or CDN origins without FFmpeg.
+- **RTSP Digest authentication**: RFC 2617 Digest auth alongside Basic auth for enterprise IP cameras.
+
 ## Related pages
 
 - [Building an SFU](/docs/sfu) — forwarding ingested RTP tracks to WebRTC subscribers at scale.

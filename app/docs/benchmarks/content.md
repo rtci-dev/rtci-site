@@ -33,7 +33,7 @@ Measured `2026-12-23` on Apple M5 Pro (18 cores, macOS 27.2.1, `rustc 1.100.1`, 
 | 1440p120 H.264 stream (360 × 35 KB @ 120 fps, 33.6 Mbps, p50 / p99) |                                     `0.34 ms` / `0.51 ms` |               `0.35 ms` / `0.68 ms` (`gcc`), `0.37 ms` / `0.56 ms` (`lan`) | Tie (`~0.35 ms`)             |
 | 4K60 H.264 stream (180 × 70 KB @ 60 fps, 33.6 Mbps, p50 / p99)      |                                     `0.72 ms` / `0.96 ms` |                                      **`0.64 ms`** / **`0.76 ms`** (`lan`) | **`rtci` 1.26× tighter p99** |
 
-> **Scope note:** `TailRTC` is a single-purpose, host-only, LAN/Tailscale-only C11 WebRTC sender (~150 KB static lib) with DTLS 1.2, no TURN relay, no receive pipeline, and no multi-party SFU. `rtci 1.3.0` matches or beats `TailRTC` across every remote-desktop transport metric while shipping full RFC 8656 TURN/TURNS, DTLS 1.3 + ML-KEM post-quantum key exchange, RFC 9266 channel binding, RTT-adaptive `playout-delay` (`0/0 ms` on LAN), hardware HEVC/H.264/AV1, SFU routing, and 141 Lean 4 formal theorems.
+> **Scope note:** `TailRTC` is a single-purpose, host-only, LAN/Tailscale-only C11 WebRTC sender (~150 KB static lib) with DTLS 1.2, no TURN relay, no receive pipeline, and no multi-party SFU. `rtci 1.3.0` matches or beats `TailRTC` across every remote-desktop transport metric while shipping full RFC 8656 TURN/TURNS, DTLS 1.3 + ML-KEM post-quantum key exchange, RFC 9266 channel binding, RTT-adaptive `playout-delay` (`0/0 ms` on LAN), hardware HEVC/H.264/AV1, SFU routing, and 188 Lean 4 formal theorems across 17 modules.
 
 ---
 

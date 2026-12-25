@@ -126,6 +126,7 @@ proprietary SDK headers or C compiler at build time:
   - `HwCodec::Av1` (OBU stream; probes hardware AV1 where supported by the GPU driver and cleanly
     returns `EncodeError::InvalidConfig` / `DecodeError::Corrupt` when unavailable so callers fall
     back seamlessly to software `dav1d` / `rav1e`).
+- **True 10-bit HDR10 (`P010`) & 4:4:4 (`I444`) end-to-end pipeline (1.4+ line):** `rtci-video` and `rtci-capture` extend hardware video and cross-platform screen capture with native `P010` 10-bit HDR10 and full-chroma `I444` (4:4:4) pixel paths, runtime-loaded NVDEC and VA-API hardware decoders alongside VideoToolbox and MediaFoundation, and cross-platform capture parity across macOS, Linux, and Windows.
 - **Apple VideoToolbox HEVC 10-bit HDR profiles:** `VideoToolboxEncoderConfig::with_hevc_profile(...)`
   supports `VideoToolboxHevcProfile::Main` (8-bit), `VideoToolboxHevcProfile::Main10` (10-bit HDR),
   and `VideoToolboxHevcProfile::Main42210` (4:2:2 10-bit on Apple Silicon Pro/Max/Ultra media

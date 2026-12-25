@@ -153,6 +153,7 @@ export default function Landing() {
           <a class="btn primary" href="/docs/install">Install</a>
           <a class="btn" href="/playground">Live Playground</a>
           <a class="btn" href="/turn">Drop-in coturn</a>
+          <a class="btn" href="/docs/migrations">Migration guides</a>
           <a class="btn" href="/docs/getting-started">Get started</a>
           <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
           <a class="btn" href="/docs/profiles">Behaviour profiles</a>
@@ -248,12 +249,93 @@ export default function Landing() {
 
       <section class="pillar">
         <div class="pillar-head">
+          <h2>
+            Production breakthroughs on <code>master</code> (1.4+ line)
+          </h2>
+          <p>
+            Beyond the core RFC WebRTC engine, <code>rtci</code>{" "}
+            delivers end-to-end production observability, zero-interruption operations, mobile &amp;
+            enterprise NAT traversal, HDR10 broadcast/legal recording, telephony, and robotics
+            telemetry — all in memory-safe sans-I/O Rust:
+          </p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Flight-Recorder &amp; Deterministic Incident Replay</h3>
+            <p>
+              Bounded-memory <code>RTCIFLT1</code>{" "}
+              ring buffer (<code>FlightRecorder</code>) with pinned signaling prefix and optional
+              payload scrubbing, deterministic offline <code>FlightReplayer</code>, Chrome{" "}
+              <code>webrtc-internals</code>{" "}
+              JSON export, and Wireshark PCAPNG Decryption Secrets Block (DSB) +{" "}
+              <code>SSLKEYLOGFILE</code>.
+            </p>
+            <p class="feature-link">
+              <a href="/docs/observability">Observability &amp; capture →</a>
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Zero-Interruption Rolling Upgrades</h3>
+            <p>
+              <code>rtci-turn</code> native <code>draining</code> mode with{" "}
+              <code>300 ALTERNATE-SERVER</code>, dual-secret HMAC rotation, UDP/TLS DoS hardening,
+              and Prometheus <code>/metrics</code> — plus <code>rtci-sfu</code>{" "}
+              <code>RoomManager</code> / <code>FederationRouter</code>{" "}
+              live node drain, Dynacast, Last-N video caps, and full VP9/AV1 SVC routing.
+            </p>
+            <p class="feature-link">
+              <a href="/turn">rtci-turn ops →</a> · <a href="/docs/sfu-federation">SFU mesh →</a>
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Zero-Drop Mobile &amp; Enterprise Traversal</h3>
+            <p>
+              Controlling-side continuous ICE renomination, RFC 8016 TURN{" "}
+              <code>MOBILITY-TICKET</code> seamless Wi-Fi↔cellular handover, HTTP{" "}
+              <code>CONNECT</code>, SOCKS5, and WebSocket-TURN proxies, plus a Port-443 SNI/ALPN
+              multiplexer alongside IPv6 eBPF TURN offload and per-allocation <code>max_bps</code>
+              {" "}
+              policing.
+            </p>
+            <p class="feature-link">
+              <a href="/docs/ice">ICE &amp; TURN traversal →</a> ·{" "}
+              <a href="/playground">Test your NAT live →</a>
+            </p>
+          </div>
+          <div class="feature">
+            <h3>10-bit HDR10, Broadcast, Legal Recording, Telephony &amp; Robotics</h3>
+            <p>
+              True 10-bit HDR10 (<code>P010</code>) &amp; 4:4:4 (<code>I444</code>) hardware
+              video/capture, Broadcast Complete LL-HLS + encrypted SRT/RTMP egress + WebVTT/CEA-608
+              captions, crash-safe PCI-DSS hash-chained recording, Telephony SIP + RFC 4568
+              SRTP-SDES + G.722 + N-minus-1 mixer + Voice AI adapters, and Robotics MAVLink v2 / ROS
+              2 CDR telemetry + <code>no_std</code> <code>rtci-moq</code>.
+            </p>
+            <p class="feature-link">
+              <a href="/docs/media">HDR10 &amp; media →</a> ·{" "}
+              <a href="/docs/recording">Recording &amp; LL-HLS →</a> ·{" "}
+              <a href="/docs/voice-ai-gateway">Telephony &amp; Voice AI →</a>
+            </p>
+          </div>
+        </div>
+        <p class="pillar-link">
+          Migrating from webrtc-rs, str0m, Pion, libwebrtc, coturn, or LiveKit/mediasoup?{" "}
+          <a href="/docs/migrations">Read the Competitor Migration Guides →</a>
+        </p>
+      </section>
+
+      <section class="pillar">
+        <div class="pillar-head">
           <h2>Status, as released</h2>
           <p>
             Stable {RTCI.version} across {crates.rtci.length}{" "}
             published crates under Semantic Versioning 2.0.0 — 8,900+ tests, 170 fuzz targets, 17
-            Kani harnesses, and 141 machine-checked Lean 4 theorems (external security audit tracked
-            post-1.0). From the audit&apos;s generated counts at {RTCI.tag} (
+            Kani harnesses, and{" "}
+            <strong>188 machine-checked Lean 4 theorems across 17 modules</strong> (including{" "}
+            <code>SfuIsolation</code>, <code>TurnSecurity</code>, <code>SframeSender</code>,{" "}
+            <code>DtlsFlight</code>, and{" "}
+            <code>IcePacing</code>; external security audit tracked post-1.0). From the audit&apos;s
+            generated counts at {RTCI.tag} (
             <a href={blobAt("rtci", "docs/conformance/audit/COUNTS.md")} rel="noopener">
               COUNTS.md
             </a>
@@ -304,7 +386,9 @@ export default function Landing() {
         <p class="pillar-link">
           <a href="/docs/conformance">How the audit works, and what is open →</a>
           {" · "}
-          <a href="/docs/formal-verification">141 Lean 4 theorems &amp; differential oracle →</a>
+          <a href="/docs/formal-verification">
+            188 Lean 4 theorems (17 modules) &amp; differential oracle →
+          </a>
           {" · "}
           <a href="/docs/benchmarks">Benchmarks &amp; Chrome 159 preview →</a>
         </p>

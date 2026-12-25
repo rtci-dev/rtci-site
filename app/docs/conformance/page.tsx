@@ -245,16 +245,21 @@ export default async function Conformance() {
           <a href="/docs/formal-verification">
             Lean 4 formal verification &amp; differential oracle
           </a>
-          : 125 machine-checked Lean 4 headline theorems across 11 modules (0{" "}
+          : 188 machine-checked Lean 4 headline theorems across 17 modules (0{" "}
           <code>sorry</code>, 0 custom axioms, zero Mathlib) covering <code>rtci-srtp</code>,{" "}
-          <code>rtci-sframe</code>, <code>rtci-dtls</code>, <code>rtci-ice</code>,{" "}
-          <code>rtci-sctp</code>, <code>rtci-turn-ebpf</code>, <code>rtci-record</code>,{" "}
-          <code>rtci</code> (JSEP &amp; end-to-end session trace monitor),{" "}
-          <code>rtci-sfu</code>, and <code>rtci-moq</code>, cross-checked via 111,000+ randomized
+          <code>rtci-sframe</code> (including <code>SframeSender</code>), <code>rtci-dtls</code>
           {" "}
-          <code>rtci-oracle</code> ops and real <code>RTCPeerConnection</code>{" "}
+          (including <code>DtlsFlight</code>), <code>rtci-ice</code> (including{" "}
+          <code>IcePacing</code>), <code>rtci-sctp</code>, <code>rtci-turn</code> (
+          <code>TurnSecurity</code> &amp; <code>TurnEbpf</code>), <code>rtci-record</code>,{" "}
+          <code>rtci</code> (JSEP &amp; end-to-end session trace monitor), <code>rtci-sfu</code> (
+          <code>SfuFederation</code> &amp; <code>SfuIsolation</code>), <code>rtci-moq</code>, and
+          {" "}
+          <code>rtci-terminal</code>, cross-checked via 131,000+ randomized <code>rtci-oracle</code>
+          {" "}
+          ops and real <code>RTCPeerConnection</code>{" "}
           session traces in CI — alongside 17 Kani harnesses, 170 fuzz targets across 16 fuzz
-          crates, and 8,600+ tests.
+          crates, and 8,900+ tests.
         </li>
         <li>
           <a href={blobAt("rtci", "docs/conformance/spec-issues.md")} rel="noopener">
