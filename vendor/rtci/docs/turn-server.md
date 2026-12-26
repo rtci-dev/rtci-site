@@ -15,9 +15,10 @@ rtci ships a TURN server (RFC 8656, RFC 6062) in two parts:
   without dropping active allocations), multi-port binding (e.g., `5349` and `443` together), and
   reusable generic `AsyncRead + AsyncWrite` TURN stream framing (`drive_turn_stream` /
   `spawn_turn_stream`) shared across TCP and TLS connections.
-- **`examples/turn-server`**: a tokio driver and binary around it, with UDP, TCP and TLS
-  listeners, UDP and RFC 6062 TCP relay sockets in a port range, rate-limited TCP/TLS data
-  relaying, `DONT-FRAGMENT` socket wiring and coturn-style configuration
+- **`examples/turn-server`** & **[`deploy/rtci-turn`](../deploy/rtci-turn/README.md)**: a tokio
+  driver, prebuilt Linux binaries, and Docker image (`ghcr.io/rtci-dev/rtci-turn:latest`) around
+  it, with UDP, TCP and TLS listeners, UDP and RFC 6062 TCP relay sockets in a port range,
+  rate-limited TCP/TLS data relaying, `DONT-FRAGMENT` socket wiring and coturn-style configuration
   ([README](../examples/turn-server/README.md)).
 
 ### Free Public Community STUN Servers
@@ -37,7 +38,7 @@ documentation of `rtci_turn::server` has the API.
 
 ## Status
 
-Phases 1–3 of [#117](https://github.com/Brainwires/rtci/issues/117) are implemented:
+Phases 1–3 of [#117](https://github.com/rtci-dev/rtci/issues/117) are implemented:
 
 - **Transport & listeners:** UDP, TCP and TLS (`rustls` with BCP 195 + PQ hybrid key exchange,
   ALPN `stun.turn`) client listeners.

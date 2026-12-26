@@ -4,7 +4,7 @@ slug: migrations
 lead: Side-by-side migration guides for teams moving to rtci from webrtc-rs, str0m, Go Pion, C++ libwebrtc, coturn, and LiveKit / mediasoup.
 ---
 
-Teams move to `rtci` for deterministic sans-I/O testing, `#![forbid(unsafe_code)]` protocol safety, DTLS 1.3 + hybrid post-quantum key exchange (`X25519MLKEM768` / `SecP384r1MLKEM1024`), CNSA 2.0 / FIPS 140-3 support, **188 machine-checked Lean 4 theorems**, and #1 benchmarked performance across loopback, WAN, TURN, and SFU workloads ([Benchmarks](/docs/benchmarks)).
+Teams move to `rtci` for deterministic sans-I/O testing, `#![forbid(unsafe_code)]` protocol safety, DTLS 1.3 + hybrid post-quantum key exchange (`X25519MLKEM768` / `SecP384r1MLKEM1024`), CNSA 2.0 / FIPS 140-3 support, **193 machine-checked Lean 4 theorems across 17/17 oracle-wired modules**, **184 fuzz targets & 30/30 ASan+LSan coverage**, and #1 benchmarked performance across loopback, WAN, TURN, and SFU workloads ([Benchmarks](/docs/benchmarks)).
 
 ## Quick decision matrix
 

@@ -7,7 +7,7 @@
 <p align="center">
  <a href="https://crates.io/crates/rtci"><img alt="crates.io" src="https://img.shields.io/crates/v/rtci.svg"></a>
  <a href="https://docs.rs/rtci"><img alt="docs.rs" src="https://docs.rs/rtci/badge.svg"></a>
- <a href="https://github.com/Brainwires/rtci/actions/workflows/cargo.yml"><img alt="CI" src="https://github.com/Brainwires/rtci/actions/workflows/cargo.yml/badge.svg"></a>
+ <a href="https://github.com/rtci-dev/rtci/actions/workflows/cargo.yml"><img alt="CI" src="https://github.com/rtci-dev/rtci/actions/workflows/cargo.yml/badge.svg"></a>
  <a href="#license"><img alt="licence: MIT OR Apache-2.0" src="https://img.shields.io/crates/l/rtci.svg"></a>
  <img alt="MSRV 1.89" src="https://img.shields.io/badge/MSRV-1.89-blue.svg">
 </p>
@@ -23,9 +23,9 @@ it. Nothing in it waits or reads a clock, so a whole session replays determinist
 reference socket driver, [`rtci-stream-driver`](examples/stream-driver/README.md), runs it on tokio,
 smol or a runtime of your own when you would rather not write the loop.
 
-**Status:** **`1.3.0`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
+**Status:** **`1.5.1`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
 [docs/stability.md](docs/stability.md)), one maintainer, independent external security audit
-tracked post-1.0 ([#114](https://github.com/Brainwires/rtci/issues/114)). In use in three Brainwires
+tracked post-1.0 ([#114](https://github.com/rtci-dev/rtci/issues/114)). In use in three Brainwires
 applications ([Built with rtci](#built-with-rtci)).
 
 - [Highlights](#highlights)
@@ -56,7 +56,7 @@ applications ([Built with rtci](#built-with-rtci)).
 
 ## Highlights
 
-Capabilities shipped in `rtci` and its companion crates (`1.3.0`):
+Capabilities shipped in `rtci` and its companion crates (`1.5.1`):
 
 - **Post-quantum hybrid key exchange & CNSA 2.0 / FIPS 140-3 readiness:** `X25519MLKEM768` and
   `SecP384r1MLKEM1024` (RFC 10024) in DTLS 1.3 & TURN over TLS (default between `rtci` peers and
@@ -74,7 +74,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.3.0`):
   **L4S Prague ECN-CE** (RFC 9330 / 9331 / 9332), RFC 8888 and TWCC feedback, pacing, **FlexFEC**
   (RFC 8627 and `flexfec-03`), ULPFEC, RTX, and Simulcast / AV1 & VP9 SVC (Dependency Descriptor,
   `VideoLayersAllocation`).
-- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.3.0`):**
+- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.5.1`):**
   - **Server, kernel offload & streaming building blocks:** sans-I/O `rtci-sfu` (multi-room, RID + SVC
     layer routing, VP8/VP9/AV1 Descriptor rewriting, RFC 6464 active speaker, priority-weighted BWE
     allocation, `DirectApi` cascading & multi-region federation), single-port multi-core `ShardPool` /
@@ -88,9 +88,9 @@ Capabilities shipped in `rtci` and its companion crates (`1.3.0`):
     G.711/DTMF), `rtci-capture` (camera, cross-platform screen capture, SIMD scaling and colorspace
     conversion), and `rtci-c` (C11 / C++17 opaque-handle FFI with CMake & `pkg-config`).
 - **Formal verification, deterministic simulation & #1 measured performance across all 7 WebRTC stacks:**
-  Zero ambient clocks (`rtci-simnet`), 8,900+ tests, 170 fuzz targets, **12 machine-checked Lean 4
-  verification modules** ([`formal/lean/`](formal/lean/README.md) — **141 headline theorems**, `0 sorry`,
-  `0` custom axioms, 131,000+ randomized differential oracle ops across 11 crates + end-to-end
+  Zero ambient clocks (`rtci-simnet`), 9,100+ tests, 184 fuzz targets across 21 fuzz crates, **17 machine-checked Lean 4
+  verification modules** ([`formal/lean/`](formal/lean/README.md) — **193 headline theorems**, `0 sorry`,
+  `0` custom axioms, 150,000+ randomized differential oracle ops across 11 crates + end-to-end
   `RTCPeerConnection` session trace conformance), 17 Kani harnesses, 6-browser cross-platform real
   browser interop ([docs/interop.md](docs/interop.md)), clause-by-clause audit against 114 specifications,
   and reproducible CI benchmarks ([BENCHMARK.md](BENCHMARK.md) — **4.78 Gbit/s** 64 KiB
@@ -118,9 +118,9 @@ Capabilities shipped in `rtci` and its companion crates (`1.3.0`):
   libwebrtc's choice wherever the two differ, which is the profile to use toward browsers.
 - **Pluggable cryptography**: ring (default) or aws-lc-rs built in, or a provider of your own.
 
-How it is checked: about 8,600 tests; interop in CI against Chromium, Firefox and WebKit
+How it is checked: over 9,100 tests; interop in CI against Chromium, Firefox and WebKit
 (Playwright, Linux) and against Pion, str0m and aiortc ([docs/interop.md](docs/interop.md));
-170 fuzz targets; 11 Lean 4 formal verification modules (125 headline theorems + Rust differential
+184 fuzz targets across 21 fuzz crates; 17 Lean 4 formal verification modules (193 headline theorems + Rust differential
 oracle & session trace monitor in [`formal/lean/`](formal/lean/README.md)); and a clause-by-clause
 self-audit against 114 specifications, each row naming its code and test
 ([docs/conformance-status.md](docs/conformance-status.md)). The audit is the
@@ -157,7 +157,7 @@ reproducible A/B results are tracked in [BENCHMARK.md](BENCHMARK.md).
   Authentication is classical (ECDSA certificates) with browsers; FIPS 204 `ML-DSA-87` DTLS 1.3
   authentication is supported between `rtci` peers ([docs/cnsa-2.0.md](docs/cnsa-2.0.md)).
 - **External security audit.** No independent third-party audit has been completed yet (tracked in
-  [#114](https://github.com/Brainwires/rtci/issues/114); scope in
+  [#114](https://github.com/rtci-dev/rtci/issues/114); scope in
   [docs/security-audit-scope.md](docs/security-audit-scope.md)).
 
 ## Built with rtci
@@ -170,11 +170,11 @@ Three Brainwires applications run their calls, remote desktop, and live streamin
   client core) make their calls and connections with rtci and `rtci-stream-driver`, and talk to
   browsers running its web app; calls between its native clients negotiate DTLS 1.3 with the
   X25519MLKEM768 hybrid key exchange.
-- **[ReachMyDevice / rtci-access](https://reachmy.dev)** ([source](https://github.com/Brainwires/rtci-access)):
+- **[ReachMyDevice / rtci-access](https://reachmy.dev)** ([source](https://github.com/rtci-dev/rtci-access)):
   remote desktop. The host, on rtci, sends the screen as an H.264/AV1 video track and exchanges
   control and input on a data channel, peer to peer, with TURN only when a direct path fails;
   viewers connect from a native app (also rtci) or from a browser.
-- **[rtci-live](https://github.com/Brainwires/rtci-live)**:
+- **[rtci-live](https://github.com/rtci-dev/rtci-live)**:
   low-latency live broadcast platform combining WHIP/WHEP, RTMP/SRT ingest (`rtci-ingest`),
   live WebM/fMP4 DVR recording (`rtci-record`), moderated DataChannel chat, and browser-to-browser
   P2P WebRTC swarm chunk offloading (`RTCDataChannel` + Ed25519 verification).
@@ -206,7 +206,7 @@ copyright notice (WebRTC.rs).
   rtci is the client side of both, and ships both servers as examples:
   [`examples/stun-server`](examples/stun-server/README.md) and
   [`examples/turn-server`](examples/turn-server/README.md) (on `rtci_turn::server`; not yet
-  production-proven, [#117](https://github.com/Brainwires/rtci/issues/117)). Any standard server
+  production-proven, [#117](https://github.com/rtci-dev/rtci/issues/117)). Any standard server
   works too, for example [coturn](https://github.com/coturn/coturn) for STUN and TURN.
 
 ### Dependencies
@@ -214,7 +214,7 @@ copyright notice (WebRTC.rs).
 To try the quick start, clone the repository and run it there:
 
 ```bash
-git clone https://github.com/Brainwires/rtci && cd rtci
+git clone https://github.com/rtci-dev/rtci && cd rtci
 cargo run -p rtci-stream-driver --example browser-data-channel
 ```
 
@@ -222,10 +222,10 @@ To use the same code in a crate of your own:
 
 ```toml
 [dependencies]
-rtci = "1.3"
+rtci = "1.5"
 # The socket driver the quick start uses (optional: the engine runs without it). Its default
 # features, `peer` and `runtime-tokio`, are the ones the quick start needs.
-rtci-stream-driver = "1.3"
+rtci-stream-driver = "1.5"
 # What the quick start itself uses: the tokio main function, and base64 for copy and paste.
 tokio = { version = "1", features = ["macros", "rt"] }
 base64 = "0.22"
@@ -513,10 +513,10 @@ What can be checked in this repository:
 
   | Advisory | Affected | Fixed in |
   | --- | --- | --- |
-  | [GHSA-xrh4-9crw-x4p9](https://github.com/Brainwires/rtci/security/advisories/GHSA-xrh4-9crw-x4p9): DTLS 1.2, a forged ChangeCipherSpec ends an established association without keys | `rtci-dtls`, `rtci` 0.1.0 to 0.4.0 | 0.4.1 |
-  | [GHSA-qj4c-qcw2-j445](https://github.com/Brainwires/rtci/security/advisories/GHSA-qj4c-qcw2-j445): DTLS 1.3, forged unprotected handshake, alert and ACK records end or stall the handshake without keys | `rtci-dtls`, `rtci` 0.1.0 to 0.6.8 | 0.6.9 |
+  | [GHSA-xrh4-9crw-x4p9](https://github.com/rtci-dev/rtci/security/advisories/GHSA-xrh4-9crw-x4p9): DTLS 1.2, a forged ChangeCipherSpec ends an established association without keys | `rtci-dtls`, `rtci` 0.1.0 to 0.4.0 | 0.4.1 |
+  | [GHSA-qj4c-qcw2-j445](https://github.com/rtci-dev/rtci/security/advisories/GHSA-qj4c-qcw2-j445): DTLS 1.3, forged unprotected handshake, alert and ACK records end or stall the handshake without keys | `rtci-dtls`, `rtci` 0.1.0 to 0.6.8 | 0.6.9 |
 
-- **Supported versions.** `1.3.x` (plus `1.2.x`, `1.1.x`, and `1.0.x` during transition) receive fixes; older
+- **Supported versions.** `1.5.x` (plus `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x` during transition) receive fixes; older
   releases do not ([SECURITY.md](SECURITY.md#supported-versions)).
 - **Not done.** There has been no external security audit; the checks above are the project's own.
   [docs/security-review-brief.md](docs/security-review-brief.md) and
@@ -524,7 +524,7 @@ What can be checked in this repository:
   cryptographic inventory and known limits for one.
 
 **Reporting a vulnerability:** privately, through GitHub's
-[private vulnerability reporting](https://github.com/Brainwires/rtci/security/advisories/new), not
+[private vulnerability reporting](https://github.com/rtci-dev/rtci/security/advisories/new), not
 in a public issue. [SECURITY.md](SECURITY.md) says what to include and what to expect.
 
 ## Why sans-I/O
@@ -545,18 +545,18 @@ Cargo features are **additive**: enabling both builds, and `ring` is preferred w
 ```toml
 # Default: the ring provider. Like ring, it compiles C and assembly with the `cc` crate, so the
 # build needs a C compiler (cc, clang or MSVC); no CMake and no system library.
-rtci = "1.3"
+rtci = "1.5"
 
 # aws-lc-rs instead: aws-lc-sys builds AWS-LC (C), with a C compiler and, on some targets,
 # CMake (and NASM on Windows); see aws-lc-rs's platform requirements.
-rtci = { version = "1.3", default-features = false, features = ["crypto-aws-lc-rs"] }
+rtci = { version = "1.5", default-features = false, features = ["crypto-aws-lc-rs"] }
 
 # FIPS 140-3 mode via aws-lc-fips-sys (requires CMake, Go, Perl, and Ninja/Make; see docs/cnsa-2.0.md).
-rtci = { version = "1.3", default-features = false, features = ["crypto-aws-lc-fips"] }
+rtci = { version = "1.5", default-features = false, features = ["crypto-aws-lc-fips"] }
 ```
 
 The default graph carries two copies of ring's code. rtci's own cryptography uses
-[`rtci-ring`](https://github.com/Brainwires/rtci-ring) 0.17.14, rtci's fork of ring 0.17.14 that
+[`rtci-ring`](https://github.com/rtci-dev/rtci-ring) 0.17.14, rtci's fork of ring 0.17.14 that
 overwrites an RSA key pair's heap limbs before freeing them (its `RTCI-FORK.md` lists the change;
 [docs/key-erasure.md](docs/key-erasure.md) the reason). Upstream `ring` 0.17.14 comes in through
 rustls, rustls-webpki and rcgen (TURN over TLS, certificate verification and certificate
@@ -1100,7 +1100,7 @@ engine cannot express.
 
 The repository has examples for the common cases (they are not part of the published crate):
 
-- [templates/app](templates/app/) - A starter application in one command (`cargo generate --git https://github.com/Brainwires/rtci templates/app`): signaling server, native peer, browser page, coturn
+- [templates/app](templates/app/) - A starter application in one command (`cargo generate --git https://github.com/rtci-dev/rtci templates/app`): signaling server, native peer, browser page, coturn
 - [data-channels-offer-answer](examples/data-channels-offer-answer/) -
   Complete data channel setup with signaling
 - [data-channels-flow-control](examples/data-channels-flow-control/) -

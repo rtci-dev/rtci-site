@@ -1026,7 +1026,7 @@
       ]
     },
     {
-      "heading": "2. Engine-only capabilities: the same in every profile (38)",
+      "heading": "2. Engine-only capabilities: the same in every profile (40)",
       "blocks": [
         {
           "kind": "text",
@@ -1143,6 +1143,14 @@
               [
                 "`IceSettings::with_candidate_pair_proposals`",
                 "webrtc-extensions 7 icecandidatepairnominate; off in every profile (Chrome does not ship the event)"
+              ],
+              [
+                "`IceSettings::with_continuous_nomination`",
+                "controlling-side continuous ICE renomination (NOMINATION 0xC001); opt-in and off by default in every profile for strict RFC 8445 backwards compatibility"
+              ],
+              [
+                "`SettingEngineBuilder::with_continuous_nomination`",
+                "convenience setter for IceSettings::with_continuous_nomination; opt-in and off by default in every profile"
               ],
               [
                 "`MediaEngine::set_flexfec_with_retransmission`",
