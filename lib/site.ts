@@ -380,27 +380,66 @@ const WHATS_NEW_1_2_0: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.3.0"
+const WHATS_NEW_1_3_0: WhatsNew = {
+  version: "1.3.0",
+  slug: "rtci-1.3.0",
+  headline:
+    "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): native pure-Rust `turns:` TLS 1.3 TURN server with zero-downtime cert hot-reload (`rtci-turn::server::tls`) + prebuilt drop-in `coturn` containers (`ghcr.io/rtci-dev/rtci-turn:latest`), RFC 9266 DTLS `tls-exporter` channel bindings, sans-I/O `rtci-terminal`, RFC 6763 DNS-SD mDNS discovery, cross-modal A/V `abs-capture-time` sync + multi-room playout, and **141** machine-checked Lean 4 theorems.",
+  points: [
+    "**Native TURN-over-TLS (`rtci-turn`, feature `tls`) & drop-in `coturn` images.** Pure-Rust `tokio-rustls` `turns:` listeners (`5349` / `443`, ALPN `stun.turn`) with wait-free `ArcSwap` PEM mtime + `SIGHUP` zero-downtime certificate hot-reload, plus multi-arch `ghcr.io/rtci-dev/rtci-turn:latest` containers and 2.5 MB static Linux tarballs. See [Drop-in coturn replacement](/turn) and [TURN server](/docs/turn-server).",
+    "**RFC 9266 DTLS `tls-exporter` channel bindings (`rtci`).** `RTCPeerConnection::channel_binding() -> Option<[u8; 32]>` exports `EXPORTER-Channel-Binding` prior to RFC 8446 App. E.1.4 exporter-secret zeroization, rotating on DTLS restart and clearing on close with zero inline footprint overhead on idle peer connections.",
+    "**`rtci-terminal` (31st published crate).** Pure-Rust sans-I/O (`#![forbid(unsafe_code)]`, deterministic `Instant`, zero crypto dependencies) multi-terminal distributed fabric crate with Semantic UI + `UiPatch` diffs, `SurfaceManager` (`Move`/`Mirror` handoff), `MultiRoomMicArbiter`, DTLS-bound `TrustGate`, and optional `rtci-moq` multi-building fanout.",
+    "**RFC 6763 DNS-SD LAN discovery (`rtci-mdns::dns_sd`).** Sans-I/O `DnsSdAgent` with PTR/SRV/TXT/A/AAAA record codec and browsing/advertisement state machine for zero-config LAN discovery.",
+    "**Cross-modal A/V `abs-capture-time` sync & multi-room playout (`rtci-audio`, `rtci-video`, `rtci-sfu`).** 64-bit NTP `abs-capture-time` correlation across audio/video pipelines plus sans-I/O `MultiRoomPlayoutAligner` and `MultiRoomAudioRouter` floor ducking.",
+    "**141 Lean 4 theorems (0 `sorry`, 0 custom axioms).** Added `RtciFormal.Terminal` (16 constructive theorems covering `TrustGate` anti-replay/non-bypassability and `SurfaceManager` handoff consistency), raising the suite to 12 modules / 141 audited theorems with 131k+ Rust differential oracle ops. See [Lean 4 formal verification](/docs/formal-verification).",
+  ],
+};
+
+const WHATS_NEW_1_4_0: WhatsNew = {
+  version: "1.4.0",
+  slug: "rtci-1.4.0",
+  headline:
+    "additive minor release across all **31** published crates: `BehaviourProfile::LanLowLatency` (0/0 ms RTT-adaptive `playout-delay`), multi-shard `ShardSfuHost` scaling (8.2× lower p99 tail latency), hardware HEVC 10-bit HDR & `HwCodec::Av1`, and Chrome 159 browser drop-in parity.",
+  points: [
+    "**Ultra-low-latency LAN & remote desktop transport.** Added `BehaviourProfile::LanLowLatency`, RTT-adaptive `playout-delay` (`0/0 ms` on LAN), and remote-desktop benchmarks beating C11 `TailRTC` by 2.47× on SRTP protect and 3.1× on DataChannel delivery.",
+    "**Multi-shard SFU scaling & hardware AV1/HEVC 10-bit.** Multi-core `ShardPool` SFU Room scaling (36.6 ms → 4.44 ms p99 at 90k pps) plus hardware HEVC 10-bit HDR and `HwCodec::Av1` support in `rtci-video`.",
+  ],
+};
+
+const WHATS_NEW_1_5_0: WhatsNew = {
+  version: "1.5.0",
+  slug: "rtci-1.5.0",
+  headline:
+    "major production-completeness minor release across all **31** crates: zero-interruption TURN/SFU draining, RFC 8016 TURN mobility & enterprise proxies, FlightRecorder + deterministic replay, 10-bit HDR10 (`P010`) & 4:4:4 (`I444`), crash-safe PCI-DSS recording & LL-HLS, SIP/SDES/G.722/Voice AI, IPv6 eBPF TURN offload, `rtci-cli`, and 5 new Lean 4 modules.",
+  points: [
+    "**Zero-interruption ops (`rtci-turn`, `rtci-sfu`).** Native `draining` mode (`300 ALTERNATE-SERVER`), dual-secret REST rotation, UDP/TLS DoS hardening, Prometheus `/metrics`, plus SFU `RoomManager`/`FederationRouter` drain, Dynacast, Last-N, and full SVC routing.",
+    "**Mobile handover, enterprise traversal & FlightRecorder.** Continuous ICE renomination, RFC 8016 `MOBILITY-TICKET`, HTTP `CONNECT`/SOCKS5/WS-TURN, Port-443 SNI/ALPN mux, `FlightRecorder` (`RTCIFLT1`) + `FlightReplayer` + Chrome `webrtc-internals` JSON + PCAPNG DSB.",
+    "**HDR10, broadcast, legal recording, telephony & robotics.** `P010` 10-bit HDR10 & `I444` 4:4:4, NVDEC/VA-API decode, LL-HLS + captions + encrypted SRT/RTMP egress, crash-safe SHA-256 hash-chained `StreamingRecorder`, SIP + SDES + G.722 + N-minus-1 mixer + Voice AI adapters, IPv6 `rtci-turn-ebpf`, `#![no_std]` `rtci-moq`, MAVLink v2 / ROS 2 CDR, and `rtci-cli`.",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.5.1"
   ? {
-    version: "1.3.0",
-    slug: "rtci-1.3.0",
+    version: "1.5.1",
+    slug: "rtci-1.5.1",
     headline:
-      "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): native pure-Rust `turns:` TLS 1.3 TURN server with zero-downtime cert hot-reload (`rtci-turn::server::tls`) + prebuilt drop-in `coturn` containers (`ghcr.io/rtci-dev/rtci-turn:latest`), RFC 9266 DTLS `tls-exporter` channel bindings, sans-I/O `rtci-terminal`, RFC 6763 DNS-SD mDNS discovery, cross-modal A/V `abs-capture-time` sync + multi-room playout, and **141** machine-checked Lean 4 theorems.",
+      "hardening & bug-fix patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`): eliminates 9 live state-machine & eBPF bugs via data-carrying Rust enums, wires all **17/17 Lean 4 modules (193 theorems)** into `rtci-oracle`, expands ASan+LSan to **30/30** library crates and fuzzing to **184 targets across 21 crates**, and adds E2E `rtci-simnet` NAT/L4S, real-UDP RFC 8016 mobility, and 120k-record soak suites.",
     points: [
-      "**Native TURN-over-TLS (`rtci-turn`, feature `tls`) & drop-in `coturn` images.** Pure-Rust `tokio-rustls` `turns:` listeners (`5349` / `443`, ALPN `stun.turn`) with wait-free `ArcSwap` PEM mtime + `SIGHUP` zero-downtime certificate hot-reload, plus multi-arch `ghcr.io/rtci-dev/rtci-turn:latest` containers and 2.5 MB static Linux tarballs. See [Drop-in coturn replacement](/turn) and [TURN server](/docs/turn-server).",
-      "**RFC 9266 DTLS `tls-exporter` channel bindings (`rtci`).** `RTCPeerConnection::channel_binding() -> Option<[u8; 32]>` exports `EXPORTER-Channel-Binding` prior to RFC 8446 App. E.1.4 exporter-secret zeroization, rotating on DTLS restart and clearing on close with zero inline footprint overhead on idle peer connections.",
-      "**`rtci-terminal` (31st published crate).** Pure-Rust sans-I/O (`#![forbid(unsafe_code)]`, deterministic `Instant`, zero crypto dependencies) multi-terminal distributed fabric crate with Semantic UI + `UiPatch` diffs, `SurfaceManager` (`Move`/`Mirror` handoff), `MultiRoomMicArbiter`, DTLS-bound `TrustGate`, and optional `rtci-moq` multi-building fanout.",
-      "**RFC 6763 DNS-SD LAN discovery (`rtci-mdns::dns_sd`).** Sans-I/O `DnsSdAgent` with PTR/SRV/TXT/A/AAAA record codec and browsing/advertisement state machine for zero-config LAN discovery.",
-      "**Cross-modal A/V `abs-capture-time` sync & multi-room playout (`rtci-audio`, `rtci-video`, `rtci-sfu`).** 64-bit NTP `abs-capture-time` correlation across audio/video pipelines plus sans-I/O `MultiRoomPlayoutAligner` and `MultiRoomAudioRouter` floor ducking.",
-      "**141 Lean 4 theorems (0 `sorry`, 0 custom axioms).** Added `RtciFormal.Terminal` (16 constructive theorems covering `TrustGate` anti-replay/non-bypassability and `SurfaceManager` handoff consistency), raising the suite to 12 modules / 141 audited theorems with 131k+ Rust differential oracle ops. See [Lean 4 formal verification](/docs/formal-verification).",
-      "**Free public community STUN servers.** Powered by `rtci-turn`: `stun:turn-us.reachmy.dev:3478` (Kansas City, USA) and `stun:turn-eu.reachmy.dev:3478` (Helsinki, Finland).",
+      "**9 live state-machine & eBPF bugs eliminated (`#231`, `#233`, `#234`).** Data-carrying Rust enums make contradictory states unrepresentable across `rtci-record` (post-`finish` redaction/audit), `rtci-sdp` SIP dialogs, `rtci-ingest` (RTMP pre-publish media, SRT transactional extensions, RTSP `$` gating & bounded `401 stale=true` retries), `rtci-moq` `GOAWAY` draining, `FlightRecorder` strict `max_bytes`, `rtci-sfu` `RoutingMode`/`ForwardingState` (fixing BWE pause lockouts & missing resume PLI), plus an IPv4 `u16` length-underflow panic caught live in `rtci-turn-ebpf` by its brand-new fuzzer.",
+      "**Core protocol internal typestate refactors (`#235`).** Replaced parallel booleans/`Option` flags with airtight internal enums across `rtci-srtp` (`ContextDirection` enforcing RFC 3711 §3.2 unidirectional usage), `rtci-dtls`, `rtci` (`SrtpKeyState` −8 B, `PendingDtlsAction` −16 B), `rtci-ice`, `rtci-sctp` (eliminating `HashMap` alloc in `ReconfigState`), and `rtci-turn`.",
+      "**17/17 Lean 4 modules (193 theorems) wired into `rtci-oracle` (`#232`).** Added 5 pure-kernel IPv6 `TurnEbpf` theorems (`0 sorry`, `0` custom axioms) and wired every Lean module into `rtci-oracle` with 150,000+ Rust differential ops across 12 crates. See [Lean 4 formal verification](/docs/formal-verification).",
+      "**30/30 crates under ASan+LSan & 184 fuzz targets across 21 crates (`#231`).** Closed the `unsafe` sanitizer gap (`rtci-c`, `rtci-video`, `rtci-capture`, `rtci-turn-ebpf`), expanded TSan (`ShardPool`, `TurnTlsListeners`, `rtci-sfu`, `rtci-audio`) and Miri (`protocols`), and fuzzed every `v1.5.x` wire parser.",
+      "**Real E2E `rtci-simnet`, RFC 8016 UDP mobility & 120k-record soak suites (`#236`).** Real `RTCPeerConnection`s through RFC 4787 NATs + L4S ECN AQM + `path_mtu` + burst loss, real localhost UDP RFC 8016 `MOBILITY-TICKET` migration + HTTP `CONNECT` & SOCKS5 proxies, and 120k-record `FlightRecorder` + session-churn soak tests (`9,166` tests total).",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.3.0"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.5.1"
   ? [
+    WHATS_NEW_1_5_0,
+    WHATS_NEW_1_4_0,
+    WHATS_NEW_1_3_0,
     WHATS_NEW_1_2_0,
     WHATS_NEW_1_1_0,
     WHATS_NEW_1_0_0,

@@ -162,7 +162,12 @@ export default function Landing() {
             rtci Cloud &amp; Free STUN →
           </a>
         </div>
-        <Code lang="sh">{`cargo add rtci@${RTCI.version}`}</Code>
+        <Code lang="sh">
+          {`cargo add rtci@${RTCI.version}
+
+# Or run the built-in NAT, TURN & post-quantum diagnostics CLI in 10 seconds:
+cargo install --git https://github.com/rtci-dev/rtci --tag ${RTCI.tag} --example rtci-cli && rtci-cli doctor`}
+        </Code>
         {WHATS_NEW && (
           <div class="callout">
             <p>
@@ -250,7 +255,7 @@ export default function Landing() {
       <section class="pillar">
         <div class="pillar-head">
           <h2>
-            Production breakthroughs on <code>master</code> (1.4+ line)
+            Production breakthroughs in <code>rtci {RTCI.version}</code>
           </h2>
           <p>
             Beyond the core RFC WebRTC engine, <code>rtci</code>{" "}
@@ -329,13 +334,12 @@ export default function Landing() {
           <h2>Status, as released</h2>
           <p>
             Stable {RTCI.version} across {crates.rtci.length}{" "}
-            published crates under Semantic Versioning 2.0.0 — 8,900+ tests, 170 fuzz targets, 17
-            Kani harnesses, and{" "}
-            <strong>188 machine-checked Lean 4 theorems across 17 modules</strong> (including{" "}
-            <code>SfuIsolation</code>, <code>TurnSecurity</code>, <code>SframeSender</code>,{" "}
-            <code>DtlsFlight</code>, and{" "}
-            <code>IcePacing</code>; external security audit tracked post-1.0). From the audit&apos;s
-            generated counts at {RTCI.tag} (
+            published crates under Semantic Versioning 2.0.0 — 9,166 tests, 184 fuzz targets across
+            21 fuzz crates, 30/30 library crates under ASan+LSan, 17 Kani harnesses, and{" "}
+            <strong>193 machine-checked Lean 4 theorems across 17 modules</strong>{" "}
+            (all 17/17 wired into <code>rtci-oracle</code>{" "}
+            with 150,000+ differential ops across 12 crates; external security audit tracked
+            post-1.0). From the audit&apos;s generated counts at {RTCI.tag} (
             <a href={blobAt("rtci", "docs/conformance/audit/COUNTS.md")} rel="noopener">
               COUNTS.md
             </a>
@@ -387,7 +391,7 @@ export default function Landing() {
           <a href="/docs/conformance">How the audit works, and what is open →</a>
           {" · "}
           <a href="/docs/formal-verification">
-            188 Lean 4 theorems (17 modules) &amp; differential oracle →
+            193 Lean 4 theorems (17/17 modules in oracle) →
           </a>
           {" · "}
           <a href="/docs/benchmarks">Benchmarks &amp; Chrome 159 preview →</a>

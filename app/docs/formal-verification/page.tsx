@@ -4,7 +4,7 @@ import { MarkdownDoc } from "../../../components/markdown.tsx";
 export const metadata = {
   title: "Lean 4 formal verification & differential oracle",
   description:
-    "188 machine-checked Lean 4 headline theorems across 17 modules (0 sorry, 0 custom axioms, zero Mathlib) including SfuIsolation, TurnSecurity, SframeSender, DtlsFlight, and IcePacing, plus 131,000+ Rust differential oracle ops, end-to-end RTCPeerConnection trace conformance, 17 Kani harnesses, and 170 fuzz targets.",
+    "193 machine-checked Lean 4 headline theorems across 17 modules (0 sorry, 0 custom axioms, zero Mathlib) with all 17/17 wired into rtci-oracle (150,000+ Rust differential oracle ops across 12 crates), end-to-end RTCPeerConnection trace conformance, 17 Kani harnesses, 184 fuzz targets across 21 fuzz crates, and 30/30 ASan+LSan coverage.",
 };
 
 export default async function FormalVerification() {

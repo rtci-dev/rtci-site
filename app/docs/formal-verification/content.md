@@ -1,20 +1,20 @@
 ---
 title: Lean 4 formal verification & differential oracle
 slug: formal-verification
-lead: Seventeen pure Lean 4 modules proving 188 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, SFU isolation, TURN SSRF/drain security, SFrame sender uniqueness, DTLS flight termination, ICE pacing, wire codecs, eBPF checksum arithmetic, federation routing, terminal trust/handoff, and end-to-end WebRTC session trace monitor—cross-checked against Rust crates via 131,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, and 170 fuzz targets.
+lead: Seventeen pure Lean 4 modules proving 193 machine-checked headline theorems (0 sorry, 0 custom axioms, zero Mathlib) across rtci's security-critical RFC state machines, SFU isolation, TURN SSRF/drain security, SFrame sender uniqueness, DTLS flight termination, ICE pacing, wire codecs, IPv4 & IPv6 eBPF checksum arithmetic, federation routing, terminal trust/handoff, and end-to-end WebRTC session trace monitor—all 17/17 wired into rtci-oracle and cross-checked against 12 Rust crates via 150,000+ randomized differential oracle operations, real RTCPeerConnection session traces, 17 Kani harnesses, 184 fuzz targets across 21 fuzz crates, and 30/30 library crates under ASan+LSan.
 ---
 
-Alongside the [RFC conformance audit](/docs/conformance), 8,900+ tests, **17 Kani harnesses**, and **170 fuzz targets** across 16 fuzz crates, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/rtci-dev/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `v1.3.0` reached 12 modules / 141 theorems; `master` expands it to **17 modules and 188 headline theorems** with 5 new crown-jewel protocol & security modules). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, cross-room leaks, SSRF bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
+Alongside the [RFC conformance audit](/docs/conformance), **9,166 tests**, **30/30 library crates under ASan+LSan**, **17 Kani harnesses**, and **184 fuzz targets** across **21 fuzz crates**, `rtci` ships machine-checked **Lean 4** (`leanprover/lean4:v4.20.0`) proofs under [`formal/lean/`](https://github.com/rtci-dev/rtci/tree/master/formal/lean) (`v1.1.0` introduced the initial 5-module suite; `v1.3.0` reached 12 modules / 141 theorems; `v1.5.0` added 5 security & termination modules; `v1.5.1` adds 5 IPv6 eBPF proofs and wires all **17/17 modules and 193 headline theorems** into `rtci-oracle` & Rust differential CI). Every proof targets a security-critical or protocol-critical invariant where a single off-by-one bug causes nonce reuse, replay bypass, authentication bypass, cross-room leaks, SSRF bypass, livelock, routing loops, checksum corruption, or congestion-window drift.
 
 ## Verification guarantees
 
-- **188 headline theorems** across **17 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, `RtciFormal.TraceMonitor`, `RtciFormal.Terminal`, plus the five crown-jewel security & termination modules: **`RtciFormal.SfuIsolation`**, **`RtciFormal.TurnSecurity`**, **`RtciFormal.SframeSender`**, **`RtciFormal.DtlsFlight`**, and **`RtciFormal.IcePacing`**).
-- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 188 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
-- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 188-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
-- **Bit-vector exhaustiveness**: bit-packing, RFC 1982 serial-number arithmetic, and RFC 1624 incremental IPv4/UDP checksum theorems (`PackedSentSlot`, `sna32*`, `sna16lt`, `incrementalIpCsum`, `incrementalUdpCsum`) are discharged with `bv_decide` over the full `2^16`, `2^32 × 2^32`, and `2^64` input spaces rather than sampled tests.
-- **131,000+ randomized & boundary differential oracle operations** across **11 Rust crates** plus an **end-to-end `RTCPeerConnection` session trace conformance monitor** (`tests/lean_trace_conformance_rtc2rtc.rs` via `rtci-oracle trace-check`) and the **`lean_oracle_diff` libFuzzer target**.
+- **193 headline theorems** across **17 Lean 4 modules** (`RtciFormal.Srtp`, `RtciFormal.Sframe`, `RtciFormal.Dtls`, `RtciFormal.Ice`, `RtciFormal.Sctp`, `RtciFormal.TurnEbpf`, `RtciFormal.RtpSync`, `RtciFormal.Jsep`, `RtciFormal.SfuFederation`, `RtciFormal.Moq`, `RtciFormal.TraceMonitor`, `RtciFormal.Terminal`, plus the five crown-jewel security & termination modules: **`RtciFormal.SfuIsolation`**, **`RtciFormal.TurnSecurity`**, **`RtciFormal.SframeSender`**, **`RtciFormal.DtlsFlight`**, and **`RtciFormal.IcePacing`**).
+- **Zero `sorry` and zero custom axioms**: `formal/lean/verify.sh` scans `RtciFormal/` for any `axiom` declaration and runs `#print axioms` on all 193 theorems in `check_axioms.lean`, permitting only Lean 4's standard trusted core axioms (`propext`, `Quot.sound`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
+- **Zero Mathlib dependency**: pure Lean 4 core + `Std.Tactic.BVDecide`, so a cold build, full 193-theorem axiom audit, and native `rtci-oracle` binary compilation complete in ~15 seconds in CI.
+- **Bit-vector exhaustiveness**: bit-packing, RFC 1982 serial-number arithmetic, and RFC 1624 incremental IPv4/IPv6 UDP checksum theorems (`PackedSentSlot`, `sna32*`, `sna16lt`, `incrementalIpCsum`, `incrementalUdpCsum`, `incrementalUdpIpv6Csum`) are discharged with `bv_decide` over the full `2^16`, `2^32 × 2^32`, and `2^64` input spaces rather than sampled tests.
+- **17/17 modules wired into `rtci-oracle` (150,000+ differential ops)** across **12 Rust crates** (`rtci-dtls`, `rtci-sframe`, `rtci-srtp`, `rtci-sctp`, `rtci-ice`, `rtci-turn`, `rtci-turn-ebpf`, `rtci-record`, `rtci-sfu`, `rtci-moq`, `rtci-terminal`, and `rtci`) plus an **end-to-end `RTCPeerConnection` session trace conformance monitor** (`tests/lean_trace_conformance_rtc2rtc.rs` via `rtci-oracle trace-check`) and the **`lean_oracle_diff` libFuzzer target**.
 
-## The seventeen Lean 4 modules (188 headline theorems)
+## The seventeen Lean 4 modules (193 headline theorems)
 
 ### 1. `RtciFormal.Srtp` — [`rtci-srtp`](/docs/api/rtci-srtp) (11 theorems)
 
@@ -98,22 +98,24 @@ Mirrors `rtci-sctp/src/util.rs` and `rtci-sctp/src/association/` (RFC 9260 §3.3
 | `advanceCumulativeTsn_monotonic`    | Cumulative TSN acknowledgement point never regresses                                                                                                                                              |
 | `FlightState.flight_size_conserved` | Across arbitrary `send`, `ack`, `markForRetransmit`, and `retransmit` traces, `flight_size` equals the exact sum of wire bytes of all currently in-flight chunks (zero drift, leak, or underflow) |
 
-### 6. `RtciFormal.TurnEbpf` — [`rtci-turn-ebpf`](/docs/api/rtci-turn-ebpf) (14 theorems)
+### 6. `RtciFormal.TurnEbpf` — [`rtci-turn-ebpf`](/docs/api/rtci-turn-ebpf) (19 theorems)
 
-Mirrors `rtci-turn-ebpf` kernel XDP/TC packet rewriting and RFC 1624 incremental checksum arithmetic (RFC 1071, RFC 1624, RFC 768, RFC 8656; see [Linux eBPF TURN offload](/docs/turn-ebpf)):
+Mirrors `rtci-turn-ebpf` kernel XDP/TC IPv4 & IPv6 packet rewriting and RFC 1624 incremental checksum arithmetic (RFC 1071, RFC 1624, RFC 768, RFC 8200, RFC 8656; see [Linux eBPF TURN offload](/docs/turn-ebpf)):
 
-| Theorem                                                                     | Invariant proved                                                                                                              |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `csumFold16_idempotent_inv`                                                 | 16-bit one's-complement folding is idempotent (`bv_decide`)                                                                   |
-| `onesAdd16_comm` / `onesAdd16_assoc`                                        | One's-complement 16-bit addition is commutative and associative (`bv_decide`)                                                 |
-| `csumAdd32_order_independent`                                               | 32-bit word checksum accumulation is endianness/order-independent (`bv_decide`)                                               |
-| `incrementalIpCsum_eq_full` / `incrementalIpCsum_eq_full_mod_zero`          | RFC 1624 incremental IPv4 header checksum matches full RFC 791 recomputation across all 16/32-bit inputs (`bv_decide`)        |
-| `incrementalUdpCsum_zero_preserved`                                         | A zero IPv4 UDP checksum (`0x0000`, checksum disabled per RFC 768) remains `0x0000` after rewriting                           |
-| `incrementalUdpCsum_never_zero_when_nonzero`                                | A non-zero UDP checksum never folds to `0x0000` (`0xFFFF` canonicalization per RFC 768 / RFC 1624)                            |
-| `incrementalUdpCsum_eq_full`                                                | Incremental UDP checksum rewrite equals full RFC 768 recomputation across pseudo-header, ports, length, and ChannelData words |
-| `channelNumber_valid_bounds`                                                | TURN `ChannelData` channel numbers are strictly bounded to `0x4000..=0x7FFF` (RFC 8656)                                       |
-| `rewriteLengthsC2P_reduces_by_four` / `rewriteLengthsP2C_increases_by_four` | Client→peer strips exactly 4 bytes (`ChannelData` header); peer→client prepends exactly 4 bytes                               |
-| `rewriteLengths_c2p_p2c_roundtrip` / `rewriteLengths_p2c_c2p_roundtrip`     | Bidirectional IP/UDP length rewrites are exact inverses (length conservation)                                                 |
+| Theorem                                                                                                               | Invariant proved                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `csumFold16_idempotent_inv`                                                                                           | 16-bit one's-complement folding is idempotent (`bv_decide`)                                                                    |
+| `onesAdd16_comm` / `onesAdd16_assoc`                                                                                  | One's-complement 16-bit addition is commutative and associative (`bv_decide`)                                                  |
+| `csumAdd32_order_independent`                                                                                         | 32-bit word checksum accumulation is endianness/order-independent (`bv_decide`)                                                |
+| `incrementalIpCsum_eq_full` / `incrementalIpCsum_eq_full_mod_zero`                                                    | RFC 1624 incremental IPv4 header checksum matches full RFC 791 recomputation across all 16/32-bit inputs (`bv_decide`)         |
+| `incrementalUdpCsum_zero_preserved`                                                                                   | A zero IPv4 UDP checksum (`0x0000`, checksum disabled per RFC 768) remains `0x0000` after rewriting                            |
+| `incrementalUdpCsum_never_zero_when_nonzero`                                                                          | A non-zero UDP checksum never folds to `0x0000` (`0xFFFF` canonicalization per RFC 768 / RFC 1624)                             |
+| `incrementalUdpCsum_eq_full`                                                                                          | Incremental UDP checksum rewrite equals full RFC 768 recomputation across pseudo-header, ports, length, and ChannelData words  |
+| `incrementalUdpIpv6Csum_never_zero` / `ipv6_udp_csum_incremental_eq_full`                                             | IPv6 UDP checksums are strictly non-zero (RFC 8200 §8.1) and incremental IPv6 rewrite matches full pseudo-header recomputation |
+| `channelNumber_valid_bounds`                                                                                          | TURN `ChannelData` channel numbers are strictly bounded to `0x4000..=0x7FFF` (RFC 8656)                                        |
+| `rewriteLengthsC2P_reduces_by_four` / `rewriteLengthsP2C_increases_by_four`                                           | IPv4 client→peer strips exactly 4 bytes (`ChannelData` header); peer→client prepends exactly 4 bytes                           |
+| `rewriteLengths_c2p_p2c_roundtrip` / `rewriteLengths_p2c_c2p_roundtrip`                                               | Bidirectional IPv4 IP/UDP length rewrites are exact inverses (length conservation)                                             |
+| `rewriteLengthsC2PV6_reduces_by_four` / `rewriteLengthsP2CV6_increases_by_four` / `ipv6_channeldata_length_conserved` | IPv6 payload/UDP length rewrites strip/prepend exactly 4 bytes and conserve length round-trip                                  |
 
 ### 7. `RtciFormal.RtpSync` — [`rtci-record`](/docs/api/rtci-record) (14 theorems)
 
@@ -266,25 +268,26 @@ Mirrors `rtci-ice`'s triggered-check queue, connectivity-check termination measu
 | `restart_generation_isolated`                                                                             | Connectivity checks and responses from a superseded ICE restart generation cannot mutate active state |
 | `pacing_enforces_ta_interval`                                                                             | Outbound connectivity checks never violate the minimum RFC 8445 `Ta` pacing interval                  |
 
-## Bridging proofs to Rust: `rtci-oracle` (131,000+ differential ops)
+## Bridging proofs to Rust: `rtci-oracle` (17/17 modules, 150,000+ differential ops)
 
-Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
+Proving properties of a Lean model only protects production code if the Rust implementation agrees with the Lean model. `formal/lean/Main.lean` compiles all **17/17** verified Lean modules directly into a native executable, **`rtci-oracle`**, with a line-oriented `batch` mode over stdin/stdout and a `trace-check` mode for end-to-end sessions.
 
-Across **11 Rust crates**, CI runs both boundary tests and deterministic high-volume randomized multi-step differential stress tests (**131,000+ operations total**) comparing the production Rust crates directly against `rtci-oracle`:
+Across **12 Rust crates**, CI runs both boundary tests and deterministic high-volume randomized multi-step differential stress tests (**150,000+ operations total**) comparing the production Rust crates directly against `rtci-oracle`:
 
-| Rust crate & test file                          | Oracle commands                                                         | Verified coverage                                                                                                                                                     |
-| ----------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rtci-dtls/src/lean_oracle_test.rs`             | `dtls-reconstruct-seq`, `dtls-epoch-advance`, `dtls-epoch-select`       | DTLS 1.3 sequence reconstruction, read-epoch window progression & pruning, 2-bit epoch selection, F-2 `KeyUpdateUnderOldKeys` rejection (+ **10,000** randomized ops) |
-| `rtci-sframe/src/lean_oracle_test.rs`           | `sframe-encode`, `sframe-decode`, `sframe-replay`                       | `Header::encode`, strict `Header::decode` (truncated & non-minimal inputs), `ReplayWindow::is_fresh`/`accept` (+ **16,000** randomized ops)                           |
-| `rtci-srtp/src/context/lean_oracle_test.rs`     | `srtp-pack`, `srtp-roc`                                                 | `PackedSentSlot::pack`/`unpack`, `SrtpSsrcState::next_rollover_count` (+ **10,000** randomized ops)                                                                   |
-| `rtci-sctp/src/lean_oracle_test.rs`             | `sctp-sna32`, `sctp-sna16`                                              | `sna32lt`, `sna32lte`, `sna32gt`, `sna32gte`, `sna16lt` (+ **10,000** randomized ops)                                                                                 |
-| `rtci-ice/src/agent/lean_oracle_test.rs`        | `ice-role`, `ice-pair-priority`, `ice-nominate`, `ice-consent-check`    | `detect_role_conflict`, `CandidatePair::priority`, `accept_nomination`, `validate_selected_pair` consent expiry (+ **10,000** randomized ops)                         |
-| `rtci-turn-ebpf/src/lean_oracle_test.rs`        | `turn-ip-csum`, `turn-udp-csum`, `turn-lengths-c2p`, `turn-lengths-p2c` | `incremental_ip_csum_be`, `incremental_udp_csum_be`, `rewrite_client_to_peer`, `rewrite_peer_to_client` (+ **10,000** randomized ops)                                 |
-| `rtci-record/src/lean_oracle_test.rs`           | `rtp-clock-trace`, `rtp-seq-trace`, `rtp-ticks-ns`, `rtp-ticks-ms`      | `RtpClock::update` 32-bit wraparound & out-of-order clamping, `ticks_to_ns`/`ticks_to_ms` (+ **14,000** randomized ops)                                               |
-| `rtci-sfu/src/lean_oracle_test.rs`              | `sfu-hop-trace`, `sfu-select-hop`                                       | `HopPath::new`/`extend`/`contains` split-horizon cycle prevention & next-hop selection (+ **10,000** randomized ops)                                                  |
-| `rtci-moq/src/lean_oracle_test.rs`              | `moq-varint-encode`, `moq-varint-decode`, `moq-cache-trace`             | RFC 9000 `encode_varint`/`decode_varint` & `GroupCache` bounded eviction (+ **10,500** randomized ops)                                                                |
-| `src/peer_connection/state/lean_oracle_test.rs` | `jsep-next`, `jsep-check`                                               | Exhaustive **288-cell** JSEP signaling state matrix + **10,000** randomized signaling state-machine steps                                                             |
-| `rtci-terminal/src/lean_oracle_test.rs`         | `terminal-trust-*`, `terminal-surface-*`                                | `TrustGate` step-up anti-replay & channel-binding rotation + `SurfaceManager` handoff consistency (+ **20,000** randomized ops)                                       |
+| Rust crate & test file                          | Oracle commands                                                                  | Verified coverage                                                                                                                                                                |
+| ----------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rtci-dtls/src/lean_oracle_test.rs`             | `dtls-reconstruct-seq`, `dtls-epoch-*`, `dtls-flight-*`                          | DTLS 1.3 sequence reconstruction, read-epoch progression & F-2 rejection, plus flight retransmission termination & fragment reassembly bounds (+ **10,200** randomized ops)      |
+| `rtci-sframe/src/lean_oracle_test.rs`           | `sframe-encode`, `sframe-decode`, `sframe-replay`, `sframe-sender-*`             | `Header::encode`/`decode`, `ReplayWindow`, plus `SFrameContext` & `SenderKeyRatchet` monotonic nonce uniqueness & exhaustion (+ **17,000** randomized ops)                       |
+| `rtci-srtp/src/context/lean_oracle_test.rs`     | `srtp-pack`, `srtp-roc`                                                          | `PackedSentSlot::pack`/`unpack`, `SrtpSsrcState::next_rollover_count` (+ **10,000** randomized ops)                                                                              |
+| `rtci-sctp/src/lean_oracle_test.rs`             | `sctp-sna32`, `sctp-sna16`                                                       | `sna32lt`, `sna32lte`, `sna32gt`, `sna32gte`, `sna16lt` (+ **10,000** randomized ops)                                                                                            |
+| `rtci-ice/src/agent/lean_oracle_test.rs`        | `ice-role`, `ice-pair-priority`, `ice-nominate`, `ice-consent-*`, `ice-pacing-*` | Role conflict, pair priority, nomination, consent expiry, plus `Agent::restart` generation isolation, `triggered_queue` bounds & pacing termination (+ **10,300** ops)           |
+| `rtci-turn/src/lean_oracle_test.rs`             | `turn-ssrf`, `turn-security-trace`                                               | `PeerPolicy::is_allowed` + IPv4-mapped/NAT64/6to4 `embedded_ipv4` SSRF checks (**3,935** queries), `Server::set_draining(true)`, and IPv6 `/64` 401 rate-limit bucketing         |
+| `rtci-turn-ebpf/src/lean_oracle_test.rs`        | `turn-ip-csum`, `turn-udp-csum`, `turn-ipv6-udp-csum`, `turn-lengths-*`          | IPv4 & IPv6 incremental checksums and bidirectional client↔peer rewrites (+ **13,000** randomized ops)                                                                           |
+| `rtci-record/src/lean_oracle_test.rs`           | `rtp-clock-trace`, `rtp-seq-trace`, `rtp-ticks-ns`, `rtp-ticks-ms`               | `RtpClock::update` 32-bit wraparound & out-of-order clamping, `ticks_to_ns`/`ticks_to_ms` (+ **14,000** randomized ops)                                                          |
+| `rtci-sfu/src/lean_oracle_test.rs`              | `sfu-hop-trace`, `sfu-select-hop`, `sfu-isolation-trace`                         | `HopPath` cycle prevention & next-hop selection, plus multi-room isolation, Dynacast paused-layer zero-forwarding, `begin_drain`, and `StreamRewriter` traces (+ **11,200** ops) |
+| `rtci-moq/src/lean_oracle_test.rs`              | `moq-varint-encode`, `moq-varint-decode`, `moq-cache-trace`                      | RFC 9000 `encode_varint`/`decode_varint` & `GroupCache` bounded eviction (+ **10,500** randomized ops)                                                                           |
+| `src/peer_connection/state/lean_oracle_test.rs` | `jsep-next`, `jsep-check`                                                        | Exhaustive **288-cell** JSEP signaling state matrix + **10,000** randomized signaling state-machine steps                                                                        |
+| `rtci-terminal/src/lean_oracle_test.rs`         | `terminal-trust-*`, `terminal-surface-*`                                         | `TrustGate` step-up anti-replay & channel-binding rotation + `SurfaceManager` handoff consistency (+ **20,000** randomized ops)                                                  |
 
 ### End-to-end `RTCPeerConnection` session trace conformance
 
@@ -294,11 +297,12 @@ Across **11 Rust crates**, CI runs both boundary tests and deterministic high-vo
 - **Impaired network session**: **5% packet loss, 45% reordering, and 4% duplication** spanning RFC 7675 consent expiry and SRTP rollover-counter (ROC) wraparound.
 - **6 adversarial violation rejection tests**: intentionally mutated traces (e.g., media before DTLS establishment, SRTP nonce reuse, DTLS/SFrame replay, post-close transitions, DTLS epoch regression) verified to be rejected by `rtci-oracle trace-check`.
 
-## Fuzzing (`170` targets) & Kani bounded model checking (`17` harnesses)
+## Fuzzing (`184` targets), ASan+LSan (`30/30` crates) & Kani (`17` harnesses)
 
-Lean 4 proofs complement—and cross-check—two additional automated assurance layers in `rtci`:
+Lean 4 proofs complement—and cross-check—three additional automated assurance layers in `rtci`:
 
-- **`lean_oracle_diff` libFuzzer target (`fuzz/fuzz_targets/lean_oracle_diff.rs`)**: continuously fuzzes SFrame, SRTP, SCTP, and ICE invariants with optional live `RTCI_LEAN_ORACLE` cross-checking, bringing the workspace to **170 libFuzzer targets across 16 fuzz crates**.
+- **184 libFuzzer targets across 21 fuzz crates** (including `lean_oracle_diff` plus every `v1.5.x` wire parser: SIP, SDES, TURN proxy/WS/mobility, `FlightRecorder`, RTMP/SRT/RTSP/MPEG-TS, captions/LL-HLS, MoQ, MAVLink/ROS2 telemetry, and `rtci-turn-ebpf` IPv4/IPv6 rewriters), all built by `oss-fuzz/build.sh` and verified in CI.
+- **30/30 library crates under ASan+LSan** (covering 100% of unsafe crates including `rtci-c`, `rtci-video`, `rtci-capture`, and `rtci-turn-ebpf`), plus TSan (`ShardPool`, `TurnTlsListeners`, `rtci-sfu`, `rtci-audio`) and Miri (`protocols`).
 - **17 Kani formal verification harnesses** (`#[kani::proof]`): Rust-level bounded model checking directly on production source without an external specification layer, covering `rtci-rtp` (4 harnesses), `rtci-sctp` (5 harnesses), `rtci-srtp` (5 harnesses), and `rtci-stun` (3 harnesses).
 
 ## Running locally
@@ -307,13 +311,14 @@ Install [elan](https://github.com/leanprover/elan) (which automatically picks up
 
 ```bash
 # 1. Check for custom axioms, build all 17 Lean modules + rtci-oracle,
-#    and audit the axioms of all 188 headline theorems (~15 s cold)
+#    and audit the axioms of all 193 headline theorems (~15 s cold)
 ./formal/lean/verify.sh
 
-# 2. Run the Rust differential oracle tests across all 10 crates
+# 2. Run the Rust differential oracle tests across all 12 crates
 RTCI_LEAN_ORACLE="$PWD/formal/lean/.lake/build/bin/rtci-oracle" \
   cargo test -p rtci-dtls -p rtci-sframe -p rtci-srtp -p rtci-sctp -p rtci-ice \
-             -p rtci-turn-ebpf -p rtci-record -p rtci-sfu -p rtci-moq --lib lean_oracle
+             -p rtci-turn -p rtci-turn-ebpf -p rtci-record -p rtci-sfu \
+             -p rtci-moq -p rtci-terminal --lib lean_oracle
 RTCI_LEAN_ORACLE="$PWD/formal/lean/.lake/build/bin/rtci-oracle" \
   cargo test -p rtci --lib peer_connection::state::lean_oracle
 

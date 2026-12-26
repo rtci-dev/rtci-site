@@ -11,50 +11,108 @@ the released sections below stay byte for byte what their tags have
 definitions at the end of the file belong to the upstream entries under "Upstream changes
 merged"; the first definition of a label is the one that counts. -->
 
-[Unreleased]: https://github.com/Brainwires/rtci/compare/v1.3.0...HEAD
-[1.3.0]: https://github.com/Brainwires/rtci/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/Brainwires/rtci/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/Brainwires/rtci/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/Brainwires/rtci/compare/v0.9.0...v1.0.0
-[0.9.0]: https://github.com/Brainwires/rtci/compare/v0.8.3...v0.9.0
-[0.8.3]: https://github.com/Brainwires/rtci/compare/v0.8.0...v0.8.3
-[0.8.0]: https://github.com/Brainwires/rtci/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/Brainwires/rtci/compare/v0.6.13...v0.7.0
-[0.6.13]: https://github.com/Brainwires/rtci/compare/v0.6.12...v0.6.13
-[0.6.12]: https://github.com/Brainwires/rtci/compare/v0.6.11...v0.6.12
-[0.6.11]: https://github.com/Brainwires/rtci/compare/v0.6.10...v0.6.11
-[0.6.10]: https://github.com/Brainwires/rtci/compare/v0.6.9...v0.6.10
-[0.6.9]: https://github.com/Brainwires/rtci/compare/v0.6.8...v0.6.9
-[0.6.8]: https://github.com/Brainwires/rtci/compare/v0.6.7...v0.6.8
-[0.6.7]: https://github.com/Brainwires/rtci/compare/v0.6.6...v0.6.7
-[0.6.6]: https://github.com/Brainwires/rtci/compare/v0.6.5...v0.6.6
-[0.6.5]: https://github.com/Brainwires/rtci/compare/v0.6.4...v0.6.5
-[0.6.4]: https://github.com/Brainwires/rtci/compare/v0.6.3...v0.6.4
-[0.6.3]: https://github.com/Brainwires/rtci/compare/v0.6.2...v0.6.3
-[0.6.2]: https://github.com/Brainwires/rtci/compare/v0.6.1...v0.6.2
-[0.6.1]: https://github.com/Brainwires/rtci/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/Brainwires/rtci/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/Brainwires/rtci/compare/v0.4.1...v0.5.0
-[0.4.1]: https://github.com/Brainwires/rtci/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/Brainwires/rtci/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/Brainwires/rtci/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/Brainwires/rtci/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/Brainwires/rtci/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Brainwires/rtci/releases/tag/v0.1.0
-[0.22.0+brainwires.6]: https://github.com/Brainwires/rtci/compare/v0.22.0+brainwires.5...v0.22.0+brainwires.6
-[0.22.0+brainwires.5]: https://github.com/Brainwires/rtci/compare/v0.22.0+brainwires.4...v0.22.0+brainwires.5
-[0.22.0+brainwires.4]: https://github.com/Brainwires/rtci/compare/v0.22.0+brainwires.3...v0.22.0+brainwires.4
-[0.22.0+brainwires.3]: https://github.com/Brainwires/rtci/compare/v0.22.0+brainwires.2...v0.22.0+brainwires.3
-[0.22.0+brainwires.2]: https://github.com/Brainwires/rtci/compare/v0.22.0+brainwires.1...v0.22.0+brainwires.2
-[0.22.0+brainwires.1]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.6...v0.22.0+brainwires.1
-[0.21.1+brainwires.6]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.5...v0.21.1+brainwires.6
-[0.21.1+brainwires.5]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.4...v0.21.1+brainwires.5
-[0.21.1+brainwires.4]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.3...v0.21.1+brainwires.4
-[0.21.1+brainwires.3]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.2...v0.21.1+brainwires.3
-[0.21.1+brainwires.2]: https://github.com/Brainwires/rtci/compare/v0.21.1+brainwires.1...v0.21.1+brainwires.2
-[0.21.1+brainwires.1]: https://github.com/Brainwires/rtci/releases/tag/v0.21.1+brainwires.1
+[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/rtci-dev/rtci/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/rtci-dev/rtci/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/rtci-dev/rtci/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/rtci-dev/rtci/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/rtci-dev/rtci/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/rtci-dev/rtci/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/rtci-dev/rtci/compare/v0.9.0...v1.0.0
+[0.9.0]: https://github.com/rtci-dev/rtci/compare/v0.8.3...v0.9.0
+[0.8.3]: https://github.com/rtci-dev/rtci/compare/v0.8.0...v0.8.3
+[0.8.0]: https://github.com/rtci-dev/rtci/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/rtci-dev/rtci/compare/v0.6.13...v0.7.0
+[0.6.13]: https://github.com/rtci-dev/rtci/compare/v0.6.12...v0.6.13
+[0.6.12]: https://github.com/rtci-dev/rtci/compare/v0.6.11...v0.6.12
+[0.6.11]: https://github.com/rtci-dev/rtci/compare/v0.6.10...v0.6.11
+[0.6.10]: https://github.com/rtci-dev/rtci/compare/v0.6.9...v0.6.10
+[0.6.9]: https://github.com/rtci-dev/rtci/compare/v0.6.8...v0.6.9
+[0.6.8]: https://github.com/rtci-dev/rtci/compare/v0.6.7...v0.6.8
+[0.6.7]: https://github.com/rtci-dev/rtci/compare/v0.6.6...v0.6.7
+[0.6.6]: https://github.com/rtci-dev/rtci/compare/v0.6.5...v0.6.6
+[0.6.5]: https://github.com/rtci-dev/rtci/compare/v0.6.4...v0.6.5
+[0.6.4]: https://github.com/rtci-dev/rtci/compare/v0.6.3...v0.6.4
+[0.6.3]: https://github.com/rtci-dev/rtci/compare/v0.6.2...v0.6.3
+[0.6.2]: https://github.com/rtci-dev/rtci/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/rtci-dev/rtci/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/rtci-dev/rtci/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/rtci-dev/rtci/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/rtci-dev/rtci/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/rtci-dev/rtci/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/rtci-dev/rtci/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/rtci-dev/rtci/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/rtci-dev/rtci/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/rtci-dev/rtci/releases/tag/v0.1.0
+[0.22.0+brainwires.6]: https://github.com/rtci-dev/rtci/compare/v0.22.0+brainwires.5...v0.22.0+brainwires.6
+[0.22.0+brainwires.5]: https://github.com/rtci-dev/rtci/compare/v0.22.0+brainwires.4...v0.22.0+brainwires.5
+[0.22.0+brainwires.4]: https://github.com/rtci-dev/rtci/compare/v0.22.0+brainwires.3...v0.22.0+brainwires.4
+[0.22.0+brainwires.3]: https://github.com/rtci-dev/rtci/compare/v0.22.0+brainwires.2...v0.22.0+brainwires.3
+[0.22.0+brainwires.2]: https://github.com/rtci-dev/rtci/compare/v0.22.0+brainwires.1...v0.22.0+brainwires.2
+[0.22.0+brainwires.1]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.6...v0.22.0+brainwires.1
+[0.21.1+brainwires.6]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.5...v0.21.1+brainwires.6
+[0.21.1+brainwires.5]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.4...v0.21.1+brainwires.5
+[0.21.1+brainwires.4]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.3...v0.21.1+brainwires.4
+[0.21.1+brainwires.3]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.2...v0.21.1+brainwires.3
+[0.21.1+brainwires.2]: https://github.com/rtci-dev/rtci/compare/v0.21.1+brainwires.1...v0.21.1+brainwires.2
+[0.21.1+brainwires.1]: https://github.com/rtci-dev/rtci/releases/tag/v0.21.1+brainwires.1
 
 ## [Unreleased]
+
+## [1.5.1] - 2026-12-26
+
+Hardening and bug-fix patch release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.5.0`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Fixed
+- **State-machine bug fixes via data-carrying Rust enums (`rtci-record`, `rtci-sdp`, `rtci-ingest`, `rtci-moq`, `rtci`, `#233`):**
+  - `rtci-record`: Post-`finish()` `pause_redaction()` / `resume_redaction()` are strict no-ops (never mutate state or append to `ComplianceAuditLog` after `RecordingFinalized`), `finish()` while redacting closes redaction cleanly before finalizing, and `maybe_rotate()` allocates the next muxer before swapping the open segment; unified `MultiTrackRecorder` and `LlHlsPackager` lifecycle enums.
+  - `rtci-sdp` (SIP): `SipCallSession` now enforces role-specific UAC/UAS dialog phases (`ConfirmedDialog` requires non-empty `To;tag=`), rejects INVITE responses on UAS/terminated sessions, requires `AcceptedAwaitingAck` before `ACK -> Established`, and makes `Terminated` strictly absorbing.
+  - `rtci-ingest`: `RtmpIngest` rejects `MSG_VIDEO` / `MSG_AUDIO` outside `Publishing` (blocking pre-publish media injection); `SrtIngest` / `SrtSender` validate Conclusion extensions (`SRT_CMD_SID`, `SRT_CMD_KMREQ`) transactionally before committing `stream_id` or `Connected`; `RtspClient` strictly gates interleaved `$` RTP/RTCP framing to `Playing` and bounds repeated `401 stale=true` Digest retries (`MAX_STALE_DIGEST_RETRIES = 3`).
+  - `rtci-moq`: `MoqSession` enforces `GOAWAY` / `Draining` semantics by rejecting new `Subscribe` / `Announce` / `Fetch` / `publish_object` while allowing cleanup and draining outbound objects.
+  - `rtci`: `FlightRecorder` caches per-record encoded sizes and strictly enforces `used_bytes() <= config.max_bytes` across both pinned and rolling records without byte-accounting drift.
+- **SFU, video & audio state-machine fixes (`rtci-sfu`, `rtci-video`, `rtci-audio`, `#234`):**
+  - `rtci-sfu`: Made audio / simulcast / SVC subscription routing mutually exclusive (`RoutingMode`), unified the four pause booleans into `ForwardingState` + `PauseReasons` (eliminating stale BWE pause lockouts and black-screen unpause without PLI), reconciled `RoomManager::drain_status()` against live peer counts, fixed duplicate `(room_id, track_id)` origin eviction in `FederationRouter`, and cleared stale `up_since` / `last_keyframe_request` in `layers.rs`.
+  - `rtci-video` & `rtci-audio`: Unified `SendPipeline` bitrate pause state, replaced mutually exclusive `ReceivePipeline` pending RPSI fields with token-keyed H.265 POC tracking, and unified `VoiceAgentPipeline` onset buffer + NTP capture anchors.
+- **`rtci-turn-ebpf` IPv4 length validation panic (`#231`):** Added `ip_tot_len == IP_LEN + udp_len` validation in IPv4 `rewrite_client_to_peer` and `rewrite_peer_to_client` (caught immediately by the new `rewrite_v4_v6` libFuzzer target), preventing `u16` subtraction underflow and out-of-bounds slice panics on malformed packets.
+
+### Changed
+- **Core protocol internal typestate refactors (`rtci-srtp`, `rtci-dtls`, `rtci-ice`, `rtci-sctp`, `rtci-turn`, `rtci`, `#235`):** Replaced parallel lifecycle booleans and `Option` flags with airtight internal Rust enums across `rtci-srtp` (`ContextDirection` enforcing RFC 3711 §3.2 unidirectional usage + additive `Error::ContextDirectionMismatch`, split `SrtpSsrcRole`/`SrtcpSsrcRole`), `rtci-dtls` (`VersionEngine`, `ConnLifecycle`, `AckSchedule`, `KeyExchangeMode`, `Tls13State` −8 B), `rtci` (`SrtpKeyState` −8 B, `DtlsRenewalRequest`, `PendingDtlsAction` −16 B, `DirectApiState`, `TurnLink::Retirement`, `DataConnPhase`), `rtci-ice` (`PairAvailability`, coupled media paths), `rtci-sctp` (`InFlightReconfig` removing `HashMap` allocation, `PendingShutdownChunk`, `StreamReliability`), and `rtci-turn` (`SlotState`, `AllocationSlots`, `MobilityState`, `BindingPhase`).
+
+### Verification & Hardening
+- **17/17 Lean 4 modules wired into `rtci-oracle` (`#232`):** Added 5 pure-kernel IPv6 `TurnEbpf` theorems (**193** audited theorems total, 0 `sorry`, 0 custom axioms) and wired all 17 Lean 4 modules into `rtci-oracle` + Rust differential tests across `rtci-turn`, `rtci-turn-ebpf`, `rtci-sfu`, `rtci-sframe`, `rtci-dtls`, and `rtci-ice`.
+- **Full sanitizer coverage & `v1.5.x` wire-parser fuzzing (`#231`):** Expanded ASan/LSan across all **30/30** library crates (covering 100% of unsafe crates including `rtci-c`, `rtci-video`, `rtci-capture`, and `rtci-turn-ebpf`), expanded TSan (`ShardPool`, `TurnTlsListeners`, `rtci-sfu`, `rtci-audio`) and Miri (`protocols`), and expanded the fuzz registry from **16 → 21 fuzz crates (170 → 184 targets)** covering SIP, SDES, TURN proxy/WS/mobility, FlightRecorder, RTMP/SRT/RTSP/MPEG-TS, captions/LL-HLS, MoQ, MAVLink/ROS2 telemetry, and eBPF v4/v6 rewriters.
+- **E2E `rtci-simnet`, real-UDP mobility/proxy & memory-soak suites (`#236`):** Added `tests/simnet_peer_connection.rs` (RFC 4787 NATs, L4S ECN AQM, `rate_schedule`, `path_mtu`, burst loss), `rtci-turn/tests/mobility_real_udp.rs` (real loopback UDP RFC 8016 mobility migration + `405` + HTTP `CONNECT` & SOCKS5 proxies), `tests/soak_memory_invariants.rs` (120k+ `FlightRecorder` soak + PC/DataChannel churn), and headless-safe `rtci-capture/tests/screen_smoke.rs`.
+
+## [1.5.0] - 2026-12-26
+
+Additive minor release across all 31 published crates under Semantic Versioning 2.0.0 (fully backwards compatible with `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Added
+- **Zero-interruption TURN ops, DoS hardening & Prometheus `/metrics` (`rtci-turn`, `examples/turn-server`, `#219`):** Added per-source (`/32` IPv4 & `/64` IPv6) rate limiting on unauthenticated UDP TURN challenges (closing ~6× 401 amplification), bounded `TurnTlsListeners` `max_connections` + per-source handshake rate limiting & timeouts, native `draining` mode with RFC 5389 `300 ALTERNATE-SERVER` / `503 Server Draining` while preserving active relays, dual-secret REST rotation (`rotate_rest_secret` / `clear_previous_rest_secret`), hot quota/policy reload, `Metrics::to_prometheus()`, and zero-downtime `ReloadableCertResolver` + loopback `/metrics` + `/admin/{drain,undrain,status}` + `--drain-timeout` in `examples/turn-server`.
+- **Zero-downtime SFU drain, Dynacast, Last-N & SVC in `Room` (`rtci-sfu`, `rtci-stream-driver`, `#220`):** Added `RoomManager` & `FederationRouter` graceful node draining and ordered `MigrationDirective` generation, `ShardPool::drain_and_shutdown`, Dynacast (`0→1`/`1→0` with hold-down hysteresis & RFC 7728 RTCP helpers), automatic Last-N video forwarding driven by `ActiveSpeakerDetector`, and full single-SSRC SVC (`SvcLayerRouter` + `DecodeTargetSelector`) routing inside `Room`.
+- **Crash-safe atomic recording, PCI-DSS compliance & multi-track legal recorder (`rtci-record`, `#217`):** Added incremental GOP/cluster `StreamingRecorder` + `CrashSafeFileSink` + `recover_inprogress_segments`, atomic `.tmp`/`sync_all`/`rename` `FileSegmentSink`, PCI-DSS `pause_redaction`/`resume_redaction` with pure-Rust FIPS 180-4 SHA-256 hash-chained `ComplianceAuditLog`, and synchronized N-participant `MultiTrackRecorder` + `SessionManifest`.
+- **Full chaos simulation in `rtci-simnet` (`#218`):** Wired RFC 4787 `NatTable` (EndpointIndependent/AddressDependent/Symmetric, hairpinning, binding expiry) and L4S ECN `AqmQueue` directly into `SimNet`, automatic virtual-time `rate_schedule` advancement, plus per-host clock skew/ppm drift, packet duplication, byte corruption/truncation, and silent `path_mtu` blackholing.
+- **True 10-bit HDR10/HLG (`P010`) & 4:4:4 (`I444`) video pipeline + cross-platform capture parity (`rtci-video`, `rtci-capture`, `#221`):** Added `P010Buffer`, `I444Buffer`, `PictureFrame`, and `VideoColorSpace` with zero-truncation 10-bit pass-through across VideoToolbox/NVENC/VA-API/Media Foundation, runtime-`dlopen` **NVDEC** & **VA-API** hardware decoders, native Windows screen & window capture + WASAPI loopback, macOS ScreenCaptureKit window capture, and Linux X11 window capture + PipeWire/PulseAudio loopback.
+- **Zero-drop mobile handover & enterprise firewall traversal (`rtci-ice`, `rtci-turn`, `rtci`, `#223`):** Added opt-in controlling-side continuous ICE renomination (`ATTR_NOMINATION = 0xC001`, zero-SDP-restart Wi-Fi↔5G handover), full RFC 8016 TURN Mobility (`MOBILITY-TICKET` proto/client/server with `405 Mobility Forbidden`), sans-I/O HTTP `CONNECT` & SOCKS5 (`CONNECT` + `UDP ASSOCIATE`) proxy clients, RFC 6455 WebSocket-tunnelled TURN framing, `SniCertResolver` multi-tenant TLS, and Port-443 `AlpnDemux` (`stun.turn`/`h2`/`http/1.1`).
+- **Production flight-recorder, deterministic incident replay & Wireshark DSB (`rtci`, `rtci-stream-driver`, `examples/event-log-dump`, `#224`):** Added ring-buffered `FlightRecorder` (`RTCIFLT1`, pinned header/SDP, RFC 7983 payload scrubbing), deterministic `FlightReplayer` with anomaly detection & `replay_into_peer_connection`, pure-Rust Chrome `chrome://webrtc-internals` JSON dump exporter, NSS `SSLKEYLOGFILE` formatter, and PCAPNG Decryption Secrets Block (`0x0000000A` / `TLSK`).
+- **Lean 4 formal verification expansion (`formal/lean/`, `#222`):** Expanded `RtciFormal` from 12 → **17 modules** and 141 → **188 audited headline theorems** (0 `sorry`, pure Lean 4 core kernel axioms only) adding `SfuIsolation`, `TurnSecurity`, `SframeSender`, `DtlsFlight`, and `IcePacing`.
+- **Broadcast complete: LL-HLS, captions, encrypted SRT/RTMP egress, RTSP Digest & MoQ draft-12 (`rtci-record`, `rtci-ingest`, `rtci-moq`, `#225`):** Added CMAF `LlHlsPackager` (`#EXT-X-PART`, `#EXT-X-PRELOAD-HINT`, blocking reload), WebVTT & H.264/HEVC CEA-608/708 `GA94` SEI captions + DataChannel `CaptionMessage`, sans-I/O `RtmpPublisher`, `MpegTsMuxer` + `SrtSender` + pure-Rust SRT AES-128/256-CTR KMREQ/KMRSP + NAK/ARQ + TSBPD, RTSP RFC 2617/7616 Digest auth, and MoQ `DRAFT_12` control messages.
+- **Enterprise Voice AI & Telephony Kit (`rtci-sdp`, `rtci-audio`, `#226`):** Added RFC 4568 SRTP-SDES (`a=crypto:`) parser/negotiator, sans-I/O RFC 3261 SIP UAC/UAS/Digest/`REFER` signaling, pure-Rust ITU-T G.722 wideband codec, server-side N-minus-1 `AudioMixer` with RFC 6465 CSRC levels, OpenAI Realtime / Gemini Live / Deepgram / ElevenLabs Voice AI adapters, adaptive `TurnTakingDetector`, and 64-bit NTP `MultimodalTimeline`.
+- **Full-media `rtci-c` C11/C++17 ABI, cloud-native ops kit & competitor migration guides (`rtci-c`, `deploy/`, `docs/migrations/`, `#227`):** Expanded `rtci-c` (`RTCI_ABI_VERSION 1`) with RTP track send/poll, PLI/FIR, ICE restart, multi-URI STUN/TURN, RFC 9266 channel binding, and W3C `getStats()` JSON; added official `rtci-turn` & `rtci-sfu` Helm charts (with zero-interruption drain `preStop` hooks), Terraform edge module, hardened systemd unit/drain script, and 6 competitor migration guides (`webrtc-rs`, `str0m`, `Pion`, `libwebrtc`, `coturn`, `mediasoup`/`LiveKit`).
+- **`rtci-turn-ebpf` IPv6 + in-kernel `max_bps` policer, `#![no_std]` `rtci-moq` & robotics telemetry (`rtci-turn-ebpf`, `rtci-moq`, `rtci-terminal`, `#228`):** Added IPv6 ChannelData offload ABI + RFC 1624 incremental UDP-over-IPv6 rewriter, BPF-compatible 128-bit integer token-bucket `max_bps` policer, `#![no_std]` + `alloc` support in `rtci-moq`, and pure sans-I/O MAVLink v2 (`CRC-16/MCRF4XX`) + ROS 2 CDR telemetry framing in `rtci-terminal`.
+- **`rtci-cli` developer diagnostics & operations CLI (`examples/rtci-cli`, `#229`):** Added `doctor` (dual-STUN Cone/Symmetric NAT classification & PQ/codec probe), `turn-test` (UDP/TCP + RFC 8016 Mobility + REST secret), `sdp-inspect`, `replay` (`.rtciflt`/`.rtcielog` + Chrome `webrtc-internals` export), and `bench` (DTLS 1.3 + `X25519MLKEM768` + SCTP loopback).
+
+## [1.4.0] - 2026-12-24
+
+Additive minor release across all 31 published crates under Semantic Versioning 2.0.0 (fully backwards compatible with `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Added
+- **Cross-platform HEVC 10-bit HDR profiles & `HwCodec::Av1` hardware parity (`rtci-video`, `#214`):** Added unified `HevcProfile::{Main, Main10, Main42210}`, `HwEncoderConfig`, `open_hardware_encoder_with_config()`, `HwBackendCapabilities`, `probe_hardware_capabilities()`, and `HwCodec::Av1` routing across Apple VideoToolbox (`VideoToolboxHevcProfile::{Main, Main10, Main42210}` with runtime `VTSessionSetProperty` fallback), NVIDIA NVENC (`NvEncEncoderConfig` with `NV_ENC_HEVC_PROFILE_MAIN10_GUID` + MSB-aligned P010 upload and fallback), Linux VA-API (`VaApiEncoderConfig` + runtime DRM `VAProfileHEVCMain`/`Main10`/`Main422_10`/`AV1Profile0` entrypoint probing), and Windows Media Foundation (`MediaFoundationEncoderConfig` with `eAVEncH265VProfile` Main/Main10/4:2:2 10-bit P010 surfaces + AV1 MFT encode/decode).
+- **Drop-in `coturn` deployment kit (`deploy/rtci-turn/`, `#210`, `#211`):** Added multi-stage Docker container image (`ghcr.io/rtci-dev/rtci-turn`), `docker-compose.yml`, example `turnserver.conf`, and automated Linux release binary workflow.
+- **Benchmarks & multi-shard Room SFU scaling (`benchmarks/`, `BENCHMARK.md`, `#213`, `#214`):** Added TailRTC (C11) vs `rtci 1.3.0` head-to-head comparison in `BENCHMARK.md` and multi-shard `Room` SFU scaling support in `benchmarks/compare/rtci`.
+
+### Changed
+- **GitHub organization migration (`#212`, `#213`):** Updated repository, documentation, crate metadata, and OSS-Fuzz URLs from `Brainwires/rtci` to `rtci-dev/rtci` and normalized the rename in `scripts/check-changelog-released.py`.
 
 ## [1.3.0] - 2026-12-21
 
@@ -783,9 +841,9 @@ Zero breaking changes relative to `0.7.0` (100% additive public API, verified by
 ### Security
 
 - Published GitHub security advisories for the fixes in 0.4.1 and 0.6.9:
-  [GHSA-xrh4-9crw-x4p9](https://github.com/Brainwires/rtci/security/advisories/GHSA-xrh4-9crw-x4p9)
+  [GHSA-xrh4-9crw-x4p9](https://github.com/rtci-dev/rtci/security/advisories/GHSA-xrh4-9crw-x4p9)
   (DTLS 1.2 forged ChangeCipherSpec, `rtci-dtls` / `rtci` < 0.4.1) and
-  [GHSA-qj4c-qcw2-j445](https://github.com/Brainwires/rtci/security/advisories/GHSA-qj4c-qcw2-j445)
+  [GHSA-qj4c-qcw2-j445](https://github.com/rtci-dev/rtci/security/advisories/GHSA-qj4c-qcw2-j445)
   (DTLS 1.3 forged unprotected records, < 0.6.9), and submitted both to RustSec. SECURITY.md
   lists the published advisories, and its supported-versions table now reads 0.6.x from 0.6.9.
 
@@ -837,7 +895,7 @@ Zero breaking changes relative to `0.7.0` (100% additive public API, verified by
   so both share a port), with the per-source rate limit, a TCP connection cap and an idle
   timeout (`cargo run --example stun-server`). A TURN server is still to come (#117).
 - Application starter template (`templates/app`): `cargo generate --git
-  https://github.com/Brainwires/rtci templates/app` gives an axum signaling server (rooms, trickle
+  https://github.com/rtci-dev/rtci templates/app` gives an axum signaling server (rooms, trickle
   ICE relay, STUN and coturn REST TURN credentials), a native peer on `rtci` and
   `rtci-stream-driver` (data channel echo, ICE restart and rejoin, clean shutdown), a plain
   browser page and a hardened coturn `docker-compose.yml`; `template.yml` generates, checks and
@@ -4526,7 +4584,7 @@ none violated.
 - **The ring provider's RSA signing keys are erased when dropped** (`conf/must-4-key-erasure-scope`).
   ring 0.17.14 frees an RSA key pair's private primes, CRT exponents and `qInv` (and the
   intermediates of a private-key operation) without overwriting them. The workspace now uses
-  `rtci-ring` 0.17.14 (https://github.com/Brainwires/rtci-ring), rtci's fork of ring 0.17.14 whose
+  `rtci-ring` 0.17.14 (https://github.com/rtci-dev/rtci-ring), rtci's fork of ring 0.17.14 whose
   only code change is a `Drop` for those allocations (library name still `ring`; own `links` key
   and C symbol prefix, so it links beside upstream ring, which rustls and rcgen keep using). New
   test `ring_key_object_erasure.rs::ring_rsa_signing_key_limbs_are_erased_when_dropped`.
