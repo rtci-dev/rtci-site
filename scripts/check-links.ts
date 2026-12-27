@@ -38,6 +38,7 @@ const assets = new Set([
   "/logo-512.png",
   "/search-index.json",
   "/sitemap.xml",
+  "/blog/feed.xml",
 ]);
 const broken: string[] = [];
 for (const { from, href } of links) {

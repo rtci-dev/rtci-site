@@ -18,6 +18,7 @@ export const metadata = {
     `<link rel="icon" type="image/png" href="/logo.png">`,
     `<link rel="apple-touch-icon" href="/logo-512.png">`,
     `<meta name="theme-color" content="#0b0d10">`,
+    `<link rel="alternate" type="application/rss+xml" title="rtci Engineering Blog" href="/blog/feed.xml">`,
     `<script defer src="/docs-ux.js"></script>`,
   ].join(""),
 };
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps) {
         <nav class="topnav" aria-label="Primary">
           <a href="/docs">Docs</a>
           <a href="/docs/api">API</a>
+          <a href="/blog">Blog</a>
           <a href="/docs/security">Security</a>
           <a href="/turn">TURN</a>
           <a href="/playground">Playground</a>
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps) {
             <div>
               <strong>Learn</strong>
               <a href="/docs">Docs overview</a>
+              <a href="/blog">Engineering blog</a>
               <a href="/docs/install">Install &amp; download</a>
               <a href="/docs/getting-started">Getting started</a>
               <a href="/docs/cli">rtci-cli diagnostics</a>
@@ -102,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps) {
             Documents rtci {RTCI.version}, rtci-host {HOST.version} and rtci-ffi {FFI.version}{" "}
             as released · MIT OR Apache-2.0 · Brainwires · static-exported with{" "}
             <a href="https://denext.dev" rel="noopener">denext</a> · LLM-ready{" "}
-            <a href="/docs.md">Markdown twins</a>
+            <a href="/docs.md">Markdown twins</a> · <a href="/blog/feed.xml">RSS</a>
           </p>
         </div>
       </footer>

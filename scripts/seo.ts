@@ -17,6 +17,7 @@
 import { DOMParser, type Element, type Node } from "deno-dom";
 
 import { SITE_ORIGIN as ORIGIN } from "../lib/site.ts";
+import { BLOG_POSTS } from "../lib/blog.ts";
 
 const OUT = new URL("../out", import.meta.url).pathname;
 
@@ -388,6 +389,42 @@ Allow: /
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
 
+function serializeRss(): string {
+  const escXml = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const items = BLOG_POSTS.map((post) => {
+    const link = `${ORIGIN}/blog/${post.slug}`;
+    const pubDate = new Date(`${post.publishedAt}T12:00:00Z`).toUTCString();
+    const cats = post.tags.map((t) => `      <category>${escXml(t)}</category>`).join("\n");
+    return [
+      "    <item>",
+      `      <title>${escXml(post.title)}</title>`,
+      `      <link>${escXml(link)}</link>`,
+      `      <guid isPermaLink="true">${escXml(link)}</guid>`,
+      `      <pubDate>${pubDate}</pubDate>`,
+      `      <description>${escXml(post.description)}</description>`,
+      cats,
+      "    </item>",
+    ].join("\n");
+  }).join("\n");
+  const lastBuild = new Date().toUTCString();
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>rtci Engineering Blog</title>",
+    `    <link>${ORIGIN}/blog</link>`,
+    `    <atom:link href="${ORIGIN}/blog/feed.xml" rel="self" type="application/rss+xml" />`,
+    "    <description>Deep-dive engineering posts on rtci: eBPF/XDP TURN offload, Lean 4 formal verification, and pure-Rust WebRTC inside Chromium.</description>",
+    "    <language>en-us</language>",
+    `    <lastBuildDate>${lastBuild}</lastBuildDate>`,
+    items,
+    "  </channel>",
+    "</rss>",
+    "",
+  ].join("\n");
+}
+
 // ---------- run ----------
 
 if (import.meta.main) {
@@ -398,8 +435,10 @@ if (import.meta.main) {
   }
   await Deno.writeTextFile(`${OUT}/sitemap.xml`, serializeSitemap(pages));
   await Deno.writeTextFile(`${OUT}/robots.txt`, ROBOTS);
+  await Deno.mkdir(`${OUT}/blog`, { recursive: true });
+  await Deno.writeTextFile(`${OUT}/blog/feed.xml`, serializeRss());
 
   console.log(
-    `seo: ${pages.length} pages — canonical+og injected, .md emitted, sitemap.xml + robots.txt written`,
+    `seo: ${pages.length} pages — canonical+og injected, .md emitted, sitemap.xml + robots.txt + blog/feed.xml written`,
   );
 }

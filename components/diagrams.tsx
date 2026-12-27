@@ -1261,3 +1261,303 @@ export function SfuTopologyDiagram() {
     </DiagramFrame>
   );
 }
+
+/** 6. Chromium 162 Blink Integration Seam & Seatbelt Sandbox Flowchart (/blog/swapping-libwebrtc-in-chromium-162). */
+export function ChromiumSeamDiagram() {
+  return (
+    <DiagramFrame
+      title="Chromium 162 Blink Seam & Sandboxed Mojo I/O"
+      caption="Zero patches to third_party/webrtc: a 4-file Blink seam routes PeerConnectionDependencyFactory into pure-Rust rtci while keeping Seatbelt sandboxing, Mojo P2PSocketManager, and native codecs intact."
+    >
+      <svg
+        viewBox="0 0 860 270"
+        role="img"
+        aria-label="Chromium 162 Blink to rtci sandboxed integration flowchart"
+        class="diagram-svg"
+      >
+        <defs>
+          <marker
+            id="chr-a"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker
+            id="chr-b"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent2)" />
+          </marker>
+        </defs>
+
+        {/* Sandboxed Renderer Box */}
+        <rect
+          x="14"
+          y="16"
+          width="612"
+          height="238"
+          rx="14"
+          fill="none"
+          stroke="var(--line)"
+          stroke-width="1.5"
+          stroke-dasharray="6 4"
+        />
+        <text x="30" y="36" fill="var(--muted)" font-size="11" font-weight="700">
+          SANDBOXED RENDERER PROCESS (MACOS SEATBELT · NO DIRECT socket(2))
+        </text>
+
+        {/* Blink Web IDL */}
+        <rect
+          x="30"
+          y="54"
+          width="160"
+          height="182"
+          rx="12"
+          fill="var(--panel)"
+          stroke="var(--accent2)"
+          stroke-width="1.6"
+        />
+        <text
+          x="110"
+          y="78"
+          text-anchor="middle"
+          fill="var(--accent2)"
+          font-size="11"
+          font-weight="700"
+        >
+          BLINK WEB IDL
+        </text>
+        <text
+          x="110"
+          y="100"
+          text-anchor="middle"
+          fill="var(--fg)"
+          font-size="13"
+          font-weight="700"
+        >
+          RTCPeerConnection
+        </text>
+        <text x="110" y="122" text-anchor="middle" fill="var(--muted)" font-size="11">
+          RTCDataChannel
+        </text>
+        <text x="110" y="140" text-anchor="middle" fill="var(--muted)" font-size="11">
+          RTCRtpTransceiver
+        </text>
+        <line x1="48" y1="158" x2="172" y2="158" stroke="var(--line)" stroke-width="1" />
+        <text x="110" y="178" text-anchor="middle" fill="var(--prose)" font-size="11">
+          Native Blink Codecs
+        </text>
+        <text x="110" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          Opus · VP8/VP9
+        </text>
+        <text x="110" y="212" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          AV1 · H.264 HW
+        </text>
+
+        {/* Arrow Blink -> Seam */}
+        <line
+          x1="190"
+          y1="145"
+          x2="226"
+          y2="145"
+          stroke="var(--accent)"
+          stroke-width="2"
+          marker-end="url(#chr-a)"
+        />
+
+        {/* 4-File Seam + C11 Bridge */}
+        <rect
+          x="228"
+          y="54"
+          width="174"
+          height="182"
+          rx="12"
+          fill="var(--panel)"
+          stroke="var(--accent)"
+          stroke-width="1.6"
+        />
+        <text
+          x="315"
+          y="78"
+          text-anchor="middle"
+          fill="var(--accent)"
+          font-size="11"
+          font-weight="700"
+        >
+          4-FILE BLINK SEAM
+        </text>
+        <text
+          x="315"
+          y="100"
+          text-anchor="middle"
+          fill="var(--fg)"
+          font-size="12.5"
+          font-weight="700"
+        >
+          USE_RTCI_WEBRTC
+        </text>
+        <text x="315" y="122" text-anchor="middle" fill="var(--muted)" font-size="11">
+          RtciWebRtcPC (C++20)
+        </text>
+        <text x="315" y="140" text-anchor="middle" fill="var(--muted)" font-size="11">
+          C11 ABI + catch_unwind
+        </text>
+        <line x1="246" y1="158" x2="384" y2="158" stroke="var(--line)" stroke-width="1" />
+        <text x="315" y="178" text-anchor="middle" fill="var(--prose)" font-size="11">
+          Fat-LTO + N_PEXT
+        </text>
+        <text x="315" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          libwebrtc dead-stripped
+        </text>
+        <text x="315" y="212" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          0 symbols exported
+        </text>
+
+        {/* Arrow Seam -> rtci */}
+        <line
+          x1="402"
+          y1="145"
+          x2="438"
+          y2="145"
+          stroke="var(--accent)"
+          stroke-width="2"
+          marker-end="url(#chr-a)"
+        />
+
+        {/* Pure-Rust rtci */}
+        <rect
+          x="440"
+          y="54"
+          width="170"
+          height="182"
+          rx="12"
+          fill="var(--panel)"
+          stroke="var(--accent)"
+          stroke-width="2"
+        />
+        <text
+          x="525"
+          y="78"
+          text-anchor="middle"
+          fill="var(--accent)"
+          font-size="11"
+          font-weight="700"
+        >
+          PURE-RUST SANS-I/O
+        </text>
+        <text
+          x="525"
+          y="100"
+          text-anchor="middle"
+          fill="var(--fg)"
+          font-size="14"
+          font-weight="700"
+        >
+          rtci Engine
+        </text>
+        <text x="525" y="124" text-anchor="middle" fill="var(--prose)" font-size="11">
+          DTLS 1.3 (0xFEFC)
+        </text>
+        <text x="525" y="142" text-anchor="middle" fill="var(--prose)" font-size="11">
+          X25519MLKEM768
+        </text>
+        <text x="525" y="160" text-anchor="middle" fill="var(--muted)" font-size="11">
+          ICE · SRTP · SCTP
+        </text>
+        <text x="525" y="178" text-anchor="middle" fill="var(--muted)" font-size="11">
+          GCC · TWCC · PLI/FIR
+        </text>
+        <text
+          x="525"
+          y="206"
+          text-anchor="middle"
+          fill="var(--accent2)"
+          font-size="11"
+          font-weight="600"
+        >
+          3.5 ms setup · 514 Mbps DC
+        </text>
+
+        {/* Mojo IPC Arrow to Network Service */}
+        <line
+          x1="610"
+          y1="145"
+          x2="664"
+          y2="145"
+          stroke="var(--accent2)"
+          stroke-width="2"
+          marker-end="url(#chr-b)"
+          marker-start="url(#chr-b)"
+        />
+        <text
+          x="637"
+          y="133"
+          text-anchor="middle"
+          fill="var(--accent2)"
+          font-size="10.5"
+          font-weight="600"
+        >
+          Mojo
+        </text>
+
+        {/* Network Service Process */}
+        <rect
+          x="668"
+          y="54"
+          width="178"
+          height="182"
+          rx="12"
+          fill="var(--panel)"
+          stroke="var(--accent2)"
+          stroke-width="1.6"
+        />
+        <text
+          x="757"
+          y="78"
+          text-anchor="middle"
+          fill="var(--accent2)"
+          font-size="11"
+          font-weight="700"
+        >
+          NETWORK SERVICE
+        </text>
+        <text
+          x="757"
+          y="100"
+          text-anchor="middle"
+          fill="var(--fg)"
+          font-size="13"
+          font-weight="700"
+        >
+          P2PSocketManager
+        </text>
+        <text x="757" y="124" text-anchor="middle" fill="var(--muted)" font-size="11">
+          IpcPacketSocketFactory
+        </text>
+        <text x="757" y="142" text-anchor="middle" fill="var(--muted)" font-size="11">
+          IpcNetworkManager
+        </text>
+        <line x1="686" y1="160" x2="828" y2="160" stroke="var(--line)" stroke-width="1" />
+        <text x="757" y="180" text-anchor="middle" fill="var(--prose)" font-size="11">
+          Privacy IP Policies
+        </text>
+        <text x="757" y="198" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          UDP / TCP / TURN
+        </text>
+        <text x="757" y="214" text-anchor="middle" fill="var(--muted)" font-size="10.5">
+          Real OS sockets
+        </text>
+      </svg>
+    </DiagramFrame>
+  );
+}
