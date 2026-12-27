@@ -31,6 +31,8 @@ for await (const f of walk(OUT)) {
 
 const assets = new Set([
   "/styles.css",
+  "/docs-ux.js",
+  "/playground.js",
   "/favicon.svg",
   "/logo.png",
   "/logo-512.png",
@@ -42,6 +44,14 @@ for (const { from, href } of links) {
   const [raw, anchor] = href.split("#");
   const path = decodeURIComponent(raw.split("?")[0]).replace(/\/$/, "") || "/";
   if (assets.has(path) || path.startsWith("/_denext/")) continue;
+  if (path.endsWith(".md")) {
+    try {
+      const stat = Deno.statSync(OUT + path);
+      if (stat.isFile) continue;
+    } catch {
+      // Fall through to broken report.
+    }
+  }
   const target = ids.get(path);
   if (!target) broken.push(`${from} -> ${href} (no page)`);
   else if (anchor && !target.has(decodeURIComponent(anchor))) {

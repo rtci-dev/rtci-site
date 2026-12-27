@@ -1,6 +1,7 @@
 // The landing page. Every statement here restates rtci's README, its manifests or the audit's
 // generated counts at the release tag (data/), with the source linked.
 import { Code } from "../components/ui.tsx";
+import { SansIoPipelineDiagram } from "../components/diagrams.tsx";
 import { AUDIT_SCOPE, blobAt, cratesIo, docsRs, FFI, HOST, RTCI, WHATS_NEW } from "../lib/site.ts";
 import { renderInline } from "../lib/markdown.ts";
 import crates from "../data/crates.json" with { type: "json" };
@@ -150,24 +151,74 @@ export default function Landing() {
           from you, which makes a whole session reproducible in a test without a socket or a sleep.
         </p>
         <div class="cta">
-          <a class="btn primary" href="/docs/install">Install</a>
+          <a class="btn primary" href="/docs/getting-started">Get started →</a>
+          <a class="btn" href="/docs">Documentation</a>
           <a class="btn" href="/playground">Live Playground</a>
           <a class="btn" href="/turn">Drop-in coturn</a>
-          <a class="btn" href="/docs/migrations">Migration guides</a>
-          <a class="btn" href="/docs/getting-started">Get started</a>
-          <a class="btn" href="/docs/sans-io">The sans-I/O model</a>
-          <a class="btn" href="/docs/profiles">Behaviour profiles</a>
-          <a class="btn" href="/docs/api">API reference</a>
-          <a class="btn" href="https://cloud.rtci.dev" rel="noopener">
-            rtci Cloud &amp; Free STUN →
+        </div>
+        <div class="hero-proof" aria-label="Verified highlights">
+          <a class="proof-pill" href="/docs/benchmarks">
+            <strong>4.78 Gbps</strong>
+            <span>DataChannel (#1)</span>
+          </a>
+          <a class="proof-pill" href="/docs/benchmarks">
+            <strong>27 KiB</strong>
+            <span>idle RSS / peer</span>
+          </a>
+          <a class="proof-pill" href="/docs/formal-verification">
+            <strong>193 proofs</strong>
+            <span>17/17 Lean 4 oracle</span>
+          </a>
+          <a class="proof-pill" href="/docs/security">
+            <strong>184 fuzzers</strong>
+            <span>30/30 ASan+LSan</span>
+          </a>
+          <a class="proof-pill" href="/docs/crates">
+            <strong>{crates.rtci.length} crates</strong>
+            <span>SemVer {RTCI.version}</span>
           </a>
         </div>
-        <Code lang="sh">
-          {`cargo add rtci@${RTCI.version}
-
-# Or run the built-in NAT, TURN & post-quantum diagnostics CLI in 10 seconds:
-cargo install --git https://github.com/rtci-dev/rtci --tag ${RTCI.tag} --example rtci-cli && rtci-cli doctor`}
-        </Code>
+        <div class="hero-tabs" data-tabs>
+          <div class="tab-bar" role="tablist" aria-label="Quick start commands">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="tab-btn is-active"
+            >
+              Rust / Cargo
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="tab-btn"
+            >
+              CLI Doctor (10s)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="tab-btn"
+            >
+              Drop-in TURN (Docker)
+            </button>
+          </div>
+          <div role="tabpanel">
+            <Code lang="sh">{`cargo add rtci@${RTCI.version}`}</Code>
+          </div>
+          <div role="tabpanel" hidden>
+            <Code lang="sh">
+              {`cargo install --git https://github.com/rtci-dev/rtci --tag ${RTCI.tag} --example rtci-cli && rtci-cli doctor`}
+            </Code>
+          </div>
+          <div role="tabpanel" hidden>
+            <Code lang="sh">
+              {`docker run --network host ghcr.io/rtci-dev/rtci-turn:latest --realm example.com --secret "$TURN_SECRET"`}
+            </Code>
+          </div>
+        </div>
         {WHATS_NEW && (
           <div class="callout">
             <p>
@@ -193,6 +244,7 @@ cargo install --git https://github.com/rtci-dev/rtci --tag ${RTCI.tag} --example
             <a href="https://cloud.rtci.dev" rel="noopener">Launch rtci Cloud →</a>
           </p>
         </div>
+        <SansIoPipelineDiagram />
         <Code
           lang="rust"
           source="README.md, Event Loop Example (excerpt)"
