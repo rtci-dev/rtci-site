@@ -418,25 +418,36 @@ const WHATS_NEW_1_5_0: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.5.1"
+const WHATS_NEW_1_5_1: WhatsNew = {
+  version: "1.5.1",
+  slug: "rtci-1.5.1",
+  headline:
+    "hardening & bug-fix patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`): eliminates 9 live state-machine & eBPF bugs via data-carrying Rust enums, wires all **17/17 Lean 4 modules (193 theorems)** into `rtci-oracle`, expands ASan+LSan to **30/30** library crates and fuzzing to **184 targets across 21 crates**, and adds E2E `rtci-simnet` NAT/L4S, real-UDP RFC 8016 mobility, and 120k-record soak suites.",
+  points: [
+    "**9 live state-machine & eBPF bugs eliminated (`#231`, `#233`, `#234`).** Data-carrying Rust enums make contradictory states unrepresentable across `rtci-record`, `rtci-sdp` SIP dialogs, `rtci-ingest` (RTMP/SRT/RTSP), `rtci-moq` `GOAWAY`, `FlightRecorder` strict `max_bytes`, `rtci-sfu` `RoutingMode`/`ForwardingState`, plus an IPv4 `u16` length-underflow panic caught live in `rtci-turn-ebpf` by its brand-new fuzzer.",
+    "**Core protocol internal typestate refactors (`#235`).** Airtight internal enums across `rtci-srtp` (`ContextDirection`), `rtci-dtls`, `rtci`, `rtci-ice`, `rtci-sctp`, and `rtci-turn`.",
+    "**17/17 Lean 4 modules (193 theorems) wired into `rtci-oracle` (`#232`), 30/30 ASan+LSan & 184 fuzz targets (`#231`), and E2E simnet/mobility/soak suites (`#236`).**",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.5.2"
   ? {
-    version: "1.5.1",
-    slug: "rtci-1.5.1",
+    version: "1.5.2",
+    slug: "rtci-1.5.2",
     headline:
-      "hardening & bug-fix patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`): eliminates 9 live state-machine & eBPF bugs via data-carrying Rust enums, wires all **17/17 Lean 4 modules (193 theorems)** into `rtci-oracle`, expands ASan+LSan to **30/30** library crates and fuzzing to **184 targets across 21 crates**, and adds E2E `rtci-simnet` NAT/L4S, real-UDP RFC 8016 mobility, and 120k-record soak suites.",
+      "patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`, alongside **`rtci-host 0.11.0`** and **`rtci-ffi 0.7.0`**): fixes `rtci-capture --features screen` Windows compilation (`HWND` reconstructed inside the capture worker thread) and adds Windows `rtci-capture --features screen` CI gating, building on `v1.5.1`'s 9 state-machine fixes, **193 Lean 4 theorems (17/17 modules in `rtci-oracle`)**, **30/30 ASan+LSan**, and **184 fuzz targets**.",
     points: [
-      "**9 live state-machine & eBPF bugs eliminated (`#231`, `#233`, `#234`).** Data-carrying Rust enums make contradictory states unrepresentable across `rtci-record` (post-`finish` redaction/audit), `rtci-sdp` SIP dialogs, `rtci-ingest` (RTMP pre-publish media, SRT transactional extensions, RTSP `$` gating & bounded `401 stale=true` retries), `rtci-moq` `GOAWAY` draining, `FlightRecorder` strict `max_bytes`, `rtci-sfu` `RoutingMode`/`ForwardingState` (fixing BWE pause lockouts & missing resume PLI), plus an IPv4 `u16` length-underflow panic caught live in `rtci-turn-ebpf` by its brand-new fuzzer.",
-      "**Core protocol internal typestate refactors (`#235`).** Replaced parallel booleans/`Option` flags with airtight internal enums across `rtci-srtp` (`ContextDirection` enforcing RFC 3711 §3.2 unidirectional usage), `rtci-dtls`, `rtci` (`SrtpKeyState` −8 B, `PendingDtlsAction` −16 B), `rtci-ice`, `rtci-sctp` (eliminating `HashMap` alloc in `ReconfigState`), and `rtci-turn`.",
-      "**17/17 Lean 4 modules (193 theorems) wired into `rtci-oracle` (`#232`).** Added 5 pure-kernel IPv6 `TurnEbpf` theorems (`0 sorry`, `0` custom axioms) and wired every Lean module into `rtci-oracle` with 150,000+ Rust differential ops across 12 crates. See [Lean 4 formal verification](/docs/formal-verification).",
-      "**30/30 crates under ASan+LSan & 184 fuzz targets across 21 crates (`#231`).** Closed the `unsafe` sanitizer gap (`rtci-c`, `rtci-video`, `rtci-capture`, `rtci-turn-ebpf`), expanded TSan (`ShardPool`, `TurnTlsListeners`, `rtci-sfu`, `rtci-audio`) and Miri (`protocols`), and fuzzed every `v1.5.x` wire parser.",
-      "**Real E2E `rtci-simnet`, RFC 8016 UDP mobility & 120k-record soak suites (`#236`).** Real `RTCPeerConnection`s through RFC 4787 NATs + L4S ECN AQM + `path_mtu` + burst loss, real localhost UDP RFC 8016 `MOBILITY-TICKET` migration + HTTP `CONNECT` & SOCKS5 proxies, and 120k-record `FlightRecorder` + session-churn soak tests (`9,166` tests total).",
+      "**Windows `rtci-capture --features screen` fix & CI guard (`#238`).** Reconstructs Win32 `HWND` (`*mut c_void`) inside `start_window_capture`'s worker thread from `window_id: u64` (`Send`) and compiles `rtci-capture --features screen --all-targets` on `windows-latest` in CI.",
+      "**Ecosystem sync (`rtci-host 0.11.0`, `rtci-ffi 0.7.0`).** All 5 prebuilt multi-language FFI platforms (`linux-x64`, `linux-arm64`, `macos-arm64`, `macos-x64`, `windows-x64` — Python, Swift, Bun/Node.js, Deno, C99) and `rtci-host` are now on the `rtci 1.5` line.",
+      "**`v1.5.1` hardening included.** Carries all 9 state-machine & eBPF fixes (`#231`, `#233`, `#234`), core protocol typestate refactors (`#235`), **17/17 Lean 4 modules / 193 theorems** wired into `rtci-oracle` (`#232`), **30/30 ASan+LSan & 184 fuzz targets** (`#231`), and E2E `rtci-simnet` NAT/L4S, real-UDP RFC 8016 mobility, and 120k-record soak suites (`#236`). See [Lean 4 formal verification](/docs/formal-verification).",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.5.1"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.5.2"
   ? [
+    WHATS_NEW_1_5_1,
     WHATS_NEW_1_5_0,
     WHATS_NEW_1_4_0,
     WHATS_NEW_1_3_0,
