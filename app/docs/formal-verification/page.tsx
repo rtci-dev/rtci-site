@@ -1,5 +1,6 @@
 // Authored in Markdown: see ./content.md, rendered through the docs shell at export time.
 import { MarkdownDoc } from "../../../components/markdown.tsx";
+import { VerificationPipelineDiagram } from "../../../components/diagrams.tsx";
 
 export const metadata = {
   title: "Lean 4 formal verification & differential oracle",
@@ -8,5 +9,8 @@ export const metadata = {
 };
 
 export default async function FormalVerification() {
-  return await MarkdownDoc({ url: new URL("./content.md", import.meta.url) });
+  return await MarkdownDoc({
+    url: new URL("./content.md", import.meta.url),
+    before: <VerificationPipelineDiagram />,
+  });
 }

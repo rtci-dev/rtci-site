@@ -2,6 +2,7 @@
 // (data/crates.json); the prose restates rtci's README ("Crates", "Driving the Engine") and the
 // rtci-host / rtci-ffi READMEs.
 import { Callout, DocsShell } from "../../../components/ui.tsx";
+import { EcosystemMapDiagram } from "../../../components/diagrams.tsx";
 import { blobAt, cratesIo, docsRs, FFI, HOST, RTCI } from "../../../lib/site.ts";
 import crates from "../../../data/crates.json" with { type: "json" };
 
@@ -62,9 +63,13 @@ export default function Crates() {
       title="The crate family"
       lead={`${crates.rtci.length} crates published from the rtci workspace at ${RTCI.version}, plus rtci-host ${HOST.version} and rtci-ffi ${FFI.version}, each in a repository of its own.`}
     >
-      <pre class="code diagram" aria-label="How the crates depend on each other">
-        <code>{LAYERS}</code>
-      </pre>
+      <EcosystemMapDiagram />
+      <details class="perfile">
+        <summary>Text dependency diagram (ASCII)</summary>
+        <pre class="code diagram no-copy" aria-label="How the crates depend on each other">
+          <code>{LAYERS}</code>
+        </pre>
+      </details>
 
       <h2>Engine and driver</h2>
       <p>

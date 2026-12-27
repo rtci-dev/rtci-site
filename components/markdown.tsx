@@ -11,6 +11,7 @@
 // release tag, with a caption linking the file at the tag. `{{rtci.version}}` and
 // `{{rtci.tag}}` are filled from data/releases.json.
 
+import type { VNodeChildren } from "denext";
 import { DocsShell, Html } from "./ui.tsx";
 import { parseFrontmatter, readVendored, renderMarkdown } from "../lib/markdown.ts";
 import { tocFromHtml } from "../lib/toc.ts";
@@ -112,7 +113,7 @@ async function expand(md: string, slug: string): Promise<string> {
   return out.join("\n");
 }
 
-export async function MarkdownDoc({ url }: { url: URL }) {
+export async function MarkdownDoc({ url, before }: { url: URL; before?: VNodeChildren }) {
   const { frontmatter, body } = parseFrontmatter(await Deno.readTextFile(url));
   const html = renderMarkdown(await expand(fill(body), frontmatter.slug ?? String(url)));
   return (
@@ -122,6 +123,7 @@ export async function MarkdownDoc({ url }: { url: URL }) {
       lead={frontmatter.lead ? fill(frontmatter.lead) : undefined}
       toc={tocFromHtml(html)}
     >
+      {before}
       <Html html={html} />
     </DocsShell>
   );

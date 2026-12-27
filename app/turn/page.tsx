@@ -1,5 +1,6 @@
 // Dedicated landing page for deploying rtci-turn as a drop-in coturn replacement.
 import { Callout, Code } from "../../components/ui.tsx";
+import { EbpfTurnDiagram } from "../../components/diagrams.tsx";
 import { cratesIo, RTCI } from "../../lib/site.ts";
 
 export const metadata = {
@@ -77,6 +78,7 @@ export default function TurnReplacementPage() {
           <a class="btn" href="https://cloud.rtci.dev" rel="noopener">Managed rtci Cloud →</a>
         </div>
         <Code lang="sh">{DOCKER_RUN}</Code>
+        <EbpfTurnDiagram />
       </section>
 
       <section class="pillar">
