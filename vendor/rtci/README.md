@@ -23,7 +23,7 @@ it. Nothing in it waits or reads a clock, so a whole session replays determinist
 reference socket driver, [`rtci-stream-driver`](examples/stream-driver/README.md), runs it on tokio,
 smol or a runtime of your own when you would rather not write the loop.
 
-**Status:** **`1.5.1`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
+**Status:** **`1.5.2`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
 [docs/stability.md](docs/stability.md)), one maintainer, independent external security audit
 tracked post-1.0 ([#114](https://github.com/rtci-dev/rtci/issues/114)). In use in three Brainwires
 applications ([Built with rtci](#built-with-rtci)).
@@ -56,7 +56,7 @@ applications ([Built with rtci](#built-with-rtci)).
 
 ## Highlights
 
-Capabilities shipped in `rtci` and its companion crates (`1.5.1`):
+Capabilities shipped in `rtci` and its companion crates (`1.5.2`):
 
 - **Post-quantum hybrid key exchange & CNSA 2.0 / FIPS 140-3 readiness:** `X25519MLKEM768` and
   `SecP384r1MLKEM1024` (RFC 10024) in DTLS 1.3 & TURN over TLS (default between `rtci` peers and
@@ -74,7 +74,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.5.1`):
   **L4S Prague ECN-CE** (RFC 9330 / 9331 / 9332), RFC 8888 and TWCC feedback, pacing, **FlexFEC**
   (RFC 8627 and `flexfec-03`), ULPFEC, RTX, and Simulcast / AV1 & VP9 SVC (Dependency Descriptor,
   `VideoLayersAllocation`).
-- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.5.1`):**
+- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.5.2`):**
   - **Server, kernel offload & streaming building blocks:** sans-I/O `rtci-sfu` (multi-room, RID + SVC
     layer routing, VP8/VP9/AV1 Descriptor rewriting, RFC 6464 active speaker, priority-weighted BWE
     allocation, `DirectApi` cascading & multi-region federation), single-port multi-core `ShardPool` /

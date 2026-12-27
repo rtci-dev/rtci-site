@@ -11,7 +11,8 @@ the released sections below stay byte for byte what their tags have
 definitions at the end of the file belong to the upstream entries under "Upstream changes
 merged"; the first definition of a label is the one that counts. -->
 
-[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/rtci-dev/rtci/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/rtci-dev/rtci/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/rtci-dev/rtci/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/rtci-dev/rtci/compare/v1.3.0...v1.4.0
@@ -58,6 +59,13 @@ merged"; the first definition of a label is the one that counts. -->
 [0.21.1+brainwires.1]: https://github.com/rtci-dev/rtci/releases/tag/v0.21.1+brainwires.1
 
 ## [Unreleased]
+
+## [1.5.2] - 2026-12-26
+
+Bug-fix patch release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.5.1`, `1.5.0`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Fixed
+- **Windows `rtci-capture --features screen` build failure (`rtci-capture/src/screen/windows.rs`):** Reconstruct `HWND` (`*mut c_void`) inside the `start_window_capture` worker thread closure from `window_id: u64` (`Send`) rather than capturing a raw pointer across `std::thread::Builder::spawn`, and added `cargo check --package rtci-capture --features screen --all-targets` to the `Build (windows-latest)` CI leg so Windows screen capture cannot regress.
 
 ## [1.5.1] - 2026-12-26
 
