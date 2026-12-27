@@ -3,8 +3,8 @@
   "repos": {
     "rtci": {
       "repo": "https://github.com/rtci-dev/rtci",
-      "tag": "v1.5.2",
-      "commit": "37115816ae30452c339d11281b1f9a2d942a37d9",
+      "tag": "v1.6.0",
+      "commit": "06cbde3e5ed21f91a289974ca4300bc9ecf1222a",
       "files": [
         "README.md",
         "CHANGELOG.md",

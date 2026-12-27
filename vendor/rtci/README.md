@@ -23,7 +23,7 @@ it. Nothing in it waits or reads a clock, so a whole session replays determinist
 reference socket driver, [`rtci-stream-driver`](examples/stream-driver/README.md), runs it on tokio,
 smol or a runtime of your own when you would rather not write the loop.
 
-**Status:** **`1.5.2`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
+**Status:** **`1.6.0`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
 [docs/stability.md](docs/stability.md)), one maintainer, independent external security audit
 tracked post-1.0 ([#114](https://github.com/rtci-dev/rtci/issues/114)). In use in three Brainwires
 applications ([Built with rtci](#built-with-rtci)).
@@ -56,7 +56,7 @@ applications ([Built with rtci](#built-with-rtci)).
 
 ## Highlights
 
-Capabilities shipped in `rtci` and its companion crates (`1.5.2`):
+Capabilities shipped in `rtci` and its companion crates (`1.6.0`):
 
 - **Post-quantum hybrid key exchange & CNSA 2.0 / FIPS 140-3 readiness:** `X25519MLKEM768` and
   `SecP384r1MLKEM1024` (RFC 10024) in DTLS 1.3 & TURN over TLS (default between `rtci` peers and
@@ -74,7 +74,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.5.2`):
   **L4S Prague ECN-CE** (RFC 9330 / 9331 / 9332), RFC 8888 and TWCC feedback, pacing, **FlexFEC**
   (RFC 8627 and `flexfec-03`), ULPFEC, RTX, and Simulcast / AV1 & VP9 SVC (Dependency Descriptor,
   `VideoLayersAllocation`).
-- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.5.2`):**
+- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.6.0`):**
   - **Server, kernel offload & streaming building blocks:** sans-I/O `rtci-sfu` (multi-room, RID + SVC
     layer routing, VP8/VP9/AV1 Descriptor rewriting, RFC 6464 active speaker, priority-weighted BWE
     allocation, `DirectApi` cascading & multi-region federation), single-port multi-core `ShardPool` /
@@ -1334,6 +1334,7 @@ Which sections of each are implemented, and which are not, is in [docs/conforman
 
 ## Documentation
 
+- [Documentation index](docs/README.md) - Categorized master index of every in-repo guide, audit, and reference (including [migration guides](docs/migrations/README.md) and [Lean 4 formal verification](formal/lean/README.md))
 - [rtci.dev](https://rtci.dev) - The documentation site
 - API documentation: [docs.rs/rtci](https://docs.rs/rtci) for the root crate, and `https://docs.rs/rtci-<crate>` for each
   crate below it (for example [rtci-sctp](https://docs.rs/rtci-sctp)); `cargo doc --open` builds the same locally

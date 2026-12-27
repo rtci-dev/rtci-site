@@ -1,8 +1,8 @@
 {
   "rtci": {
-    "version": "1.5.2",
-    "tag": "v1.5.2",
-    "commit": "37115816ae30452c339d11281b1f9a2d942a37d9",
+    "version": "1.6.0",
+    "tag": "v1.6.0",
+    "commit": "06cbde3e5ed21f91a289974ca4300bc9ecf1222a",
     "repo": "https://github.com/rtci-dev/rtci",
     "rustVersion": "1.89",
     "edition": "2024",

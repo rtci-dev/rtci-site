@@ -11,7 +11,8 @@ the released sections below stay byte for byte what their tags have
 definitions at the end of the file belong to the upstream entries under "Upstream changes
 merged"; the first definition of a label is the one that counts. -->
 
-[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/rtci-dev/rtci/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/rtci-dev/rtci/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/rtci-dev/rtci/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/rtci-dev/rtci/compare/v1.4.0...v1.5.0
@@ -59,6 +60,19 @@ merged"; the first definition of a label is the one that counts. -->
 [0.21.1+brainwires.1]: https://github.com/rtci-dev/rtci/releases/tag/v0.21.1+brainwires.1
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-27
+
+Additive minor release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.5.x`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Added
+- **In-kernel eBPF per-route byte accounting, token-bucket `max_bps` policing & IPv6 offload (`rtci-turn-ebpf`, `#240`):**
+  - Added per-route per-CPU byte/packet counters (`ROUTE_STATS`, `BPF_MAP_TYPE_PERCPU_HASH`) with `last_seen_ns` timestamps so multi-tenant TURN servers get exact per-allocation metering and accurate idle expiry directly from the XDP/TC fast path without dropping back to userspace.
+  - Added spin-locked in-kernel 64-bit overflow-free token-bucket rate policing (`RATE_LIMITS`, `BPF_MAP_TYPE_HASH`, `POLICER_STATS`) enforcing `max_bps` and `burst_bytes` directly inside `turn_xdp` (`XDP_DROP`) and `turn_tc` (`TC_ACT_SHOT`), preserving token state across `ChannelBind` refreshes.
+  - Added full IPv6 `CLIENT_TO_PEER_V6` / `PEER_TO_CLIENT_V6` BPF offload fast-path maps and `TurnOffload::{supports_in_kernel_policing, route_stats, all_route_stats, remove_rule, remove_rule_with_stats, policer_stats, upsert_channel_route_v6}` (`RouteStats`, `RouteKey`, `KernelRateLimit`, `PolicerStats`), verified against Linux 6.8 `bpftool prog loadall` under least-privilege `CAP_BPF` (without `CAP_SYS_ADMIN`, Spectre v1 verifier hardening enabled) with zero new `unsafe` sites.
+  - Added `Server::channel_route_policed` in `rtci-turn` returning `(RelayId, SocketAddr, Instant, max_bps_bytes_per_sec)` for active UDP channel bindings even when `ServerConfig::max_bps > 0`, while preserving `Server::channel_route`'s unpoliced-only semantics for legacy drivers.
+- **External security audit handoff packet (`docs/security-audit-packet.md`, `SECURITY.md`, `#239`):** Added a self-contained external audit handoff packet tracking `#114` with the full untrusted-network entry-point matrix, risk-tiered `unsafe` inventory, crypto/key-erasure boundary map, Lean 4 formal verification coverage, and sanitizer/fuzz reproduction commands.
+- **Master documentation index & elevated 30-crate rustdocs (`docs/README.md`, `README.md`, `#241`):** Added a categorized master documentation index linking all 51 guides and migration docs, upgraded crate-level `//!` rustdocs across 22 workspace crates, and eliminated all workspace rustdoc intra-doc link warnings (`RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`).
 
 ## [1.5.2] - 2026-12-26
 

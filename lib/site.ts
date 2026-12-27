@@ -430,23 +430,35 @@ const WHATS_NEW_1_5_1: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.5.2"
+const WHATS_NEW_1_5_2: WhatsNew = {
+  version: "1.5.2",
+  slug: "rtci-1.5.2",
+  headline:
+    "patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`, alongside **`rtci-host 0.11.0`** and **`rtci-ffi 0.7.0`**): fixes `rtci-capture --features screen` Windows compilation (`HWND` reconstructed inside the capture worker thread) and adds Windows `rtci-capture --features screen` CI gating.",
+  points: [
+    "**Windows `rtci-capture --features screen` fix & CI guard (`#238`).** Reconstructs Win32 `HWND` (`*mut c_void`) inside `start_window_capture`'s worker thread from `window_id: u64` (`Send`) and compiles `rtci-capture --features screen --all-targets` on `windows-latest` in CI.",
+    "**Ecosystem sync (`rtci-host 0.11.0`, `rtci-ffi 0.7.0`).** All 5 prebuilt multi-language FFI platforms (`linux-x64`, `linux-arm64`, `macos-arm64`, `macos-x64`, `windows-x64` — Python, Swift, Bun/Node.js, Deno, C99) and `rtci-host` synced to the `rtci 1.5` line.",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.6.0"
   ? {
-    version: "1.5.2",
-    slug: "rtci-1.5.2",
+    version: "1.6.0",
+    slug: "rtci-1.6.0",
     headline:
-      "patch release across all **31** published crates (100% SemVer-compatible with `1.0.0`, alongside **`rtci-host 0.11.0`** and **`rtci-ffi 0.7.0`**): fixes `rtci-capture --features screen` Windows compilation (`HWND` reconstructed inside the capture worker thread) and adds Windows `rtci-capture --features screen` CI gating, building on `v1.5.1`'s 9 state-machine fixes, **193 Lean 4 theorems (17/17 modules in `rtci-oracle`)**, **30/30 ASan+LSan**, and **184 fuzz targets**.",
+      "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): adds in-kernel eBPF per-route byte accounting (`ROUTE_STATS`), spin-locked 64-bit token-bucket `max_bps` policing (`RATE_LIMITS`), and IPv6 XDP/TC offload verified under least-privilege `CAP_BPF` (without `CAP_SYS_ADMIN`), plus `Server::channel_route_policed`, the `#114` external security audit packet, and elevated 30-crate rustdocs.",
     points: [
-      "**Windows `rtci-capture --features screen` fix & CI guard (`#238`).** Reconstructs Win32 `HWND` (`*mut c_void`) inside `start_window_capture`'s worker thread from `window_id: u64` (`Send`) and compiles `rtci-capture --features screen --all-targets` on `windows-latest` in CI.",
-      "**Ecosystem sync (`rtci-host 0.11.0`, `rtci-ffi 0.7.0`).** All 5 prebuilt multi-language FFI platforms (`linux-x64`, `linux-arm64`, `macos-arm64`, `macos-x64`, `windows-x64` — Python, Swift, Bun/Node.js, Deno, C99) and `rtci-host` are now on the `rtci 1.5` line.",
-      "**`v1.5.1` hardening included.** Carries all 9 state-machine & eBPF fixes (`#231`, `#233`, `#234`), core protocol typestate refactors (`#235`), **17/17 Lean 4 modules / 193 theorems** wired into `rtci-oracle` (`#232`), **30/30 ASan+LSan & 184 fuzz targets** (`#231`), and E2E `rtci-simnet` NAT/L4S, real-UDP RFC 8016 mobility, and 120k-record soak suites (`#236`). See [Lean 4 formal verification](/docs/formal-verification).",
+      "**In-kernel eBPF `ROUTE_STATS`, `RATE_LIMITS` `max_bps` policing & IPv6 offload (`#240`, `#242`).** Multi-tenant UDP TURN ChannelData relays stay in native XDP/TC with exact per-route billing, 64-bit overflow-free in-kernel token-bucket rate policing (`XDP_DROP`/`TC_ACT_SHOT`), IPv6 C2P/P2C maps, and `Server::channel_route_policed` — verified on Linux 6.8 under least-privilege `CAP_BPF` (Spectre v1 hardening active) with `99.93%` live XDP offload.",
+      "**External security audit handoff packet (`#239`, `#114`).** Self-contained `docs/security-audit-packet.md` with untrusted-network entry-point matrix, risk-tiered `unsafe` inventory, crypto/key-erasure boundary map, **193 Lean 4 theorems**, and sanitizer/fuzz reproduction commands.",
+      "**Master documentation index & elevated 30-crate rustdocs (`#241`).** Categorized `docs/README.md` linking all 51 guides & migrations, upgraded `//!` crate docs across 22 crates, and zero workspace rustdoc warnings (`-D warnings`).",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.5.2"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.6.0"
   ? [
+    WHATS_NEW_1_5_2,
     WHATS_NEW_1_5_1,
     WHATS_NEW_1_5_0,
     WHATS_NEW_1_4_0,
