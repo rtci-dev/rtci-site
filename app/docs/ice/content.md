@@ -40,7 +40,7 @@ RTCConfigurationBuilder::new()
     .build()
 ```
 
-_From [README.md, "Event Loop Example"](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/README.md) at {{rtci.tag}}._
+_From [README.md, "Event Loop Example"](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/README.md) at {{rtci.tag}}._
 
 ## TURN
 
@@ -108,7 +108,7 @@ choices a server makes:
 | SRV / NAPTR lookups and per-family answers         | feature `dns-records` (hickory-resolver)                                                                                                           |
 | A server behind a 1:1 NAT                          | `IceSettings::with_nat_1to1_ips(vec![external_ip], RTCIceCandidateType::Host)` (or `Srflx`); it applies to the engine's TCP candidates too         |
 
-_From [README.md, "Driving the Engine"](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/README.md) at {{rtci.tag}}._
+_From [README.md, "Driving the Engine"](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/README.md) at {{rtci.tag}}._
 
 It also has `nat_mapping` (opt-in, no dependency): a PCP (RFC 6887) MAP request with a NAT-PMP
 (RFC 6886) fallback to the gateway the application names, added as a server-reflexive candidate.

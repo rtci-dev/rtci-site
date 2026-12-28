@@ -50,7 +50,7 @@ what became of it, outside the W3C report.
 ## Example
 
 The repository's
-[`stats`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/stats) example prints a
+[`stats`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/stats) example prints a
 peer connection's statistics.
 
 ## Conformance

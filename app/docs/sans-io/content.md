@@ -113,7 +113,7 @@ connection without `close()` sends nothing.
 
 ## Where to read more
 
-- The README sections quoted here: [README.md at {{rtci.tag}}](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/README.md).
+- The README sections quoted here: [README.md at {{rtci.tag}}](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/README.md).
 - [`sansio`](https://docs.rs/sansio/latest/sansio/), the trait crate.
-- [docs/sans-io-deterministic-time.md](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/docs/sans-io-deterministic-time.md)
+- [docs/sans-io-deterministic-time.md](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/docs/sans-io-deterministic-time.md)
   in the repository: how the absence of a clock is checked.

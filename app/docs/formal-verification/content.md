@@ -163,7 +163,7 @@ Mirrors `rtci-sfu::federation` split-horizon `HopPath` cycle prevention and shor
 | `selectBestLink_mem` / `selectBestLink_optimal`                                  | Selected next-hop link is drawn from candidate links and achieves minimum composite cost              |
 | `selectNextHop_loop_free_and_up`                                                 | Every selected next hop is both `Up` (not `Down`) and guaranteed not to close a cycle in `HopPath`    |
 
-### 10. `RtciFormal.Moq` — [`rtci-moq`](https://github.com/Brainwires/rtci/tree/master/rtci-moq) (9 theorems)
+### 10. `RtciFormal.Moq` — [`rtci-moq`](https://github.com/rtci-dev/rtci/tree/master/rtci-moq) (9 theorems)
 
 Mirrors `rtci-moq` (on `master`, headed for `v1.2.0`): RFC 9000 §16 QUIC variable-length integer codec and bounded sorted `GroupCache` eviction (`draft-ietf-moq-transport`):
 

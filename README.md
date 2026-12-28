@@ -1,9 +1,9 @@
 # rtci-site
 
-The documentation, install and download site for [rtci](https://github.com/Brainwires/rtci), the
+The documentation, install and download site for [rtci](https://github.com/rtci-dev/rtci), the
 sans-I/O WebRTC implementation in Rust, and its sibling crates
-[rtci-host](https://github.com/Brainwires/rtci-host) and
-[rtci-ffi](https://github.com/Brainwires/rtci-ffi). Canonical URL: https://rtci.dev.
+[rtci-host](https://github.com/rtci-dev/rtci-host) and
+[rtci-ffi](https://github.com/rtci-dev/rtci-ffi). Canonical URL: https://rtci.dev.
 
 It is a [denext](https://denext.dev) app, static-exported to plain HTML, laid out like the denext
 docs site: every page is a Server Component with no client JavaScript, except `/search`, whose

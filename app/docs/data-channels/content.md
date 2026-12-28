@@ -50,7 +50,7 @@ SettingEngine::builder()
     .sctp(|s| s.with_message_size_limit_without_interleaving(false))
 ```
 
-_From [FORK.md, "Read this first"](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/FORK.md) at {{rtci.tag}}._
+_From [FORK.md, "Read this first"](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/FORK.md) at {{rtci.tag}}._
 
 The `Chrome` behaviour profile's value for this setting is in the
 [profiles table](/docs/profiles).
@@ -63,7 +63,7 @@ apply back-pressure.
 
 Sending: `send` queues; it does not mean the data is on the wire. Watch `buffered_amount()`, set
 `set_buffered_amount_low_threshold`, and resume on `OnBufferedAmountLow`. The repository's
-[`data-channels-flow-control`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/data-channels-flow-control)
+[`data-channels-flow-control`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/data-channels-flow-control)
 example applies back-pressure to a fast sender.
 
 ## Out of the box

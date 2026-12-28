@@ -162,7 +162,7 @@ export default function Crates() {
         and{" "}
         <a href="https://github.com/Brainwires/chromium-rtci" rel="noopener">chromium-rtci</a>) can
         embed it alongside Denext and <code>rtci-ffi</code>. Source:{" "}
-        <a href={HOST.repo} rel="noopener">Brainwires/rtci-host</a>. See{" "}
+        <a href={HOST.repo} rel="noopener">rtci-dev/rtci-host</a>. See{" "}
         <a href="/docs/rtci-host">Using rtci-host</a>.
       </p>
 
@@ -183,7 +183,7 @@ export default function Crates() {
         <code>Deno.dlopen</code> and symbol calls. The JavaScript half, the shim that installs{" "}
         <code>RTCPeerConnection</code>{" "}
         and the rest of the W3C API over it, lives with the runtime that uses it. Source:{" "}
-        <a href={FFI.repo} rel="noopener">Brainwires/rtci-ffi</a>. See{" "}
+        <a href={FFI.repo} rel="noopener">rtci-dev/rtci-ffi</a>. See{" "}
         <a href="/docs/rtci-ffi">rtci-ffi from JavaScript</a> and the{" "}
         <a href="/docs/install#rtci-ffi-prebuilt-libraries">prebuilt libraries</a>.
       </p>

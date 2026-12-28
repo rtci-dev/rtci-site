@@ -145,7 +145,7 @@ let _ = (failover_actions, recovery_actions);
 
 ## Running `examples/sfu-federation`
 
-Run the self-contained 3-region simulation in [`examples/sfu-federation`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/sfu-federation):
+Run the self-contained 3-region simulation in [`examples/sfu-federation`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/sfu-federation):
 
 ```bash
 cargo run -p rtci-sfu-federation-example

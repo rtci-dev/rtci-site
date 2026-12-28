@@ -32,7 +32,7 @@ Truncated or malformed `ChannelData` frames whose declared length exceeds the UD
 
 ## Kernel program architecture
 
-The BPF program lives in [`rtci-turn-ebpf/bpf/turn_offload.c`](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/rtci-turn-ebpf/bpf/turn_offload.c) and exposes two entry points sharing three BPF maps:
+The BPF program lives in [`rtci-turn-ebpf/bpf/turn_offload.c`](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/rtci-turn-ebpf/bpf/turn_offload.c) and exposes two entry points sharing three BPF maps:
 
 | Map / Program    | Type / Section              | Purpose                                                                                                                                      |
 | ---------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -78,7 +78,7 @@ clang -target bpf -O2 -g -Wall -Werror -Wframe-larger-than=448 \
   -o rtci-turn-ebpf/bpf/turn_offload.o
 ```
 
-Then run [`examples/turn-server`](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/examples/turn-server/turn-server.rs) with kernel offload enabled (requires `CAP_BPF` + `CAP_NET_ADMIN`, or `root`):
+Then run [`examples/turn-server`](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/examples/turn-server/turn-server.rs) with kernel offload enabled (requires `CAP_BPF` + `CAP_NET_ADMIN`, or `root`):
 
 ```bash
 sudo cargo run --release --example turn-server -- \
@@ -172,7 +172,7 @@ Call `offload.stats()` to aggregate lock-free per-CPU counters from `OFFLOAD_STA
 
 ## Verified multi-core Linux netns benchmarks
 
-Measured on a 4-vCPU Linux x86_64 runner (`client_ns ↔ turn_ns ↔ peer_ns` multi-queue `veth`, bidirectional `echo` saturation, [Run `50120593691`](https://github.com/Brainwires/rtci/actions/runs/50120593691)) via `bench/run-turn-ebpf-bench.sh`:
+Measured on a 4-vCPU Linux x86_64 runner (`client_ns ↔ turn_ns ↔ peer_ns` multi-queue `veth`, bidirectional `echo` saturation, [Run `50120593691`](https://github.com/rtci-dev/rtci/actions/runs/50120593691)) via `bench/run-turn-ebpf-bench.sh`:
 
 | Frame (B) | Allocs |      Userspace `rtci-turn` |          TC eBPF (`proc = 0.00 CPU`) | XDP (`xdp-generic`, `proc = 0.00 CPU`) |
 | --------: | -----: | -------------------------: | -----------------------------------: | -------------------------------------: |

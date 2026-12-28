@@ -92,4 +92,4 @@ its measured saving and cost, is section 1a of the
 Every performance decision that was measured and accepted, every measured alternative that was
 refused, and the multi-stack comparative benchmarks are on
 [Performance & benchmarks](/docs/performance)
-([docs/performance.md](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/docs/performance.md)).
+([docs/performance.md](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/docs/performance.md)).

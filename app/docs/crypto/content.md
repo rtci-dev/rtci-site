@@ -126,7 +126,7 @@ webrtc-extensions 10.2; default "negotiate"):
 
 ## Key erasure
 
-[docs/key-erasure.md](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/docs/key-erasure.md)
+[docs/key-erasure.md](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/docs/key-erasure.md)
 lists each piece of key material the DTLS and SRTP code holds, where it lives, and whether it is
 erased, per provider, with the test behind each answer. ring does not erase its own key objects;
 since 0.2 the ring provider keeps them in an allocation that is overwritten after the drop. The CI
@@ -138,4 +138,4 @@ HMAC states are not erased from the stack.
 ## Security reports
 
 Security problems are reported privately, as
-[SECURITY.md](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/SECURITY.md) describes.
+[SECURITY.md](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/SECURITY.md) describes.

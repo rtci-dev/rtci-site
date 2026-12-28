@@ -153,7 +153,7 @@ assert_eq!(parsed, msg);
 
 ## Running `examples/voice-ai-gateway`
 
-The workspace includes a complete, runnable offline demo in [`examples/voice-ai-gateway`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/voice-ai-gateway) that connects two real `rtci::RTCPeerConnection` instances over ICE, DTLS-SRTP, pure-Rust Opus, and an `"agent-control"` DataChannel with no API keys required:
+The workspace includes a complete, runnable offline demo in [`examples/voice-ai-gateway`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/voice-ai-gateway) that connects two real `rtci::RTCPeerConnection` instances over ICE, DTLS-SRTP, pure-Rust Opus, and an `"agent-control"` DataChannel with no API keys required:
 
 ```bash
 # Default 16 kHz AI input (Whisper / Gemini Live profile)

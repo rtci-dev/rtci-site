@@ -26,7 +26,7 @@ export default async function Performance() {
         Looking for the full <code>v1.0.0</code> comparative, security, hardware video, browser{" "}
         <code>getStats()</code>, live SFU, TURN, DoS resilience, and soak tables? See{" "}
         <a href="/docs/benchmarks">Benchmarks (v1.0.0)</a> (from{" "}
-        <a href="https://github.com/Brainwires/rtci/blob/master/BENCHMARK.md" rel="noopener">
+        <a href="https://github.com/rtci-dev/rtci/blob/master/BENCHMARK.md" rel="noopener">
           BENCHMARK.md
         </a>
         ). This page renders <a href={blobAt("rtci", SRC)} rel="noopener">{SRC}</a> at {RTCI.tag}.

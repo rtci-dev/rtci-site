@@ -73,7 +73,7 @@ Run it from a checkout of the tag with `cargo run --example stream-driver-loopba
 
 ## More examples
 
-The repository's [examples](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples) cover
+The repository's [examples](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples) cover
 the common cases; they are not part of the published crate. Among them: `data-channels-offer` /
 `data-channels-answer` (complete data channel setup with signalling), `data-channels-flow-control`
 (back-pressure), `trickle-ice`, `ice-restart`, `perfect-negotiation` (glare-free renegotiation

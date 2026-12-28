@@ -51,7 +51,7 @@ FEC sent and received per stream, and packets rebuilt by FEC, are in `RTCPeerCon
 ## Examples
 
 The repository's
-[`play-from-disk-fec`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/play-from-disk-fec)
+[`play-from-disk-fec`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/play-from-disk-fec)
 and
-[`save-to-disk-fec`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/save-to-disk-fec)
+[`save-to-disk-fec`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/save-to-disk-fec)
 examples send and receive with FEC.

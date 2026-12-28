@@ -7,7 +7,7 @@ lead: rtci-ffi {{ffi.version}} is rtci-host as a dynamic library for JavaScript 
 ## Get the library
 
 Download the library for your target and the bindings from the
-[{{ffi.tag}} release](https://github.com/Brainwires/rtci-ffi/releases/tag/{{ffi.tag}}) and check
+[{{ffi.tag}} release](https://github.com/rtci-dev/rtci-ffi/releases/tag/{{ffi.tag}}) and check
 them against its `SHA256SUMS` ([Install & download](/docs/install#rtci-ffi-prebuilt-libraries) has
 every file and checksum). Put the library beside the bindings it came with: the generated
 `rtci_ffi.ts` opens `rtci_ffi.<target>.<so|dylib|dll>` from its own directory.

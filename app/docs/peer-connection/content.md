@@ -47,7 +47,7 @@ As the answerer: `set_remote_description(now, offer)`, then `create_answer(None)
 `set_local_description(now, answer)`. Renegotiation follows the W3C model:
 `OnNegotiationNeededEvent` says when an offer is needed, `signaling_state()` tells a collision, and
 an `RTCSdpType::Rollback` description undoes a local offer. The repository's
-[`perfect-negotiation`](https://github.com/Brainwires/rtci/tree/{{rtci.tag}}/examples/perfect-negotiation)
+[`perfect-negotiation`](https://github.com/rtci-dev/rtci/tree/{{rtci.tag}}/examples/perfect-negotiation)
 example implements glare-free renegotiation with rollback at the application level.
 
 **Answers list the offered formats only** (since 0.3.0): without codec preferences, an answer lists
@@ -115,4 +115,4 @@ seed (300 kbit/s by default), never zero; data channel messages to browsers are 
 under the `Rfc` profile; after `close()`, keep draining `poll_write`; the engine gathers
 server-reflexive and relay candidates itself by default; and there are two ways to restart ICE.
 Read it in full in
-[README.md at {{rtci.tag}}](https://github.com/Brainwires/rtci/blob/{{rtci.tag}}/README.md).
+[README.md at {{rtci.tag}}](https://github.com/rtci-dev/rtci/blob/{{rtci.tag}}/README.md).
