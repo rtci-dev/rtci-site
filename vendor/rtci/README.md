@@ -23,7 +23,7 @@ it. Nothing in it waits or reads a clock, so a whole session replays determinist
 reference socket driver, [`rtci-stream-driver`](examples/stream-driver/README.md), runs it on tokio,
 smol or a runtime of your own when you would rather not write the loop.
 
-**Status:** **`1.6.0`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
+**Status:** **`1.7.0`** (Semantic Versioning 2.0.0 API stability across 31 workspace crates;
 [docs/stability.md](docs/stability.md)), one maintainer, independent external security audit
 tracked post-1.0 ([#114](https://github.com/rtci-dev/rtci/issues/114)). In use in three Brainwires
 applications ([Built with rtci](#built-with-rtci)).
@@ -56,13 +56,17 @@ applications ([Built with rtci](#built-with-rtci)).
 
 ## Highlights
 
-Capabilities shipped in `rtci` and its companion crates (`1.6.0`):
+Capabilities shipped in `rtci` and its companion crates (`1.7.0`):
 
-- **Post-quantum hybrid key exchange & CNSA 2.0 / FIPS 140-3 readiness:** `X25519MLKEM768` and
-  `SecP384r1MLKEM1024` (RFC 10024) in DTLS 1.3 & TURN over TLS (default between `rtci` peers and
-  verified in CI against Chromium and Firefox), optional FIPS 140-3 (`crypto-aws-lc-fips`) and
-  FIPS 204 `ML-DSA-87` DTLS 1.3 authentication ([docs/cnsa-2.0.md](docs/cnsa-2.0.md)), plus
-  test-verified heap and stack secret-key erasure ([docs/key-erasure.md](docs/key-erasure.md)).
+- **Post-quantum pure & hybrid key exchange + CNSA 2.0 / FIPS 140-3 federal readiness:** Pure FIPS 203
+  `ML-KEM-1024` (`0x0202`, `Cnsa20Policy::strict_pure_pqc()`), hybrid `SecP384r1MLKEM1024` (`0x11ED`)
+  and `X25519MLKEM768` (`0x11EC`) in DTLS 1.3 & TURN over TLS, FIPS 204 `ML-DSA-87` (`0x0906`) DTLS 1.3
+  authentication, fail-closed FIPS 140-3 runtime guard (`with_require_fips(true)` on `crypto-aws-lc-fips`),
+  hardened `rtci-turn` (SHA-256-only auth + CNSA 2.0 TLS 1.3 + DoD PKI mTLS), release-attested
+  CycloneDX 1.6 CBOM (`rtci-cbom.cdx.json`), test-verified heap & stack key erasure
+  ([docs/cnsa-2.0.md](docs/cnsa-2.0.md), [docs/federal-compliance.md](docs/federal-compliance.md),
+  [docs/key-erasure.md](docs/key-erasure.md)), and companion compliance pack
+  [`rtci-gov`](https://github.com/rtci-dev/rtci-gov).
 - **Both JSEP/SDP and SDP-less `DirectApi` on one sans-I/O engine:** Full W3C / RFC 9429
   negotiation (`BehaviourProfile::Chrome` for browsers, plus `PeerSession` Perfect Negotiation in
   `rtci-stream-driver`) alongside `RTCPeerConnection::direct_api()` for encrypted SRTP media and
@@ -74,7 +78,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.6.0`):
   **L4S Prague ECN-CE** (RFC 9330 / 9331 / 9332), RFC 8888 and TWCC feedback, pacing, **FlexFEC**
   (RFC 8627 and `flexfec-03`), ULPFEC, RTX, and Simulcast / AV1 & VP9 SVC (Dependency Descriptor,
   `VideoLayersAllocation`).
-- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.6.0`):**
+- **Complete, batteries-optional ecosystem (31 workspace crates, at `1.7.0`):**
   - **Server, kernel offload & streaming building blocks:** sans-I/O `rtci-sfu` (multi-room, RID + SVC
     layer routing, VP8/VP9/AV1 Descriptor rewriting, RFC 6464 active speaker, priority-weighted BWE
     allocation, `DirectApi` cascading & multi-region federation), single-port multi-core `ShardPool` /
@@ -88,7 +92,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.6.0`):
     G.711/DTMF), `rtci-capture` (camera, cross-platform screen capture, SIMD scaling and colorspace
     conversion), and `rtci-c` (C11 / C++17 opaque-handle FFI with CMake & `pkg-config`).
 - **Formal verification, deterministic simulation & #1 measured performance across all 7 WebRTC stacks:**
-  Zero ambient clocks (`rtci-simnet`), 9,100+ tests, 184 fuzz targets across 21 fuzz crates, **17 machine-checked Lean 4
+  Zero ambient clocks (`rtci-simnet`), 9,234+ tests, 184 fuzz targets across 21 fuzz crates, **17 machine-checked Lean 4
   verification modules** ([`formal/lean/`](formal/lean/README.md) — **193 headline theorems**, `0 sorry`,
   `0` custom axioms, 150,000+ randomized differential oracle ops across 11 crates + end-to-end
   `RTCPeerConnection` session trace conformance), 17 Kani harnesses, 6-browser cross-platform real
@@ -118,7 +122,7 @@ Capabilities shipped in `rtci` and its companion crates (`1.6.0`):
   libwebrtc's choice wherever the two differ, which is the profile to use toward browsers.
 - **Pluggable cryptography**: ring (default) or aws-lc-rs built in, or a provider of your own.
 
-How it is checked: over 9,100 tests; interop in CI against Chromium, Firefox and WebKit
+How it is checked: over 9,234 tests; interop in CI against Chromium, Firefox and WebKit
 (Playwright, Linux) and against Pion, str0m and aiortc ([docs/interop.md](docs/interop.md));
 184 fuzz targets across 21 fuzz crates; 17 Lean 4 formal verification modules (193 headline theorems + Rust differential
 oracle & session trace monitor in [`formal/lean/`](formal/lean/README.md)); and a clause-by-clause

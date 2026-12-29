@@ -386,7 +386,7 @@ export default function Landing() {
           <h2>Status, as released</h2>
           <p>
             Stable {RTCI.version} across {crates.rtci.length}{" "}
-            published crates under Semantic Versioning 2.0.0 — 9,166 tests, 184 fuzz targets across
+            published crates under Semantic Versioning 2.0.0 — 9,234 tests, 184 fuzz targets across
             21 fuzz crates, 30/30 library crates under ASan+LSan, 17 Kani harnesses, and{" "}
             <strong>193 machine-checked Lean 4 theorems across 17 modules</strong>{" "}
             (all 17/17 wired into <code>rtci-oracle</code>{" "}

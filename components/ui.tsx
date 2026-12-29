@@ -217,7 +217,14 @@ export const NAV: NavGroup[] = [
       {
         slug: "cnsa-2-0",
         label: "CNSA 2.0 & FIPS 140-3",
-        summary: "ML-KEM-1024, ML-DSA-87, AES-256-GCM, aws-lc-fips, and verified key erasure.",
+        summary: "Pure ML-KEM-1024 (0x0202), ML-DSA-87, AES-256-GCM, aws-lc-fips, and key erasure.",
+      },
+      {
+        slug: "federal-compliance",
+        label: "Federal, DoD & rtci-gov",
+        summary:
+          "Fail-closed FIPS 140-3, CycloneDX 1.6 CBOM, SCIF builds, NIST 800-53 & rtci-gov pack.",
+        badge: "New",
       },
       {
         slug: "conformance",

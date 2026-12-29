@@ -11,7 +11,9 @@ the released sections below stay byte for byte what their tags have
 definitions at the end of the file belong to the upstream entries under "Upstream changes
 merged"; the first definition of a label is the one that counts. -->
 
-[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/rtci-dev/rtci/compare/v1.6.1...v1.7.0
+[1.6.1]: https://github.com/rtci-dev/rtci/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/rtci-dev/rtci/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/rtci-dev/rtci/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/rtci-dev/rtci/compare/v1.5.0...v1.5.1
@@ -60,6 +62,36 @@ merged"; the first definition of a label is the one that counts. -->
 [0.21.1+brainwires.1]: https://github.com/rtci-dev/rtci/releases/tag/v0.21.1+brainwires.1
 
 ## [Unreleased]
+
+## [1.7.0] - 2026-12-29
+
+Additive minor release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.6.x`, `1.5.x`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`), adding pure post-quantum FIPS 203 `ML-KEM-1024`, fail-closed FIPS 140-3 runtime enforcement, federal TURN hardening, C FFI compliance controls, and CycloneDX 1.6 CBOM release attestation (`#247`).
+
+### Added
+- **Pure (non-hybrid) FIPS 203 `ML-KEM-1024` (`0x0202`, `draft-ietf-tls-mlkem`) across `rtci-crypto`, `rtci-dtls`, and `rtci` (`#247`):**
+  - Added `KeyExchangeAlgorithm::MlKem1024` in `rtci-crypto` (implemented on both `aws-lc-rs`/`aws-lc-fips` and `ring`/`ml-kem`, with full conformance and fuzzing coverage).
+  - Added `NamedCurve::MlKem1024 = 0x0202` (`iana_name() == Some("MLKEM1024")`) in `rtci-dtls`, `Cnsa20Policy::strict_pure_pqc()` / `with_require_pure_pqc_kex(bool)`, and `cnsa_2_0_pure_pqc_crypto_provider` / `AWS_LC_RS_MLKEM1024` / `RING_MLKEM1024` in `rtci_dtls::rustls_provider`.
+  - Verified end-to-end pure `MLKEM1024` + `ML-DSA-87` DTLS 1.3 and `RTCPeerConnection` handshakes (zero classical asymmetric crypto) plus hard rejection of hybrid-only peers.
+- **Fail-closed FIPS 140-3 runtime guard (`#247`):**
+  - Added `with_require_fips(bool)` on `rtci_dtls::config::ConfigBuilder`, `rtci::SettingEngineBuilder`, `DtlsSettings`, and `rtci_turn::server::TlsServerConfig` — fails closed (`Error::Cnsa20PolicyViolation` / `TlsError::FipsRequired`) unless compiled with `crypto-aws-lc-fips` and `crypto::providers::is_fips_mode()` reports active FIPS mode.
+- **Hardened `rtci-turn` server for federal enclaves (`#247`):**
+  - Added `Server::with_require_sha256_auth(bool)` advertising only RFC 8489 `PASSWORD-ALGORITHM = SHA-256`, rejecting MD5 password derivation and legacy HMAC-SHA1 `MESSAGE-INTEGRITY`, and making MD5 user-key derivation opportunistic so MD5-disabled FIPS providers boot cleanly.
+  - Added `TlsServerConfig::with_tls13_only(bool)`, `TlsServerConfig::with_cnsa_2_0()` (TLS 1.3-only + `TLS13_AES_256_GCM_SHA384` + strong PQ/P-384 groups), `TlsServerConfig::with_client_ca_pem_path(PathBuf)` (mutual TLS / DoD PKI client-certificate verification), and `TlsServerConfig::with_require_fips(bool)`.
+- **`rtci-c` C11/C++17 FFI FIPS & CNSA 2.0 controls (`#247`):**
+  - Exported `rtci_is_fips_mode()`, `rtci_fips_self_test_passed()`, `rtci_config_set_cnsa_2_0(cfg, strict_pqc_auth, require_pure_pqc_kex)`, and `rtci_config_set_require_fips(cfg, require)` with regenerated `rtci-c/include/rtci.h`.
+- **CycloneDX 1.6 CBOM & federal compliance documentation (`#247`):**
+  - Added `scripts/generate-cbom.py` (+ `scripts/test_generate_cbom.py`) and wired `rtci-cbom.cdx.json` into `.github/workflows/release.yml` (`SHA256SUMS`, SLSA v1 provenance attestation, and GitHub Release assets).
+  - Added `docs/federal-compliance.md` (air-gapped SCIF vendored FIPS build guide, NIST SP 800-53 mapping, compliance architecture flowchart, and pointer to companion [`rtci-gov`](https://github.com/rtci-dev/rtci-gov)).
+
+## [1.6.1] - 2026-12-28
+
+Bug-fix and security-hardening patch release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.6.0`, `1.5.x`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Fixed
+- **VideoToolbox unsolicited 30-frame IDR storms (`rtci-video`):** Replaced `kVTCompressionPropertyKey_MaxKeyFrameInterval = 0` (which caused Apple Silicon real-time hardware encoders to inject an unsolicited ~180 KB IDR keyframe every `ExpectedFrameRate` frames, stalling WebRTC pacers every 3 s) with `MaxKeyFrameInterval = 7200` and `MaxKeyFrameIntervalDuration = 240.0` (matching Chromium/libwebrtc) so keyframes are driven cleanly by explicit `ForceKeyFrame` requests, with a 90-frame macOS regression test.
+- **GCC application-limited (ALR) overuse collapse on bursty screen shares (`rtci-interceptor`):** Guarded `RateController` delay-based backoff (`RateController::update_with_alr`) when the sender is application-limited (`sent < 0.65 * target` with healthy delivery `received >= 0.5 * sent`) and no probe measurement is active, so an idle-to-screen-change jitter spike backs off gently from `target` (`0.85 * target`) without collapsing to `0.85 * R_hat` or poisoning the AIMD convergence band into slow additive climb.
+- **Socket read-loop shutdown & error backoff (`rtci-stream-driver`, `#245`):** Exited `read_loop` cleanly on fatal/closed socket errors (`BrokenPipe`, `EBADF`, `WSAENOTSOCK`) and added bounded exponential backoff on repeated transient errors.
+- **Historical RTC CVE hardening & permanent 52-test regression suite (`#243`, `#244`):** Hardened DTLS, ICE, STUN, TURN, SCTP, SRTP, RTP, RTCP, SDP, media, ingest, MoQ, record, WHIP, SFU, terminal, and C-FFI parsers against historical WebRTC/RTC CVE classes with 52 permanent regression tests.
 
 ## [1.6.0] - 2026-12-27
 

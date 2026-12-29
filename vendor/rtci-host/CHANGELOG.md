@@ -7,6 +7,17 @@ may break).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-28
+
+A 0.x minor bump because `rtci`'s types are in this crate's API.
+
+### Changed
+
+- Built on `rtci` 1.6.1 (`rtci = "1.6.1"`), picking up 52 permanent historical RTC CVE
+  regression tests & parser hardening across all transport/crypto/media crates, VideoToolbox
+  real-time GOP fix, GCC application-limited overuse guard, and CSPRNG fail-fast hardening in
+  `rtci-host`.
+
 ## [0.11.0] - 2026-12-26
 
 A 0.x minor bump because `rtci`'s types are in this crate's API.

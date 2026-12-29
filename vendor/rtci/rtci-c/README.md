@@ -19,6 +19,23 @@ cargo build -p rtci-c --release
 
 # Alternative crypto backend (AWS-LC)
 cargo build -p rtci-c --release --no-default-features --features crypto-aws-lc-rs
+
+# FIPS 140-3 validated module boundary (AWS-LC FIPS + CNSA 2.0 pure PQC)
+cargo build -p rtci-c --release --no-default-features --features crypto-aws-lc-fips
+```
+
+## FIPS 140-3 & NSA CNSA 2.0 Controls (C11 / C++17)
+
+When compiled with `crypto-aws-lc-rs` or `crypto-aws-lc-fips`, C/C++ embedders can enforce CNSA 2.0 (including pure FIPS 203 `ML-KEM-1024` `0x0202` + FIPS 204 `ML-DSA-87` `0x0906`) and fail-closed FIPS 140-3 verification directly via `rtci.h`:
+
+```c
+assert(rtci_is_fips_mode());
+assert(rtci_fips_self_test_passed());
+
+RtciConfig *cfg = rtci_config_new();
+rtci_config_set_cnsa_2_0(cfg, /*strict_pqc_auth=*/true, /*require_pure_pqc_kex=*/true);
+rtci_config_set_require_fips(cfg, true);
+RtciPeerConnection *pc = rtci_pc_new(cfg, /*now_us=*/0);
 ```
 
 ## Building with CMake and running examples

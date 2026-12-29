@@ -85,6 +85,7 @@ const VENDOR: Record<RepoKey, string[]> = {
     "CHANGELOG.md",
     "docs/behaviour-profiles.md",
     "docs/cnsa-2.0.md",
+    "docs/federal-compliance.md",
     "docs/conformance.md",
     "docs/conformance-status.md",
     "docs/congestion-control.md",

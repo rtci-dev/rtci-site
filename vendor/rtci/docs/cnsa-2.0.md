@@ -11,7 +11,7 @@ Suite 2.0 (CNSA 2.0), FIPS 140-3 validated cryptography (`crypto-aws-lc-fips`), 
 | Function | NSA CNSA 2.0 Requirement | `rtci` Implementation | Wire / OID Identifier |
 |---|---|---|---|
 | Transport protocol | TLS 1.3 / DTLS 1.3 only | `DtlsVersion::Dtls1_3` (`min = max`) | `0xFEFC` (DTLS 1.3), `0x0304` (TLS 1.3) |
-| Key establishment | ML-KEM-1024 (FIPS 203; hybrid P-384 during transition) | `NamedCurve::SecP384r1MlKem1024` (RFC 10024) | `0x11ED` (1,665 B client/server share) |
+| Key establishment | ML-KEM-1024 (FIPS 203; pure PQC or hybrid P-384) | `NamedCurve::MlKem1024` (`draft-ietf-tls-mlkem`, `strict_pure_pqc()`) or `NamedCurve::SecP384r1MlKem1024` (RFC 10024, `strict()` / `transitional()`) | `0x0202` (1,568 B pure), `0x11ED` (1,665 B hybrid) |
 | Digital signatures (strict PQ) | ML-DSA-87 (FIPS 204) | `SignatureScheme::MlDsa87` (`draft-ietf-tls-mldsa`) | `0x0906`, OID `2.16.840.1.101.3.4.3.19` |
 | Digital signatures (transitional) | ML-DSA-87 preferred, ECDSA P-384 + SHA-384 permitted | `Cnsa20Policy::transitional()` | `0x0906`, `0x0503` |
 | DTLS symmetric AEAD + HKDF | AES-256-GCM + SHA-384 | `CipherSuiteId::Tls_Aes_256_Gcm_Sha384` | `0x1302` |
@@ -28,10 +28,34 @@ Enable `crypto-aws-lc-rs` (or `crypto-aws-lc-fips` for FIPS 140-3 mode) in `Carg
 
 ```toml
 [dependencies]
-rtci = { version = "0.9", default-features = false, features = ["crypto-aws-lc-fips"] }
+rtci = { version = "1.7", default-features = false, features = ["crypto-aws-lc-fips"] }
 ```
 
-### Strict CNSA 2.0 (ML-DSA-87 only, auto-generated certificate)
+### Strict Pure-PQC CNSA 2.0 (Pure `ML-KEM-1024` + `ML-DSA-87` + Fail-Closed FIPS 140-3)
+
+```rust
+use std::sync::Arc;
+use std::time::Instant;
+use rtci::crypto::providers::AwsLcRsProvider;
+use rtci::peer_connection::RTCPeerConnectionBuilder;
+use rtci::peer_connection::configuration::setting_engine::{Cnsa20Policy, SettingEngineBuilder};
+
+let provider = Arc::new(AwsLcRsProvider::new());
+
+let setting_engine = SettingEngineBuilder::new()
+    .with_crypto_provider(provider)
+    .with_cnsa_2_0(Cnsa20Policy::strict_pure_pqc())
+    .with_require_fips(true) // Fails closed if not built with `crypto-aws-lc-fips`
+    .build();
+
+// Automatically generates a self-signed FIPS 204 ML-DSA-87 certificate, locks key exchange
+// to pure FIPS 203 ML-KEM-1024 (0x0202), and emits `a=fingerprint:sha-384 ...` only.
+let pc = RTCPeerConnectionBuilder::new()
+    .with_setting_engine(setting_engine)
+    .build(Instant::now())?;
+```
+
+### Strict Hybrid CNSA 2.0 (`SecP384r1MLKEM1024` + `ML-DSA-87`)
 
 ```rust
 use std::sync::Arc;
@@ -165,3 +189,14 @@ against every non-compliant configuration or peer:
 
 All positive and negative cases are pinned in `tests/cnsa_2_0_compliance_rtc2rtc.rs`,
 `tests/dtls_mldsa87_certificate_rtc2rtc.rs`, and `rtci-dtls/src/dtls13/handshake_test.rs`.
+
+---
+
+## 6. Federal Compliance, Air-Gapped SCIF Builds, CBOM & `rtci-gov`
+
+For fail-closed `with_require_fips(true)` runtime enforcement, hardened `rtci-turn` relays
+(no-MD5 RFC 8489 SHA-256-only auth + CNSA 2.0 TLS 1.3 + DoD PKI mTLS), `rtci-c` C/C++ FFI
+controls, release-attested CycloneDX 1.6 CBOM generation (`scripts/generate-cbom.py`),
+air-gapped SCIF vendored FIPS builds, and NIST SP 800-53 control mapping, see
+[docs/federal-compliance.md](federal-compliance.md) and the companion
+[`rtci-gov`](https://github.com/rtci-dev/rtci-gov) compliance pack.

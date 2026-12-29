@@ -10,9 +10,9 @@ WebRTC exposes complex network parsers, cryptographic state machines, and NAT/re
 
 | Assurance layer               | Coverage in `rtci {{rtci.version}}`                                                                                                                                                     | Automated gate                                                                  |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Memory-safe protocol core** | **24 of 31** published library crates declare `#![forbid(unsafe_code)]`; remaining 7 declare `#![deny(unsafe_op_in_unsafe_fn)]`                                                         | `scripts/check-unsafe.py` (740 sites, every site requires a `// SAFETY:` block) |
+| **Memory-safe protocol core** | **24 of 31** published library crates declare `#![forbid(unsafe_code)]`; remaining 7 declare `#![deny(unsafe_op_in_unsafe_fn)]`                                                         | `scripts/check-unsafe.py` (750 sites, every site requires a `// SAFETY:` block) |
 | **Cryptographic boundary**    | Zero cryptographic primitives outside `rtci-crypto` (`ring`, `aws-lc-rs`, `aws-lc-fips`, or custom HSM)                                                                                 | `scripts/check-crypto-boundary.py`                                              |
-| **Post-quantum & CNSA 2.0**   | DTLS 1.3 `X25519MLKEM768` & `SecP384r1MLKEM1024`, FIPS 204 `ML-DSA-87`, optional FIPS 140-3                                                                                             | [CNSA 2.0 & FIPS 140-3](/docs/cnsa-2-0)                                         |
+| **Post-quantum & CNSA 2.0**   | Pure FIPS 203 `ML-KEM-1024` (`0x0202`) & hybrid `SecP384r1MLKEM1024` / `X25519MLKEM768`, FIPS 204 `ML-DSA-87`, fail-closed FIPS 140-3 (`with_require_fips`), CycloneDX 1.6 CBOM        | [CNSA 2.0](/docs/cnsa-2-0) · [Federal & `rtci-gov`](/docs/federal-compliance)   |
 | **Secret key erasure**        | Heap + stack zeroization of SRTP/DTLS exporter and traffic secrets verified across x86_64, AArch64, and portable QEMU code paths                                                        | `docs/key-erasure.md` + CI key-residue jobs                                     |
 | **Formal verification**       | **193 machine-checked Lean 4 theorems** across **17/17 modules** (`0 sorry`, `0` custom axioms), wired into `rtci-oracle` (150,000+ differential ops across 12 crates)                  | [Lean 4 formal verification](/docs/formal-verification)                         |
 | **Continuous fuzzing**        | **184 libFuzzer targets** across **21 fuzz crates** covering every wire parser (incl. SIP, SDES, TURN proxy/WS/mobility, RTMP/SRT/RTSP, MoQ, captions/LL-HLS, MAVLink/ROS2, eBPF v4/v6) | `scripts/check-fuzz-registry.py` + `oss-fuzz/build.sh`                          |
@@ -59,5 +59,6 @@ Please report security vulnerabilities **privately** using GitHub's private vuln
 ## Related pages
 
 - [Lean 4 formal verification](/docs/formal-verification) — complete theorem index for all 17 modules.
-- [CNSA 2.0 & FIPS 140-3](/docs/cnsa-2-0) — post-quantum hybrid policy and FIPS crypto backend.
+- [CNSA 2.0 & FIPS 140-3](/docs/cnsa-2-0) — pure `ML-KEM-1024` & hybrid post-quantum policy and FIPS crypto backend.
+- [Federal, DoD & `rtci-gov` Compliance](/docs/federal-compliance) — fail-closed FIPS 140-3, CycloneDX 1.6 CBOM, air-gapped SCIF builds, NIST SP 800-53 mapping, and companion `rtci-gov`.
 - [RFC conformance audit](/docs/conformance) — clause-by-clause MUST/SHOULD audit across 114 specifications.

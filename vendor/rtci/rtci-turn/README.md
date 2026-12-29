@@ -29,6 +29,12 @@ pure-Rust `tokio-rustls` TURN-over-TLS (`turns:`, RFC 8656 / RFC 7350) listener 
 TLS ports (e.g. `5349` and `443`), zero-downtime certificate hot-reload via PEM mtime polling
 and/or Unix `SIGHUP`, and reusable async stream framing over any `AsyncRead + AsyncWrite`.
 
+For federal / CNSA 2.0 / FIPS 140-3 deployments (`docs/federal-compliance.md`), `rtci-turn` also provides:
+- `Server::with_require_sha256_auth(true)` — advertises only RFC 8489 `PASSWORD-ALGORITHM = SHA-256` and rejects legacy MD5 key derivation and HMAC-SHA1 `MESSAGE-INTEGRITY`.
+- `TlsServerConfig::with_cnsa_2_0()` — enforces TLS 1.3-only + `TLS_AES_256_GCM_SHA384` + strong PQ/P-384 groups.
+- `TlsServerConfig::with_client_ca_pem_path(path)` — requires mutual TLS (mTLS) client certificates chaining to a configured CA bundle (e.g. DoD PKI).
+- `TlsServerConfig::with_require_fips(true)` — fails closed unless compiled with `crypto-aws-lc-fips` in active FIPS 140-3 mode.
+
 ## Public Community STUN Servers
 
 Two free public STUN servers powered by `rtci-turn` are operated by

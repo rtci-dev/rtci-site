@@ -3,13 +3,14 @@
   "repos": {
     "rtci": {
       "repo": "https://github.com/rtci-dev/rtci",
-      "tag": "v1.6.0",
-      "commit": "06cbde3e5ed21f91a289974ca4300bc9ecf1222a",
+      "tag": "v1.7.0",
+      "commit": "dbf1b82145281d7141d2811268c4542e79292348",
       "files": [
         "README.md",
         "CHANGELOG.md",
         "docs/behaviour-profiles.md",
         "docs/cnsa-2.0.md",
+        "docs/federal-compliance.md",
         "docs/conformance.md",
         "docs/conformance-status.md",
         "docs/congestion-control.md",
@@ -60,8 +61,8 @@
     },
     "rtci-host": {
       "repo": "https://github.com/rtci-dev/rtci-host",
-      "tag": "v0.11.0",
-      "commit": "556eb9fb9687b34e35488e4229f70b1de1e8e1c4",
+      "tag": "v0.12.0",
+      "commit": "1efba93d73d7915a960cf3b3407b31d31725c227",
       "files": [
         "crates/rtci-host/README.md",
         "CHANGELOG.md"

@@ -1,17 +1,17 @@
 {
   "rtci": {
-    "version": "1.6.0",
-    "tag": "v1.6.0",
-    "commit": "06cbde3e5ed21f91a289974ca4300bc9ecf1222a",
+    "version": "1.7.0",
+    "tag": "v1.7.0",
+    "commit": "dbf1b82145281d7141d2811268c4542e79292348",
     "repo": "https://github.com/rtci-dev/rtci",
     "rustVersion": "1.89",
     "edition": "2024",
     "license": "MIT OR Apache-2.0"
   },
   "rtci-host": {
-    "version": "0.11.0",
-    "tag": "v0.11.0",
-    "commit": "556eb9fb9687b34e35488e4229f70b1de1e8e1c4",
+    "version": "0.12.0",
+    "tag": "v0.12.0",
+    "commit": "1efba93d73d7915a960cf3b3407b31d31725c227",
     "repo": "https://github.com/rtci-dev/rtci-host",
     "rustVersion": null,
     "edition": "2024",

@@ -1,6 +1,6 @@
 // The releases this site documents. Change a tag here, run `deno task sync`, commit the result.
 export const RELEASES = {
-  rtci: { repo: "https://github.com/rtci-dev/rtci", tag: "v1.6.0" },
-  "rtci-host": { repo: "https://github.com/rtci-dev/rtci-host", tag: "v0.11.0" },
+  rtci: { repo: "https://github.com/rtci-dev/rtci", tag: "v1.7.0" },
+  "rtci-host": { repo: "https://github.com/rtci-dev/rtci-host", tag: "v0.12.0" },
   "rtci-ffi": { repo: "https://github.com/rtci-dev/rtci-ffi", tag: "v0.7.0" },
 } as const;

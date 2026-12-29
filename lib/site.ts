@@ -39,6 +39,7 @@ export const PAGE_FOR: Record<RepoKey, Record<string, string>> = {
     "CHANGELOG.md": "/docs/changelog",
     "docs/behaviour-profiles.md": "/docs/profiles",
     "docs/cnsa-2.0.md": "/docs/cnsa-2-0",
+    "docs/federal-compliance.md": "/docs/federal-compliance",
     "docs/interop.md": "/docs/interop",
     "docs/migration-0.9.md": "/docs/migration-0-9",
     "docs/migration-0.9-to-1.0.md": "/docs/migration-0-9-to-1-0",
@@ -441,23 +442,48 @@ const WHATS_NEW_1_5_2: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.6.0"
+const WHATS_NEW_1_6_0: WhatsNew = {
+  version: "1.6.0",
+  slug: "rtci-1.6.0",
+  headline:
+    "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): adds in-kernel eBPF per-route byte accounting (`ROUTE_STATS`), spin-locked 64-bit token-bucket `max_bps` policing (`RATE_LIMITS`), and IPv6 XDP/TC offload verified under least-privilege `CAP_BPF` (without `CAP_SYS_ADMIN`), plus `Server::channel_route_policed`, the `#114` external security audit packet, and elevated 30-crate rustdocs.",
+  points: [
+    "**In-kernel eBPF `ROUTE_STATS`, `RATE_LIMITS` `max_bps` policing & IPv6 offload (`#240`, `#242`).** Multi-tenant UDP TURN ChannelData relays stay in native XDP/TC with exact per-route billing, 64-bit overflow-free in-kernel token-bucket rate policing (`XDP_DROP`/`TC_ACT_SHOT`), IPv6 C2P/P2C maps, and `Server::channel_route_policed` — verified on Linux 6.8 under least-privilege `CAP_BPF` (Spectre v1 hardening active) with `99.93%` live XDP offload.",
+    "**External security audit handoff packet (`#239`, `#114`).** Self-contained `docs/security-audit-packet.md` with untrusted-network entry-point matrix, risk-tiered `unsafe` inventory, crypto/key-erasure boundary map, **193 Lean 4 theorems**, and sanitizer/fuzz reproduction commands.",
+    "**Master documentation index & elevated 30-crate rustdocs (`#241`).** Categorized `docs/README.md` linking all 51 guides & migrations, upgraded `//!` crate docs across 22 crates, and zero workspace rustdoc warnings (`-D warnings`).",
+  ],
+};
+
+const WHATS_NEW_1_6_1: WhatsNew = {
+  version: "1.6.1",
+  slug: "rtci-1.6.1",
+  headline:
+    "bug-fix & security-hardening patch release across all **31** published crates: eliminates Apple Silicon VideoToolbox 30-frame IDR storms (`MaxKeyFrameInterval = 7200`), guards GCC `RateController` against application-limited (ALR) screen-share overuse collapses, hardens `rtci-stream-driver` socket shutdown, and adds a 52-test permanent historical WebRTC CVE regression suite.",
+  points: [
+    "**VideoToolbox 30-frame IDR storm fix & GCC ALR overuse guard (`#246`).** Replaces `MaxKeyFrameInterval = 0` with `7200` / `240.0s` (with a 90-frame macOS regression test) and adds `RateController::update_with_alr` so bursty screen-share changes stay razor-sharp without pacer stalls.",
+    "**52 permanent historical WebRTC CVE regression tests (`#243`, `#244`).** Hardens every wire parser across all crates against historical libwebrtc / Pion / coturn CVE classes.",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.7.0"
   ? {
-    version: "1.6.0",
-    slug: "rtci-1.6.0",
+    version: "1.7.0",
+    slug: "rtci-1.7.0",
     headline:
-      "additive minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): adds in-kernel eBPF per-route byte accounting (`ROUTE_STATS`), spin-locked 64-bit token-bucket `max_bps` policing (`RATE_LIMITS`), and IPv6 XDP/TC offload verified under least-privilege `CAP_BPF` (without `CAP_SYS_ADMIN`), plus `Server::channel_route_policed`, the `#114` external security audit packet, and elevated 30-crate rustdocs.",
+      "additive federal & post-quantum compliance minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): pure (non-hybrid) FIPS 203 `ML-KEM-1024` (`0x0202`), fail-closed FIPS 140-3 runtime enforcement (`with_require_fips(true)`), hardened `rtci-turn` (SHA-256-only auth, CNSA 2.0 TLS 1.3 & DoD PKI mTLS), `rtci-c` FIPS/CNSA FFI controls, and release-attested CycloneDX 1.6 CBOM (`rtci-cbom.cdx.json`) alongside companion [`rtci-gov`](https://github.com/rtci-dev/rtci-gov).",
     points: [
-      "**In-kernel eBPF `ROUTE_STATS`, `RATE_LIMITS` `max_bps` policing & IPv6 offload (`#240`, `#242`).** Multi-tenant UDP TURN ChannelData relays stay in native XDP/TC with exact per-route billing, 64-bit overflow-free in-kernel token-bucket rate policing (`XDP_DROP`/`TC_ACT_SHOT`), IPv6 C2P/P2C maps, and `Server::channel_route_policed` — verified on Linux 6.8 under least-privilege `CAP_BPF` (Spectre v1 hardening active) with `99.93%` live XDP offload.",
-      "**External security audit handoff packet (`#239`, `#114`).** Self-contained `docs/security-audit-packet.md` with untrusted-network entry-point matrix, risk-tiered `unsafe` inventory, crypto/key-erasure boundary map, **193 Lean 4 theorems**, and sanitizer/fuzz reproduction commands.",
-      "**Master documentation index & elevated 30-crate rustdocs (`#241`).** Categorized `docs/README.md` linking all 51 guides & migrations, upgraded `//!` crate docs across 22 crates, and zero workspace rustdoc warnings (`-D warnings`).",
+      "**Pure FIPS 203 `ML-KEM-1024` (`0x0202`, `draft-ietf-tls-mlkem`) (`#247`).** Added `KeyExchangeAlgorithm::MlKem1024`, `NamedCurve::MlKem1024 = 0x0202`, and `Cnsa20Policy::strict_pure_pqc()` for zero-classical-asymmetric DTLS 1.3 (`ML-KEM-1024` + `ML-DSA-87` + `AES-256-GCM` + `SHA-384`), verified end-to-end with hard downgrade refusal against hybrid-only peers.",
+      "**Fail-closed FIPS 140-3 runtime guard (`#247`).** Added `with_require_fips(true)` across `rtci-dtls`, `rtci`, `rtci-turn`, and `rtci-c` (`rtci_is_fips_mode()` / `rtci_fips_self_test_passed()`), failing closed unless compiled with `crypto-aws-lc-fips` in active FIPS mode.",
+      "**Hardened `rtci-turn` mTLS + SHA-256-only auth & CycloneDX 1.6 CBOM (`#247`).** Added `Server::with_require_sha256_auth(true)` (no MD5 / no SHA-1), `TlsServerConfig::with_cnsa_2_0()` & `with_client_ca_pem_path(...)` (DoD PKI mTLS), `scripts/generate-cbom.py` wired into `.github/workflows/release.yml`, and [Federal, DoD & `rtci-gov` Compliance](/docs/federal-compliance).",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.6.0"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.7.0"
   ? [
+    WHATS_NEW_1_6_1,
+    WHATS_NEW_1_6_0,
     WHATS_NEW_1_5_2,
     WHATS_NEW_1_5_1,
     WHATS_NEW_1_5_0,

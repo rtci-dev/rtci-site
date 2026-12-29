@@ -210,7 +210,7 @@ or no RFC-permitted setting changes it:
   the RTCP bandwidth (`rtcp.immediate-congestion-feedback`, the engine's default too, where
   it follows libwebrtc's transport feedback timer).
 
-## 2. Engine-only capabilities: the same in every profile (40)
+## 2. Engine-only capabilities: the same in every profile (42)
 
 A capability the engine has and Chrome lacks stays on under `Chrome`: it negotiates
 down with a Chrome peer, or a Chrome peer does not notice it. Further engine-only
@@ -237,6 +237,8 @@ Chromium leaves), and Chromium adds the X25519MLKEM768 key share under its
 | `DtlsSettings::with_cnsa_2_0` | NSA CNSA 2.0 DTLS compliance policy (DTLS 1.3, SecP384r1MLKEM1024, TLS_AES_256_GCM_SHA384, ML-DSA-87 / P-384, sha-384 fingerprints); orthogonal to behaviour profiles and off by default |
 | `SrtpSettings::with_cnsa_2_0` | NSA CNSA 2.0 SRTP compliance policy (SRTP_AEAD_AES_256_GCM only); orthogonal to behaviour profiles and off by default |
 | `SettingEngineBuilder::with_cnsa_2_0` | NSA CNSA 2.0 compliance profile locking DTLS, SRTP, SDP fingerprints, auto-generated certificates, and TURN-over-TLS/DTLS together; orthogonal to behaviour profiles and off by default |
+| `DtlsSettings::with_require_fips` | fail-closed FIPS 140-3 runtime guard requiring crypto::providers::is_fips_mode() (crypto-aws-lc-fips); orthogonal to behaviour profiles and off by default |
+| `SettingEngineBuilder::with_require_fips` | fail-closed FIPS 140-3 runtime guard requiring crypto::providers::is_fips_mode() (crypto-aws-lc-fips); orthogonal to behaviour profiles and off by default |
 | `SdpSettings::with_disable_tls_id` | a=tls-id (RFC 8842) is written; libwebrtc writes and reads none (api/webrtc_sdp.cc @ a222406d has no tls-id) |
 | `IceSettings::with_tcp_candidate_gathering` | engine-run ICE-TCP; the train's Chromium gathered no TCP candidate (matrix: "ICE-TCP" cells na-browser) |
 | `IceSettings::with_tcp_simultaneous_open` | RFC 6544 S-O candidates; libwebrtc gathers none and connects to one as to a passive candidate |

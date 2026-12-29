@@ -1026,7 +1026,7 @@
       ]
     },
     {
-      "heading": "2. Engine-only capabilities: the same in every profile (40)",
+      "heading": "2. Engine-only capabilities: the same in every profile (42)",
       "blocks": [
         {
           "kind": "text",
@@ -1087,6 +1087,14 @@
               [
                 "`SettingEngineBuilder::with_cnsa_2_0`",
                 "NSA CNSA 2.0 compliance profile locking DTLS, SRTP, SDP fingerprints, auto-generated certificates, and TURN-over-TLS/DTLS together; orthogonal to behaviour profiles and off by default"
+              ],
+              [
+                "`DtlsSettings::with_require_fips`",
+                "fail-closed FIPS 140-3 runtime guard requiring crypto::providers::is_fips_mode() (crypto-aws-lc-fips); orthogonal to behaviour profiles and off by default"
+              ],
+              [
+                "`SettingEngineBuilder::with_require_fips`",
+                "fail-closed FIPS 140-3 runtime guard requiring crypto::providers::is_fips_mode() (crypto-aws-lc-fips); orthogonal to behaviour profiles and off by default"
               ],
               [
                 "`SdpSettings::with_disable_tls_id`",
