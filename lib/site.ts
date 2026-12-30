@@ -465,23 +465,36 @@ const WHATS_NEW_1_6_1: WhatsNew = {
   ],
 };
 
-export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.7.0"
+const WHATS_NEW_1_7_0: WhatsNew = {
+  version: "1.7.0",
+  slug: "rtci-1.7.0",
+  headline:
+    "additive federal & post-quantum compliance minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): pure (non-hybrid) FIPS 203 `ML-KEM-1024` (`0x0202`), fail-closed FIPS 140-3 runtime enforcement (`with_require_fips(true)`), hardened `rtci-turn` (SHA-256-only auth, CNSA 2.0 TLS 1.3 & DoD PKI mTLS), `rtci-c` FIPS/CNSA FFI controls, and release-attested CycloneDX 1.6 CBOM (`rtci-cbom.cdx.json`) alongside companion [`rtci-gov`](https://github.com/rtci-dev/rtci-gov).",
+  points: [
+    "**Pure FIPS 203 `ML-KEM-1024` (`0x0202`, `draft-ietf-tls-mlkem`) (`#247`).** Added `KeyExchangeAlgorithm::MlKem1024`, `NamedCurve::MlKem1024 = 0x0202`, and `Cnsa20Policy::strict_pure_pqc()` for zero-classical-asymmetric DTLS 1.3 (`ML-KEM-1024` + `ML-DSA-87` + `AES-256-GCM` + `SHA-384`), verified end-to-end with hard downgrade refusal against hybrid-only peers.",
+    "**Fail-closed FIPS 140-3 runtime guard (`#247`).** Added `with_require_fips(true)` across `rtci-dtls`, `rtci`, `rtci-turn`, and `rtci-c` (`rtci_is_fips_mode()` / `rtci_fips_self_test_passed()`), failing closed unless compiled with `crypto-aws-lc-fips` in active FIPS mode.",
+    "**Hardened `rtci-turn` mTLS + SHA-256-only auth & CycloneDX 1.6 CBOM (`#247`).** Added `Server::with_require_sha256_auth(true)` (no MD5 / no SHA-1), `TlsServerConfig::with_cnsa_2_0()` & `with_client_ca_pem_path(...)` (DoD PKI mTLS), `scripts/generate-cbom.py` wired into `.github/workflows/release.yml`, and [Federal, DoD & `rtci-gov` Compliance](/docs/federal-compliance).",
+  ],
+};
+
+export const WHATS_NEW: WhatsNew | null = RTCI.version === "1.7.1"
   ? {
-    version: "1.7.0",
-    slug: "rtci-1.7.0",
+    version: "1.7.1",
+    slug: "rtci-1.7.1",
     headline:
-      "additive federal & post-quantum compliance minor release across all **31** published crates (100% SemVer-compatible with `1.0.0`): pure (non-hybrid) FIPS 203 `ML-KEM-1024` (`0x0202`), fail-closed FIPS 140-3 runtime enforcement (`with_require_fips(true)`), hardened `rtci-turn` (SHA-256-only auth, CNSA 2.0 TLS 1.3 & DoD PKI mTLS), `rtci-c` FIPS/CNSA FFI controls, and release-attested CycloneDX 1.6 CBOM (`rtci-cbom.cdx.json`) alongside companion [`rtci-gov`](https://github.com/rtci-dev/rtci-gov).",
+      "federal & NSA CNSA 2.0 audit-hardening patch release across all **31** published crates: excludes non-CNSA `X25519MLKEM768` from `rtci-turn` `with_cnsa_2_0()`, adds `turns:` mTLS CRL revocation (`with_client_crl_pem_path`), enforces `sha-384` on remote & issuer certificate stats under CNSA 2.0, and adds release-attested `SHA384SUMS` + CycloneDX 1.6 VEX (`rtci-vex.cdx.json`).",
     points: [
-      "**Pure FIPS 203 `ML-KEM-1024` (`0x0202`, `draft-ietf-tls-mlkem`) (`#247`).** Added `KeyExchangeAlgorithm::MlKem1024`, `NamedCurve::MlKem1024 = 0x0202`, and `Cnsa20Policy::strict_pure_pqc()` for zero-classical-asymmetric DTLS 1.3 (`ML-KEM-1024` + `ML-DSA-87` + `AES-256-GCM` + `SHA-384`), verified end-to-end with hard downgrade refusal against hybrid-only peers.",
-      "**Fail-closed FIPS 140-3 runtime guard (`#247`).** Added `with_require_fips(true)` across `rtci-dtls`, `rtci`, `rtci-turn`, and `rtci-c` (`rtci_is_fips_mode()` / `rtci_fips_self_test_passed()`), failing closed unless compiled with `crypto-aws-lc-fips` in active FIPS mode.",
-      "**Hardened `rtci-turn` mTLS + SHA-256-only auth & CycloneDX 1.6 CBOM (`#247`).** Added `Server::with_require_sha256_auth(true)` (no MD5 / no SHA-1), `TlsServerConfig::with_cnsa_2_0()` & `with_client_ca_pem_path(...)` (DoD PKI mTLS), `scripts/generate-cbom.py` wired into `.github/workflows/release.yml`, and [Federal, DoD & `rtci-gov` Compliance](/docs/federal-compliance).",
+      "**Strict CNSA 2.0 `turns:` `kx_groups` & mTLS CRL revocation (`#249`).** `TlsServerConfig::with_cnsa_2_0()` now restricts key exchange exclusively to `MLKEM1024`, `SecP384r1MLKEM1024`, and `secp384r1` (excluding `X25519MLKEM768`), and `with_client_crl_pem_path` wires PEM X.509 CRL revocation directly into `WebPkiClientVerifier`.",
+      "**Remote & issuer `sha-384` certificate stats under CNSA 2.0 (`#249`).** `DtlsHandler` emits `sha-384` fingerprints for local, remote, and issuer certificate stats whenever `Cnsa20Policy` is active.",
+      "**CNSA 2.0 `SHA384SUMS`, CycloneDX 1.6 VEX & OMB M-21-07 guidance (`#249`).** Every GitHub Release now publishes and SLSA-attests `rtci-vex.cdx.json` and `SHA384SUMS` alongside `rtci-sbom.cdx.json`, `rtci-cbom.cdx.json`, and `SHA256SUMS`.",
     ],
   }
   : null;
 
 /** Earlier releases of the documented line, newest first, each with its own "What's new". */
-export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.7.0"
+export const WHATS_NEW_EARLIER: WhatsNew[] = RTCI.version === "1.7.1"
   ? [
+    WHATS_NEW_1_7_0,
     WHATS_NEW_1_6_1,
     WHATS_NEW_1_6_0,
     WHATS_NEW_1_5_2,

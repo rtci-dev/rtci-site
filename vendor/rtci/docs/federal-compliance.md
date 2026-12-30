@@ -8,6 +8,7 @@ controls to current US federal and defense requirements:
 - **Executive Order 14412, OMB M-26-15 & NIST IR 8547** (2030/2031/2035 federal civilian & FAR contractor PQC milestones)
 - **CISA Secure Software Development Attestation Form (OMB M-22-18 / M-23-16)** & **NIST SP 800-218 (SSDF)**
 - **CISA / NSA Memory-Safe Software Guidance** (pure Rust replacing C++ `libwebrtc`)
+- **OMB M-21-07 (Federal IPv6-Only Mandate):** Native IPv6-only & dual-stack ICE, STUN, TURN, and eBPF XDP relay support, plus `RTCIceTransportPolicy::Relay` for zero enclave LAN IP leakage
 - **NIST SP 800-53 Rev. 5** (`SC-8`, `SC-12`, `SC-13`, `IA-3`, `AU-2`/`AU-3`, `CM-8`, `SA-11`)
 
 For turnkey DoD PKI CRL/OCSP revocation verification, SHA-384 hash-chained NIST SP 800-53 SIEM
@@ -108,10 +109,13 @@ use rtci_turn::server::{Server, ServerConfig, TlsServerConfig, TurnTlsAcceptor};
 let server = Server::new(server_cfg, provider, now, unix_time)?
     .with_require_sha256_auth(true);
 
-// 2. Lock turns:5349/443 to TLS 1.3 + TLS_AES_256_GCM_SHA384 + DoD PKI mTLS + FIPS guard:
+// 2. Lock turns:5349/443 to TLS 1.3 + TLS_AES_256_GCM_SHA384 (strict CNSA 2.0 kx_groups:
+//    MLKEM1024 / SecP384r1MLKEM1024 / secp384r1 only — excludes X25519MLKEM768, X25519, P-256)
+//    + DoD PKI mTLS with CRL revocation + FIPS guard:
 let tls_cfg = TlsServerConfig::new("/etc/turn/fullchain.pem", "/etc/turn/privkey.pem")
     .with_cnsa_2_0()
     .with_client_ca_pem_path("/etc/turn/dod-root-ca-bundle.pem")
+    .with_client_crl_pem_path("/etc/turn/dod-ca.crl.pem")
     .with_require_fips(true);
 let acceptor = TurnTlsAcceptor::new(&tls_cfg)?;
 ```
@@ -129,12 +133,17 @@ build provenance:
   OIDs (`2.16.840.1.101.3.4.4.3` ML-KEM-1024, `2.16.840.1.101.3.4.3.19` ML-DSA-87,
   `2.16.840.1.101.3.4.1.46` AES-256-GCM, `2.16.840.1.101.3.4.2.2` SHA-384), NIST quantum
   security levels, protocol profiles, and the `aws-lc-fips-sys` module boundary
-- `SHA256SUMS` — SHA-256 digest manifest covering all release artifacts
+- `rtci-vex.cdx.json` — CycloneDX 1.6 Vulnerability Exploitability eXchange (VEX) attesting zero
+  known exploitable vulnerabilities at release time (verified against `cargo-audit`, `cargo-deny`,
+  and 52 permanent historical-CVE regression tests)
+- `SHA384SUMS` & `SHA256SUMS` — CNSA 2.0 SHA-384 and SHA-256 digest manifests covering all
+  release artifacts
 
-To regenerate the CBOM offline inside an air-gapped enclave:
+To regenerate the CBOM and VEX offline inside an air-gapped enclave:
 
 ```bash
 python3 scripts/generate-cbom.py --output rtci-cbom.cdx.json
+python3 scripts/generate-vex.py --output rtci-vex.cdx.json
 ```
 
 ---
@@ -160,9 +169,11 @@ replace-with = "vendored-sources"
 directory = "vendor"
 EOF
 
-# 3. Generate SHA-256 manifest + CycloneDX SBOM & CBOM for transfer across the air-gap
+# 3. Generate CNSA 2.0 SHA-384 & SHA-256 manifests + CycloneDX CBOM/VEX for air-gap transfer
 python3 scripts/generate-cbom.py --output rtci-cbom.cdx.json
-tar -czf rtci-scif-bundle.tar.gz Cargo.toml Cargo.lock .cargo/ vendor/ src/ rtci-*/ rtci-cbom.cdx.json
+python3 scripts/generate-vex.py --output rtci-vex.cdx.json
+tar -czf rtci-scif-bundle.tar.gz Cargo.toml Cargo.lock .cargo/ vendor/ src/ rtci-*/ rtci-cbom.cdx.json rtci-vex.cdx.json
+sha384sum rtci-scif-bundle.tar.gz > rtci-scif-bundle.tar.gz.sha384
 sha256sum rtci-scif-bundle.tar.gz > rtci-scif-bundle.tar.gz.sha256
 ```
 
@@ -172,6 +183,7 @@ Prerequisites (pre-installed OS packages only — no network access required): `
 `cargo`, `cmake`, `ninja`, `go`, `perl`, and a C compiler (`cc`/`clang`).
 
 ```bash
+sha384sum -c rtci-scif-bundle.tar.gz.sha384
 sha256sum -c rtci-scif-bundle.tar.gz.sha256
 tar -xzf rtci-scif-bundle.tar.gz
 
@@ -198,6 +210,20 @@ cargo test --offline --locked \
 | `CM-8` / `SR-4` | Component Inventory & Provenance | Release-attached CycloneDX 1.5 SBOM + CycloneDX 1.6 CBOM + GitHub SLSA v1 provenance attestations |
 | `SA-11` | Developer Testing & Evaluation | 193 Lean 4 formal proofs (0 `sorry`) differentially tested against Rust, 184 fuzz targets, 52 historical WebRTC CVE regression tests, `cargo-deny` & `cargo-audit` |
 | `AU-2` / `AU-3` / `IA-5(2)` | SIEM Audit Trails & DoD PKI CRL/OCSP | Provided by companion [`rtci-gov`](https://github.com/rtci-dev/rtci-gov) compliance crate |
+
+### Auditor Notes (OMB M-21-07 IPv6, SCIF Relay-Only Mode & RFC 8445 ICE)
+
+- **OMB M-21-07 (Federal IPv6-Only Mandate):** `rtci-ice`, `rtci-turn` (`turns:` TLS + UDP/TCP),
+  and `rtci-turn-ebpf` natively support IPv6-only and dual-stack networks (including IPv6 RFC 1624
+  incremental checksums in XDP). For SCIF / zero-LAN-leakage deployments, set
+  `RTCIceTransportPolicy::Relay` so internal host interface addresses are never gathered or leaked.
+- **RFC 8445 ICE `MESSAGE-INTEGRITY` (HMAC-SHA1):** WebRTC ICE connectivity checks (RFC 8445)
+  mandate HMAC-SHA1 `MESSAGE-INTEGRITY` on STUN Binding checks. Under NIST SP 800-131A Rev. 2,
+  HMAC-SHA1 remains approved for keyed message authentication (unlike collision-sensitive SHA-1
+  digital signatures, which `rtci` rejects). When deployed in `Relay`-only mode over `turns:`
+  (TLS 1.3 `TLS_AES_256_GCM_SHA384`), all ICE traffic is additionally encapsulated inside CNSA 2.0
+  TLS 1.3, and `rtci-turn` enforces RFC 8489 `PASSWORD-ALGORITHM = SHA-256` +
+  `MESSAGE-INTEGRITY-SHA256` on both server and client.
 
 ---
 

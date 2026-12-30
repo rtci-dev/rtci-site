@@ -11,7 +11,8 @@ the released sections below stay byte for byte what their tags have
 definitions at the end of the file belong to the upstream entries under "Upstream changes
 merged"; the first definition of a label is the one that counts. -->
 
-[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/rtci-dev/rtci/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/rtci-dev/rtci/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/rtci-dev/rtci/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/rtci-dev/rtci/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/rtci-dev/rtci/compare/v1.5.2...v1.6.0
@@ -62,6 +63,19 @@ merged"; the first definition of a label is the one that counts. -->
 [0.21.1+brainwires.1]: https://github.com/rtci-dev/rtci/releases/tag/v0.21.1+brainwires.1
 
 ## [Unreleased]
+
+## [1.7.1] - 2026-12-30
+
+Federal & NSA CNSA 2.0 compliance hardening patch release across all 31 published crates under Semantic Versioning 2.0.0 (100% backwards compatible with `1.7.0`, `1.6.x`, `1.5.x`, `1.4.x`, `1.3.x`, `1.2.x`, `1.1.x`, and `1.0.x`).
+
+### Security & Fixed
+- **Strict CNSA 2.0 `kx_groups` enforcement on `rtci-turn` (`TlsServerConfig::with_cnsa_2_0`):** Removed non-CNSA `X25519MLKEM768` (`0x11EC`) from the `turns:` CNSA 2.0 key-exchange allowlist so only NSA CNSA 2.0-aligned groups (`MLKEM1024` `0x0202`, `SecP384r1MLKEM1024` `0x11ED`, and transitional `secp384r1` `0x0018`) are accepted, failing closed with `TlsError::Cnsa20Unsupported` if none are available.
+- **Remote & issuer certificate stats `sha-384` enforcement under CNSA 2.0 (`rtci`):** `DtlsHandler` now computes `sha-384` fingerprints (rather than hardcoded `sha-256`) for remote peer certificates and issuer chains in `RTCStatsReport` whenever `Cnsa20Policy` is active.
+
+### Added
+- **`rtci-turn` mTLS CRL revocation enforcement:** Added `TlsServerConfig::with_client_crl_pem_path` and `with_client_crl_pem_paths` (plus `TlsError::{ClientCrlRead, ClientCrlPem, EmptyClientCrlFile, ClientCrlWithoutCa}`), wiring PEM X.509 CRLs directly into `rustls::server::WebPkiClientVerifier` with a full integration test verifying revoked client rejection.
+- **CNSA 2.0 `SHA384SUMS` & CycloneDX 1.6 VEX (`rtci-vex.cdx.json`) release artifacts:** Added `scripts/generate-vex.py` (+ `scripts/test_generate_vex.py`) and wired `rtci-vex.cdx.json` and `SHA384SUMS` into `.github/workflows/release.yml` (covered by GitHub SLSA v1 build provenance attestations).
+- **Federal compliance documentation (`docs/federal-compliance.md`):** Documented OMB M-21-07 IPv6-only/dual-stack & `RTCIceTransportPolicy::Relay` SCIF anti-leak posture, RFC 8445 ICE HMAC-SHA1 NIST SP 800-131A rationale, `turns:` mTLS CRLs, `SHA384SUMS`, and `rtci-vex.cdx.json`.
 
 ## [1.7.0] - 2026-12-29
 
