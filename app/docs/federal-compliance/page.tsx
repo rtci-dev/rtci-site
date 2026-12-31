@@ -27,9 +27,13 @@ export default async function FederalCompliance() {
         Turnkey DoD PKI CRL/OCSP &amp; SHA-384 SIEM audit trails:{" "}
         <a href="https://github.com/rtci-dev/rtci-gov" rel="noopener">rtci-dev/rtci-gov</a>{" "}
         (AGPL-3.0-only or self-serve commercial license:{" "}
-        <a href="https://buy.stripe.com/00w14obfI5X2dbVf4VcQU03" rel="noopener">Federal Contractor $10k/yr</a>{" "}
+        <a href="https://buy.stripe.com/00w14obfI5X2dbVf4VcQU03" rel="noopener">
+          Federal Contractor $10k/yr
+        </a>{" "}
         &middot;{" "}
-        <a href="https://buy.stripe.com/7sYbJ25Vo5X27RBe0RcQU02" rel="noopener">Defense Prime $35k/yr</a>).
+        <a href="https://buy.stripe.com/7sYbJ25Vo5X27RBe0RcQU02" rel="noopener">
+          Defense Prime $35k/yr
+        </a>).
       </p>
       <Html html={html} />
     </DocsShell>
