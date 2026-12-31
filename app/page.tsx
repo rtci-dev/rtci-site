@@ -517,51 +517,57 @@ export default function Landing() {
 
       <section class="pillar">
         <div class="pillar-head">
-          <h2>Commercial Support &amp; Custom Integrations</h2>
+          <h2>RTCI Cloud Suite, ReachMyDevice &amp; <code>rtci-gov</code></h2>
           <p>
             <code>rtci</code>{" "}
-            is open-source under MIT / Apache-2.0. Teams shipping real-time media, robotics teleop,
-            telehealth, or CNSA 2.0 / FIPS 140-3 systems can work directly with the author (<a
-              href="https://joshguyette.com"
-              rel="noopener"
-            >
-              Joshua Guyette
-            </a>{" "}
-            · <a href="https://brainwires.net" rel="noopener">Brainwires</a>):
+            is open-source under MIT / Apache-2.0. Two front doors — one pure-Rust post-quantum
+            engine — backed directly by{" "}
+            <a href="https://brainwires.net" rel="noopener">Brainwires</a>:
           </p>
         </div>
         <div class="features compact">
           <div class="feature">
-            <h3>Integration &amp; Architecture Sprints</h3>
+            <h3>
+              <a href="https://cloud.rtci.dev" rel="noopener">RTCI Cloud (Unified Suite)</a>
+            </h3>
             <p>
-              Fixed-scope engineering to replace <code>libwebrtc</code>, integrate{" "}
-              <code>rtci-c</code> / <code>rtci-sfu</code> /{" "}
-              <code>rtci-turn-ebpf</code>, or enable strict CNSA 2.0 + FIPS 140-3 crypto.
+              One subscription ($49–$1,499/mo) bundling global STUN/TURN/TURNS, zero-access SFrame
+              E2EE SFU rooms, <code>rtci-access</code> remote KVM hosts,{" "}
+              <strong>RTCI Workspace</strong> (PQ E2EE team chat + voice + 1-click KVM, Private
+              Beta), and air-gapped BYOC VPC clusters.
             </p>
           </div>
           <div class="feature">
-            <h3>Commercial Support Retainers</h3>
+            <h3>
+              <a href="https://reachmy.dev" rel="noopener">ReachMyDevice (Standalone KVM)</a>
+            </h3>
             <p>
-              Direct author SLA, priority bug fixes, interop testing, and upgrade guidance for
-              production deployments.
+              Dead-simple standalone browser remote desktop &amp; terminal for individuals, teams,
+              and MSPs ($9–$299/mo), plus white-label OEM licensing on the same pure-Rust{" "}
+              <code>rtci</code> stack.
             </p>
           </div>
           <div class="feature">
-            <h3>Managed / BYOC Edge &amp; OEM KVM</h3>
+            <h3>
+              <a href="/docs/federal-compliance">
+                <code>rtci-gov</code> Commercial Compliance Pack
+              </a>
+            </h3>
             <p>
-              Use <a href="https://cloud.rtci.dev" rel="noopener">rtci Cloud</a>{" "}
-              (managed US/EU TURN/SFU or BYOC inside your VPC) or embed{" "}
-              <a href="https://reachmy.dev" rel="noopener">ReachMyDevice</a>{" "}
-              white-label browser KVM.
+              Zero-footgun pure <code>ML-KEM-1024</code> + fail-closed FIPS 140-3 crate with signed
+              CycloneDX 1.6 CBOM/VEX, CISA Self-Attestation, and full AGPL-3.0 waiver (self-serve
+              $10,000/yr Federal Contractor or $35,000/yr Defense Prime, or bundled in RTCI Cloud
+              Gov/Enterprise).
             </p>
           </div>
         </div>
         <p class="pillar-link">
-          <a href="mailto:josh@brainwires.net?subject=RTCI%20Commercial%20Support%20%2F%20Consulting">
-            Email josh@brainwires.net →
-          </a>{" "}
-          · <a href="https://brainwires.net" rel="noopener">brainwires.net</a> ·{" "}
-          <a href="https://joshguyette.com" rel="noopener">joshguyette.com</a>
+          <a href="https://cloud.rtci.dev" rel="noopener">Launch RTCI Cloud →</a> ·{" "}
+          <a href="https://reachmy.dev" rel="noopener">Visit reachmy.dev →</a> ·{" "}
+          <a href="/docs/federal-compliance">Federal &amp; CNSA 2.0 Docs →</a> ·{" "}
+          <a href="mailto:josh@brainwires.net?subject=RTCI%20Commercial%20Licensing%20%2F%20Enterprise">
+            josh@brainwires.net
+          </a>
         </p>
       </section>
 
