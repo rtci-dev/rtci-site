@@ -517,7 +517,9 @@ export default function Landing() {
 
       <section class="pillar">
         <div class="pillar-head">
-          <h2>RTCI Cloud Suite, ReachMyDevice &amp; <code>rtci-gov</code></h2>
+          <h2>
+            RTCI Cloud Suite, ReachMyDevice &amp; <code>rtci-gov</code>
+          </h2>
           <p>
             <code>rtci</code>{" "}
             is open-source under MIT / Apache-2.0. Two front doors — one pure-Rust post-quantum
@@ -533,8 +535,10 @@ export default function Landing() {
             <p>
               One subscription ($49–$1,499/mo) bundling global STUN/TURN/TURNS, zero-access SFrame
               E2EE SFU rooms, <code>rtci-access</code> remote KVM hosts,{" "}
-              <strong>RTCI Workspace</strong> (PQ E2EE team chat + voice + 1-click KVM, Private
-              Beta), and air-gapped BYOC VPC clusters.
+              <a href="https://cloud.rtci.dev/workspace" rel="noopener">
+                <strong>RTCI Workspace</strong>
+              </a>{" "}
+              (PQ E2EE team chat + voice + 1-click KVM), and air-gapped BYOC VPC clusters.
             </p>
           </div>
           <div class="feature">
@@ -554,10 +558,10 @@ export default function Landing() {
               </a>
             </h3>
             <p>
-              Zero-footgun pure <code>ML-KEM-1024</code> + fail-closed FIPS 140-3 crate with signed
-              CycloneDX 1.6 CBOM/VEX, CISA Self-Attestation, and full AGPL-3.0 waiver (self-serve
-              $10,000/yr Federal Contractor or $35,000/yr Defense Prime, or bundled in RTCI Cloud
-              Gov/Enterprise).
+              Zero-footgun pure <code>ML-KEM-1024</code>{" "}
+              + fail-closed FIPS 140-3 crate with signed CycloneDX 1.6 CBOM/VEX, CISA
+              Self-Attestation, and full AGPL-3.0 waiver (self-serve $10,000/yr Federal Contractor
+              or $35,000/yr Defense Prime, or bundled in RTCI Cloud Gov/Enterprise).
             </p>
           </div>
         </div>
